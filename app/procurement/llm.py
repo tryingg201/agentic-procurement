@@ -1,4 +1,4 @@
-"""Configurable OpenAI-compatible chat adapter for Ollama and Groq."""
+"""Configurable OpenAI-compatible chat adapter for Ollama, Groq and Gemini."""
 import json
 import os
 import time
@@ -24,8 +24,13 @@ class ChatModel:
             self.key = os.getenv("GROQ_API_KEY")
             if not self.key:
                 raise ModelError("Set GROQ_API_KEY locally.")
+        elif self.provider == "gemini":
+            self.url = "https://generativelanguage.googleapis.com/v1beta/openai"
+            self.key = os.getenv("GEMINI_API_KEY")
+            if not self.key:
+                raise ModelError("Set GEMINI_API_KEY locally.")
         else:
-            raise ModelError("LLM_PROVIDER must be ollama or groq.")
+            raise ModelError("LLM_PROVIDER must be ollama, groq, or gemini.")
 
     def chat(self, messages, tools):
         payload = {"model": self.model, "messages": messages, "tools": tools,
