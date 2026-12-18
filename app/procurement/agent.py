@@ -30,6 +30,7 @@ class AgentResult(BaseModel):
     status: Literal["plan_proposed","no_feasible_plan","escalated"]
     plan: ProcurementPlan | None = None
     reason_code: str | None = None
+    reason_detail: str | None = None
     minimum_feasible_total_minor: int | None = None
     available_quantity: int | None = None
     missing_quantity: int | None = None
@@ -122,8 +123,8 @@ class ProcurementAgent:
             result.tool_calls=tool_trace
             result.llm_calls=llm_trace
             return result
-        def fail(reason):
-            return finish(AgentResult(status="escalated",reason_code=reason))
+        def fail(reason, detail=None):
+            return finish(AgentResult(status="escalated",reason_code=reason,reason_detail=detail))
         if (request.organization_id,request.user_id)!=(self.tools.context.organization_id,self.tools.context.user_id):
             return fail("IDENTITY_MISMATCH")
         if request.deadline < as_of:
@@ -135,10 +136,12 @@ class ProcurementAgent:
         for _ in range(self.max_steps):
             if len(json.dumps(messages,ensure_ascii=False))+len(json.dumps(schemas))>self.max_context_chars:
                 return fail("CONTEXT_LIMIT")
+            start=time.monotonic()
             try:
                 message, telemetry=self.model.chat(messages,schemas)
-            except ModelError:
-                return fail("MODEL_UNAVAILABLE")
+            except ModelError as exc:
+                llm_trace.append({"model":getattr(self.model,"model","unknown"),"provider":getattr(self.model,"provider","unknown"),"latency_ms":round((time.monotonic()-start)*1000),"ok":False,"error_code":"MODEL_UNAVAILABLE"})
+                return fail("MODEL_UNAVAILABLE",str(exc))
             llm_trace.append(telemetry)
             calls=message.get("tool_calls") or []
             if calls:
