@@ -14,3 +14,6 @@ python -m app.procurement.demo
 For Groq, set LLM_PROVIDER=groq, exact tool-capable LLM_MODEL and GROQ_API_KEY in your shell (never commit it). Both models use the same agent implementation.
 
 The CLI prints the real plan/failure and tool/LLM calls. The default demo request is a development fixture; do not interpret one run as evaluation results. Native tool-call support and actual model quality must be tested. No production authentication in this demo, no MCP yet, no LangGraph or persistent orchestration yet. These belong to later milestones. The max context character budget is a conservative proxy, not exact token counting; reported usage comes from the provider. Tool-level retries are bounded separately and will need explicit trace integration.
+
+## Gemini alternative
+Set LLM_PROVIDER=gemini, GEMINI_API_KEY locally, and LLM_MODEL to a tool-capable Gemini model available in your AI Studio project. The same agent uses Google's OpenAI-compatible endpoint. Model permissions and free-tier quotas depend on your project. See https://ai.google.dev/gemini-api/docs/openai. Do not commit API keys. Actual Gemini tool-calling test remains pending.
