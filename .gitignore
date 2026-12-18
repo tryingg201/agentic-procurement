@@ -1,0 +1,24 @@
+# Credentials and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+# Python and local data
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+*.db
+*.sqlite3
+# Generated results (commit curated reproducible reports separately)
+artifacts/
+logs/
+.DS_Store
