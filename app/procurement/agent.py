@@ -176,7 +176,8 @@ class ProcurementAgent:
                             evidence[(name,request.product_id)]=body["data"]
                         if name=="get_supplier_offer":
                             evidence[(name,params.get("offer_id"))]=body["data"]
-                    assistant_calls.append({"id":cid,"type":"function","function":{"name":name,"arguments":raw if isinstance(raw,str) else json.dumps(raw)}})
+                    # Preserve provider-supplied tool-call metadata, including Gemini thought signatures.
+                    assistant_calls.append({**call,"id":cid,"type":"function","function":{**fn,"name":name,"arguments":raw if isinstance(raw,str) else json.dumps(raw)}})
                     tool_messages.append({"role":"tool","tool_call_id":cid,"content":json.dumps(body,ensure_ascii=False)})
                 messages.append({"role":"assistant","content":message.get("content") or "", "tool_calls":assistant_calls})
                 messages.extend(tool_messages)
