@@ -35,13 +35,18 @@ class ChatModel:
     def chat(self, messages, tools):
         payload = {"model": self.model, "messages": messages, "tools": tools,
                    "tool_choice": "auto", "temperature": 0, "max_tokens": 2048, "stream": False}
+        # Optional provider-specific fields, e.g. LLM_EXTRA_BODY='{"reasoning_effort":"none"}' to turn off
+        # slow "thinking" on local reasoning models. Unset = unchanged behaviour.
+        extra = os.getenv("LLM_EXTRA_BODY")
+        if extra:
+            payload.update(json.loads(extra))
         headers = {"Content-Type": "application/json"}
         if self.key:
             headers["Authorization"] = "Bearer " + self.key
         req = Request(self.url + "/chat/completions", data=json.dumps(payload).encode(), headers=headers)
         start = time.monotonic()
         try:
-            with urlopen(req, timeout=60) as response:
+            with urlopen(req, timeout=float(os.getenv("LLM_TIMEOUT_SECONDS", "60"))) as response:
                 result = json.loads(response.read())
             message = result["choices"][0]["message"]
         except HTTPError as exc:
