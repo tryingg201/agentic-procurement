@@ -21,7 +21,7 @@ def rationale_currency_check(case, result):
     rationale = plan.get("rationale", "")
     # Recognize explicit conventional 'EGP 24,000' / '24,000 EGP' forms only.
     number = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
-    pattern = rf"(?i)\bEGP\s+({number})(?![\d,.])|(?<![\d,.])({number})\s+EGP\b"
+    pattern = rf"(?i)\bEGP\s+({number})(?![\d,]|\.\d)|(?<![\d,.])({number})\s+EGP\b"
     amounts = [Decimal((a or b).replace(",", "")) for a,b in re.findall(pattern, rationale)]
     if not amounts:
         return {"status":"no_explicit_egp_amount", "unsupported_egp_amounts":[]}
