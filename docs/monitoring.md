@@ -44,8 +44,8 @@ screenshots for the report.
 ## Drift test
 
 `python monitoring/drift.py artifacts/sim/<run>/sessions.jsonl` computes PSI and the two-sample KS test per feature,
-using the `normal` phase as reference. Seed-7 run: quantity PSI ≈ 7.2 (KS p ≈ 3e-23) in the drift phase;
-quantity PSI ≈ 0.09 (no drift) in the fault storm, where only tool and LLM-call counts shifted. The simulator also
+using the `normal` phase as reference. Seed-7 run (scripted models): quantity PSI 6.29 (KS p ≈ 5e-20) in the drift
+phase; quantity PSI 0.11 (below the 0.2 alert line) in the fault storm, where mainly tool and LLM-call counts shifted. The simulator also
 pushes a live rolling PSI gauge (`agent_drift_psi`) that drives the `InputDrift` alert.
 
 ## Shadow rollout

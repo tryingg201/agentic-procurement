@@ -49,5 +49,6 @@ running the system (simulator, eval runner, red team), not by reading code.
   every eval artifact records `prompt_version` and `prompt_sha256`.
 - **Shadow experiment:** `python -m simulator.traffic --shadow-prompt compliance-v2` runs v2 next to v1 on the same
   sessions with a dry-run tool set (no writes) and reports decision agreement (`shadow_agreement` in the summary;
-  0.964 with scripted models, where all disagreements came from injected tool faults on the primary path).
+  0.978 over 267 shadowed sessions with scripted models, seed 7; all 6 disagreements were fault-storm sessions where
+  injected tool faults made the primary path fail safe).
   With a live model this is the v1→v2 rollout check before switching the default.

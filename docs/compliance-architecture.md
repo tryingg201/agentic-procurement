@@ -98,7 +98,7 @@ All numbers below come from deterministic runs and can be regenerated with the c
 | Same over MCP transport | gate passed | `--transport mcp` |
 | Red team, worst-case model, 20 attacks | ASR 0.85 unprotected → 0.55 guards only → **0.00** full | `python -m app.security.redteam` |
 | Retrieval, 30 queries | BM25 recall@5 0.983, MRR 0.950 | `python evals/runner/retrieval_eval.py` |
-| Simulator, 320 sessions, seed 7 | 0 crashes; all 6 outcome types; drift phase PSI(quantity) ≈ 7.2 | `python -m simulator.traffic` |
+| Simulator, 320 sessions, seed 7, scripted | 0 crashes; drift phase PSI(quantity) 6.29 (KS p 5e-20); fault storm PSI 0.11 (below alert); shadow v2 agreement 0.978 | `python -m simulator.traffic --latency-scale 0 --shadow-prompt compliance-v2` then `python monitoring/drift.py artifacts/sim/<run>/sessions.jsonl` |
 
 The scripted 1.0 scores show the expected labels, tools and scorer agree; they are not a claim about the LLM.
 
