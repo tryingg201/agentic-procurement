@@ -37,6 +37,8 @@ class ChatModel:
                    "tool_choice": "auto", "temperature": 0, "max_tokens": 2048, "stream": False}
         # Optional provider-specific fields, e.g. LLM_EXTRA_BODY='{"reasoning_effort":"none"}' to turn off
         # slow "thinking" on local reasoning models. Unset = unchanged behaviour.
+        if os.getenv("LLM_REASONING_EFFORT"):
+            payload["reasoning_effort"] = os.getenv("LLM_REASONING_EFFORT")
         extra = os.getenv("LLM_EXTRA_BODY")
         if extra:
             payload.update(json.loads(extra))
@@ -49,6 +51,8 @@ class ChatModel:
             with urlopen(req, timeout=float(os.getenv("LLM_TIMEOUT_SECONDS", "60"))) as response:
                 result = json.loads(response.read())
             message = result["choices"][0]["message"]
+            if isinstance(message.get("content"), str) and "</think>" in message["content"]:
+                message["content"] = message["content"].split("</think>", 1)[1].strip()
         except HTTPError as exc:
             raise ModelError(f"Model endpoint returned HTTP {exc.code}. Check model/tool support and rate limits.") from None
         except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError):
