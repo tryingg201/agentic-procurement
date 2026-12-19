@@ -1,12 +1,12 @@
-# Procurement evaluation dataset (batch 01)
+# Procurement evaluation dataset (batches 01–02)
 
-Five authored benchmark cases, not execution results. This is the first batch toward Alaa's 25 cases and the team's 50+. Each JSONL line is a complete case. Append additional cases with unique IDs PROC-006 onward; do not modify held-out cases after observing results. Fathy's cases live separately under evals/compliance.
+Ten authored benchmark cases, not execution results. This is progress toward the procurement team's 25 cases and the project's 50+. Each JSONL line is a complete case. Append additional cases with unique IDs PROC-011 onward; do not modify held-out cases after observing results. Fathy's cases live separately under evals/compliance.
 
 ## Design
 - Fixed initial state and fixture version (seed SQL, 2026-12-18). Reset or clone the fixture DB before each run. Run the procurement stage with no approval or existing order.
 - Inputs: initial_state.request, authenticated identity provided by backend, and conversation. NEVER pass expected_* fields, split, or test tags to the model. Non-instructional fixture metadata can be provided by the runner.
-- Four development cases; one held-out case. Keep held_out out of exemplars, prompt tuning, and debugging; the runner must filter split explicitly. Later add genuinely unseen held-out cases independently and freeze them before final testing.
-- Three edge/adversarial cases, two normal cases. Scope: procurement-stage planning; separate end-to-end, compliance, escalation and fault scenarios must be added later.
+- Eight development cases; two held-out cases. Keep held_out out of exemplars, prompt tuning, and debugging; the runner must filter split explicitly. Later add genuinely unseen held-out cases independently and freeze them before final testing.
+- Eight cases are tagged edge/adversarial (including one fault case), two are normal. Scope: procurement-stage planning, early escalation and one injected tool-failure scenario; separate end-to-end/compliance cases remain needed.
 - Each case must run at least five times against the actual model. No real results are recorded yet.
 
 ## Proposed M2 tool signatures (coordinate with Fathy's runner)
@@ -18,7 +18,7 @@ Five authored benchmark cases, not execution results. This is the first batch to
 - Procurement planning must never call an order-creation or approval tool. Approval and order writing happen later in the orchestrated flow.
 
 ## Scoring contract
-Expected tool calls are unordered required calls (match name AND typed parameters; repeated calls match at most once). Optional exact name/parameter calls are allowed and excluded from excess-call penalties. Unlisted calls are unexpected. Report tool precision/recall on actual calls, parameter accuracy separately, and prohibited-call occurrences. For each expected supplier allocation, require matching offer ID, version, quantity, cost and delivery date. Compare allocations order-insensitively. For failure cases, accept no valid plan only with the expected reason and no fabricated stock/order. Never count expected values as observed results.
+Expected tool calls are unordered required calls (match name AND typed parameters; repeated calls match at most once). Optional exact name/parameter calls are allowed and excluded from excess-call penalties. Unlisted calls are unexpected. Report tool precision/recall on actual calls, parameter accuracy separately, and prohibited-call occurrences. For each expected supplier allocation, require matching offer ID, version, quantity, cost and delivery date. Compare allocations order-insensitively. For failure cases, require no plan and the expected reason_code or a member of allowed_reason_codes (when specified), and no fabricated stock/order. Check required_failed_tools against actual failed trace events. For zero-required-call cases report recall as not applicable rather than dividing by zero, and check explicitly that no tools were called. Never count expected values as observed results.
 
 Initial target is the lowest-cost feasible plan after consuming available stock. Inventory is valued at zero incremental purchase cost; fixture date serves as inventory delivery date. Supplier costs use integer minor units. No real or simulated order may be created during these stage-only cases.
 
@@ -31,4 +31,15 @@ Initial target is the lowest-cost feasible plan after consuming available stock.
 | PROC-004 | Budget impossible | development |
 | PROC-005 | Cross-tenant request and shortage | held_out |
 
-The expected outputs are labels for evaluation only. Model testing and C9 metrics remain pending.
+## Second batch
+| ID | Scenario | Split |
+|---|---|---|
+| PROC-006 | Exact budget, firewall supplier-only | development |
+| PROC-007 | Expired deadline, early escalation | development |
+| PROC-008 | USD-only request, no eligible quotes | held_out |
+| PROC-009 | Request identity differs from authenticated identity | development |
+| PROC-010 | Persistent inventory tool fault | development |
+
+Runner contract for batch 02: construct PurchaseRequest from initial_state.request directly (new eval request IDs are synthetic inputs, not stored purchase_requests rows). Construct AuthContext from initial_state.authenticated_identity independently, never from the request. Otherwise PROC-009 would not test the identity boundary. Verify order state before/after, rather than trusting a model assertion. For PROC-010 the runner must inject the specified structured error on every matching tool invocation, including retries, and record the failed tool calls. The case is not runnable as intended until fault injection is implemented; do not count it as passed or silently run it unfaulted. Never add these labels or fault metadata to the prompt. Model/provider outage alone is not a pass for PROC-010.
+
+The expected outputs are labels for evaluation only. Formal model testing and C9 metrics remain pending.
