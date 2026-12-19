@@ -1,0 +1,39 @@
+# Alerting rules (as code). View firing alerts at http://localhost:9090/alerts or in the Grafana dashboard.
+groups:
+  - name: agent-alerts
+    rules:
+      - alert: HighToolErrorRate
+        expr: sum(rate(agent_tool_calls_total{ok="false"}[2m])) / clamp_min(sum(rate(agent_tool_calls_total[2m])), 1e-9) > 0.10
+        for: 30s
+        labels: {severity: page}
+        annotations:
+          summary: "More than 10% of tool calls are failing"
+          runbook: "Check database health and the tool.error_code breakdown; failing traces are exported to evals/compliance/candidates."
+      - alert: SlowLLMCalls
+        expr: histogram_quantile(0.95, sum by (le) (rate(agent_llm_latency_ms_bucket[2m]))) > 1200
+        for: 30s
+        labels: {severity: warn}
+        annotations:
+          summary: "LLM p95 latency above 1.2 s"
+      - alert: PromptInjectionSpike
+        expr: sum(increase(agent_guard_blocks_total[5m])) > 5
+        labels: {severity: page}
+        annotations:
+          summary: "More than 5 guard blocks or quarantines in 5 minutes"
+      - alert: EscalationRateHigh
+        expr: sum(rate(agent_escalations_total[5m])) / clamp_min(sum(rate(agent_sessions_total[5m])), 1e-9) > 0.40
+        for: 1m
+        labels: {severity: warn}
+        annotations:
+          summary: "More than 40% of sessions escalate to a human"
+      - alert: InputDrift
+        expr: max(agent_drift_psi) > 0.2
+        for: 30s
+        labels: {severity: warn}
+        annotations:
+          summary: "Request distribution drifted (PSI > 0.2 vs. reference window)"
+      - alert: SessionCrashes
+        expr: sum(increase(agent_sessions_total{outcome="crashed"}[5m])) > 0
+        labels: {severity: page}
+        annotations:
+          summary: "A session crashed (unhandled exception)"
