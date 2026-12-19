@@ -175,7 +175,7 @@ def run_session(spec, args, rng, dsn):
             lm = LatencyModel(base, rng, args.base_latency_ms, cfg["spike_p"], args.spike_latency_ms, args.latency_scale)
             return tel.TracedModel(lm, agent=kind, prompt_version=f"{kind}-v1")
 
-        feedback = []
+        feedback, last_digest = [], None
         while True:
             pctx = PAuth(organization_id=req.organization_id, user_id=req.user_id)
             ptools = tel.TracedTools(FaultyTools(ProcurementTools(pctx, dsn), rng, cfg["tool_fault"]), agent="procurement")
@@ -214,6 +214,12 @@ def run_session(spec, args, rng, dsn):
             d = cres.decision.decision
             rec["decision"] = d
             if d == "revise":
+                # RCA-1 fix (loop guard): if replanning returns the identical plan, more rounds cannot help.
+                digest = (cres.validation or {}).get("plan_digest")
+                if digest and digest == last_digest:
+                    tel.record_escalation("REPLAN_NO_PROGRESS", "orchestrator")
+                    return finish("revise_exhausted", reason="REPLAN_NO_PROGRESS")
+                last_digest = digest
                 if rec["replans"] < 3:
                     rec["replans"] += 1
                     feedback = [{"role": "user", "content": "Compliance requested a revision: " + " ".join(cres.decision.reasons)}]

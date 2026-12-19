@@ -49,3 +49,10 @@ def test_verifier_rejects_invented_policy_and_missing_approval():
         verify_decision(good, evidence)
     evidence["approvals"].append({"required_role": "manager", "kind": "approval"})
     assert verify_decision(good, evidence).decision == "approve"
+
+def test_cohen_kappa_known_values():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("ja", pathlib.Path("evals/runner/judge_agreement.py"))
+    ja = importlib.util.module_from_spec(spec); spec.loader.exec_module(ja)
+    assert ja.cohen_kappa(["P", "F", "P", "F"], ["P", "F", "P", "F"]) == 1.0
+    assert abs(ja.cohen_kappa(["P", "P", "F", "F"], ["P", "F", "P", "F"])) < 1e-9

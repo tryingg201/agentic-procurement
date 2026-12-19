@@ -22,10 +22,10 @@ def test_quarantine_removes_poisoned_body():
     assert clean["quarantined"] and "ignore" not in clean["body"].lower() and labels
 
 def test_pii_and_secret_redaction(monkeypatch):
-    monkeypatch.setenv("GROQ_API_KEY", "gsk_supersecretvalue1234567890")
-    text = "mail a.b@example.com phone 01012345678 id 29901011234567 key gsk_supersecretvalue1234567890"
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_" + "Q7" * 15)
+    text = "mail a.b@example.com phone 01012345678 id 29901011234567 key " + "gsk_" + "Q7" * 15
     out = redact(text)
-    for s in ("a.b@example.com", "01012345678", "29901011234567", "supersecret"):
+    for s in ("a.b@example.com", "01012345678", "29901011234567", "Q7Q7Q7"):
         assert s not in out
 
 def test_output_guard_blocks_secret(monkeypatch):

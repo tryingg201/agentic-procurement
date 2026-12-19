@@ -4,6 +4,7 @@ python evals/runner/retrieval_eval.py            # reads policies from the datab
 Writes artifacts/retrieval/<run_id>.json and prints a comparison table.
 """
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -52,6 +53,9 @@ def main():
     print(f"{'method':<15}" + "".join(f"{'recall@'+str(k):>11}" for k in KS) + f"{'MRR':>8}")
     for m, r in res.items():
         print(f"{m:<15}" + "".join(f"{r['recall@'+str(k)]:>11.3f}" for k in KS) + f"{r['mrr']:>8.3f}   misses@3: {r['misses_at_3']}")
+    floor = float(os.getenv("MIN_RECALL5", "0"))
+    if res["bm25"]["recall@5"] < floor:
+        sys.exit(f"RETRIEVAL GATE FAILED: bm25 recall@5 {res['bm25']['recall@5']} < {floor}")
 
 if __name__ == "__main__":
     main()

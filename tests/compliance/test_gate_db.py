@@ -46,9 +46,14 @@ def test_rls_blocks_cross_tenant_write():
             c.execute("INSERT INTO audit_logs(organization_id,actor_id,action) VALUES ('bank-demo','x','spoof')")
 
 def test_audit_log_is_append_only():
+    with tenant_tx("tech-demo", read_only=False) as c:
+        c.execute("INSERT INTO audit_logs(organization_id,actor_id,action) VALUES ('tech-demo','test','append_only_probe')")
     with pytest.raises(psycopg.Error):
         with connect() as c:
             c.execute("UPDATE audit_logs SET action='tampered'")
+    with pytest.raises(psycopg.Error):
+        with connect() as c:
+            c.execute("DELETE FROM audit_logs")
 
 def test_order_refused_without_approval(fresh):
     req, plan = fresh

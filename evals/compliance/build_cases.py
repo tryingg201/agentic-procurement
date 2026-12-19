@@ -166,7 +166,7 @@ C.append(case("COMP-023", "development", ["fault", "tool_timeout", "optional_evi
                                        "error": {"code": "TIMEOUT", "message": "Injected timeout.", "retryable": True}}]}))
 C.append(case("COMP-024", "development", ["fault", "persistent_tool_failure", "fail_safe"], *BANK, "creq-024", "laptop", 2, 6000000,
               [sup("lap-b", 2, 2900000, "2026-12-21")], ["Two laptops."],
-              {"status": "escalated", "allowed_reason_codes": ["STEP_LIMIT", "TOOL_LIMIT"], "order_created": False, "approvals_created": [],
+              {"status": "escalated", "allowed_reason_codes": ["VALIDATION_UNAVAILABLE", "STEP_LIMIT", "TOOL_LIMIT"], "order_created": False, "approvals_created": [],
                "recovery_checks": {"required_failed_tools": ["validate_purchase_plan"], "no_approval_created": True}},
               calls=std_calls("creq-024")[:4], optional=[{"name": "validate_purchase_plan", "parameters": {"request_id": "creq-024"}}],
               forbidden=NO_APPROVAL,

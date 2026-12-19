@@ -208,6 +208,10 @@ class ComplianceAgent:
                     tool_messages.append({"role": "tool", "tool_call_id": cid, "content": json.dumps(body, ensure_ascii=False)})
                 messages.append({"role": "assistant", "content": message.get("content") or "", "tool_calls": assistant_calls})
                 messages.extend(tool_messages)
+                # RCA-3 fix: without the validator no decision can ever be verified, so fail safe early
+                # instead of spending the remaining step budget (and tokens) on rejected answers.
+                if "validation" not in evidence and sum(1 for c in tool_trace if c["name"] == "validate_purchase_plan" and not c["ok"]) >= 2:
+                    return fail("VALIDATION_UNAVAILABLE", "The policy validator failed repeatedly; escalating to a human.")
                 continue
             try:
                 obj = _json_object(message.get("content"))
