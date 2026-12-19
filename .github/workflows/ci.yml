@@ -1,0 +1,38 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PROCUREMENT_DB_PASSWORD: ci-only-password
+      PGPASSWORD: ci-only-password
+      PYTHONPATH: .
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: procurement
+          POSTGRES_USER: procurement
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U procurement -d procurement"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-procurement.txt prometheus-client
+      - name: Load schema and seed
+        run: |
+          psql -h 127.0.0.1 -p 5433 -U procurement -d procurement -v ON_ERROR_STOP=1 -f data/procurement/001_schema.sql
+          psql -h 127.0.0.1 -p 5433 -U procurement -d procurement -v ON_ERROR_STOP=1 -f data/procurement/002_seed.sql
+      - name: Unit and integration tests
+        run: python -m unittest discover -s tests/procurement -p "test_*.py" -v
+      - name: Fault-injection regression (fake LLM, no API calls)
+        run: |
+          python -m app.simulator.run_sessions --sessions 100 --fault-rate 0.3 --delay 0 --port 8001 | tee sim.json
+          if grep -q '"crash' sim.json; then echo "Regression: unhandled crash"; exit 1; fi
+          if ! grep -q 'plan_proposed' sim.json; then echo "Regression: no plans produced"; exit 1; fi

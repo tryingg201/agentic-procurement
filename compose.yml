@@ -1,0 +1,46 @@
+name: agentic-procurement
+services:
+  procurement-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: procurement
+      POSTGRES_USER: procurement
+      POSTGRES_PASSWORD: ${PROCUREMENT_DB_PASSWORD:?Set PROCUREMENT_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./data/procurement/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./data/procurement/002_seed.sql:/docker-entrypoint-initdb.d/002_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U procurement -d procurement -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  simulator:
+    build: .
+    command: ["python", "-m", "app.simulator.run_sessions", "--sessions", "400", "--fault-rate", "0.3", "--delay", "1", "--port", "8001", "--linger"]
+    environment:
+      PROCUREMENT_DB_PASSWORD: ${PROCUREMENT_DB_PASSWORD:?Set PROCUREMENT_DB_PASSWORD}
+      DATABASE_URL: postgresql://procurement:${PROCUREMENT_DB_PASSWORD}@procurement-db:5432/procurement
+    depends_on:
+      procurement-db:
+        condition: service_healthy
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["127.0.0.1:9090:9090"]
+    depends_on: [simulator]
+  grafana:
+    image: grafana/grafana:11.2.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3001:3000"]
+    depends_on: [prometheus]
+volumes:
+  db_data:

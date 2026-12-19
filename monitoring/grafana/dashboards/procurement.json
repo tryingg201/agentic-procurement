@@ -1,0 +1,12 @@
+{"title":"Procurement Agent","uid":"proc-agent","schemaVersion":39,"refresh":"5s","time":{"from":"now-15m","to":"now"},
+"panels":[
+{"id":1,"type":"timeseries","title":"Sessions by status","gridPos":{"x":0,"y":0,"w":12,"h":8},"datasource":"Prometheus",
+ "targets":[{"expr":"sum by (status) (rate(sim_sessions_total[1m]))","legendFormat":"{{status}}"}]},
+{"id":2,"type":"timeseries","title":"Escalations by reason","gridPos":{"x":12,"y":0,"w":12,"h":8},"datasource":"Prometheus",
+ "targets":[{"expr":"sum by (reason) (rate(sim_sessions_total{status=\"escalated\"}[1m]))","legendFormat":"{{reason}}"}]},
+{"id":3,"type":"timeseries","title":"Injected faults","gridPos":{"x":0,"y":8,"w":12,"h":8},"datasource":"Prometheus",
+ "targets":[{"expr":"sum by (fault) (rate(sim_faults_injected_total[1m]))","legendFormat":"{{fault}}"}]},
+{"id":4,"type":"timeseries","title":"p95 session latency (s)","gridPos":{"x":12,"y":8,"w":12,"h":8},"datasource":"Prometheus",
+ "targets":[{"expr":"histogram_quantile(0.95, sum by (le) (rate(sim_session_seconds_bucket[1m])))"}]},
+{"id":5,"type":"stat","title":"Crashes","gridPos":{"x":0,"y":16,"w":6,"h":4},"datasource":"Prometheus",
+ "targets":[{"expr":"sum(sim_session_crashes_total)"}]}]}
