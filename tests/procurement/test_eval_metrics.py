@@ -1,6 +1,6 @@
 """Evaluation scorer tests; no database or model required."""
 import unittest
-from app.procurement.eval_metrics import score_case, aggregate
+from app.procurement.eval_metrics import score_case, aggregate, rationale_currency_check
 
 def call(name, **params):
     return {"name":name,"parameters":params}
@@ -58,6 +58,17 @@ class EvalMetricTests(unittest.TestCase):
         self.case["expected_outcome"]={"status":"plan_proposed","total_minor":100,"allocations":[]}
         self.result.update(status="plan_proposed",reason_code=None,plan={"total_minor":99,"allocations":[]})
         self.assertFalse(self.score()["task_success"])
+
+    def test_rationale_minor_unit_mismatch(self):
+        plan={"currency":"EGP","total_minor":18000000,"rationale":"Catalog price 18,000,000 EGP.",
+              "allocations":[{"unit_price_minor":18000000,"quantity":1}]}
+        check=rationale_currency_check({},{"plan":plan})
+        self.assertEqual(check["status"],"unsupported_egp_amount")
+        self.assertEqual(check["unsupported_egp_amounts"],["18000000"])
+        plan["rationale"]="Catalog price EGP 180,000."
+        self.assertEqual(rationale_currency_check({},{"plan":plan})["status"],"consistent_with_known_amounts")
+        plan["rationale"]="Used stock and the verified supplier quote."
+        self.assertEqual(rationale_currency_check({},{"plan":plan})["status"],"no_explicit_egp_amount")
 
     def test_aggregate(self):
         s=self.score()
