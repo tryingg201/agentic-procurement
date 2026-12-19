@@ -32,22 +32,37 @@ class ChatModel:
         else:
             raise ModelError("LLM_PROVIDER must be ollama, groq, or gemini.")
 
+    
     def chat(self, messages, tools):
         payload = {"model": self.model, "messages": messages, "tools": tools,
                    "tool_choice": "auto", "temperature": 0, "max_tokens": 2048, "stream": False}
-        headers = {"Content-Type": "application/json"}
+        headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "agentic-procurement/1.0"
+        }
         if self.key:
             headers["Authorization"] = "Bearer " + self.key
+
         req = Request(self.url + "/chat/completions", data=json.dumps(payload).encode(), headers=headers)
         start = time.monotonic()
+
         try:
             with urlopen(req, timeout=60) as response:
                 result = json.loads(response.read())
             message = result["choices"][0]["message"]
+
         except HTTPError as exc:
-            raise ModelError(f"Model endpoint returned HTTP {exc.code}. Check model/tool support and rate limits.") from None
+            error_body = exc.read().decode("utf-8", errors="replace")
+            raise ModelError(
+                f"HTTP {exc.code}: {error_body[:1500]}"
+            ) from None
+
         except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError):
             raise ModelError("Model endpoint unavailable or returned an invalid response.") from None
-        return message, {"model": self.model, "provider": self.provider,
-                         "latency_ms": round((time.monotonic()-start)*1000),
-                         "usage": result.get("usage") or {}}
+
+        return message, {
+            "model": self.model,
+            "provider": self.provider,
+            "latency_ms": round((time.monotonic()-start)*1000),
+            "usage": result.get("usage") or {}
+        }
