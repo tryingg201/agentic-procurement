@@ -5,6 +5,7 @@ from datetime import date
 from prometheus_client import Counter as PC, Histogram, start_http_server
 from app.procurement.agent import ProcurementAgent
 from app.procurement.tools import AuthContext, ProcurementTools
+from app.procurement.privacy import redact_sensitive
 from app.shared.contracts import PurchaseRequest
 from app.simulator.fake_model import FakeModel, FAULTS
 
@@ -57,9 +58,23 @@ def main():
         SESSIONS.labels(status, reason, fault).inc()
         summary[(status, reason, fault)] += 1
         if a.smoke:
-            print(req.request_id, fault, "->", res.model_dump(mode="json") if res else (status, reason))
+            log_record = {
+                "request_id": req.request_id,
+                "fault": fault,
+                "result": (
+                    res.model_dump(mode="json")
+                    if res else {"status": status, "reason": reason}
+                ),
+            }
+            print(json.dumps(
+                redact_sensitive(log_record), ensure_ascii=False
+            ))
         time.sleep(a.delay)
-    print(json.dumps({f"{k[0]}|{k[1]}|{k[2]}": v for k, v in sorted(summary.items())}, indent=1))
+    summary_record = {
+        f"{k[0]}|{k[1]}|{k[2]}": v
+        for k, v in sorted(summary.items())
+    }
+    print(json.dumps(redact_sensitive(summary_record), indent=1))
     if a.linger and not a.smoke:
         while True:
             time.sleep(60)

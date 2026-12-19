@@ -524,8 +524,166 @@ async def evaluate_one(case, model, baseline):
                 "Evaluation stopped."
             )
 
+def load_retry_selection(source_folder):
+    """Select runs affected by model unavailability."""
 
-def run_final():
+    source_folder = Path(source_folder)
+
+    records = [
+        json.loads(line)
+        for line in (source_folder / "runs.jsonl")
+        .read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
+    selection = set()
+    seen = set()
+
+    for record in records:
+        key = run_key(record)
+
+        if key in seen:
+            raise RuntimeError(
+                f"Duplicate run: {key}"
+            )
+
+        seen.add(key)
+
+        result = record["result"]
+
+        if (
+            result["status"] == "escalated"
+            and result["reason_code"] == "MODEL_UNAVAILABLE"
+        ):
+            selection.add(key)
+
+    return selection
+
+
+def run_key(record):
+    return record["case_id"], record["repetition"]
+
+
+def records_by_key(records, expected_keys, label):
+    expected_keys = set(expected_keys)
+    indexed = {}
+
+    for record in records:
+        key = run_key(record)
+        if key in indexed:
+            raise RuntimeError(f"Duplicate {label} run: {key}")
+        if key not in expected_keys:
+            raise RuntimeError(f"Unexpected {label} run: {key}")
+        indexed[key] = record
+
+    missing = expected_keys - set(indexed)
+    if missing:
+        raise RuntimeError(
+            f"Missing {label} runs: {sorted(missing)}"
+        )
+
+    return indexed
+
+
+def combine_retry_records(
+    original_records, retry_records, selection, expected_keys
+):
+    """Replace only selected original records with their retry results."""
+
+    selection = set(selection)
+    unexpected_selection = selection - set(expected_keys)
+    if unexpected_selection:
+        raise RuntimeError(
+            f"Unexpected retry selection: "
+            f"{sorted(unexpected_selection)}"
+        )
+
+    original = records_by_key(
+        original_records, expected_keys, "original"
+    )
+    retry = records_by_key(
+        retry_records, selection, "retry"
+    )
+    return [
+        retry[key] if key in selection else original[key]
+        for key in expected_keys
+    ]
+
+
+def is_provider_error(record):
+    result = record.get("result", {})
+    return (
+        result.get("status") == "escalated"
+        and result.get("reason_code") == "MODEL_UNAVAILABLE"
+    )
+
+
+def summarize_records(records):
+    provider_errors = [
+        record for record in records
+        if is_provider_error(record)
+    ]
+    evaluated = [
+        record for record in records
+        if not is_provider_error(record)
+    ]
+    summary = aggregate(evaluated)
+    summary["record_count"] = len(records)
+    summary["model_evaluation_count"] = len(evaluated)
+    summary["unresolved_provider_errors"] = [
+        {
+            "case_id": record["case_id"],
+            "repetition": record["repetition"],
+            "reason_code": record["result"]["reason_code"],
+        }
+        for record in provider_errors
+    ]
+    return summary
+
+
+def validate_retry_metadata(source_folder, current):
+    """Ensure retry conditions match the original run."""
+
+    source_folder = Path(source_folder)
+
+    previous = json.loads(
+        (source_folder / "metadata.json")
+        .read_text(encoding="utf-8")
+    )
+
+    required_fields = (
+        "provider",
+        "model",
+        "split",
+        "prompt_version",
+        "prompt_sha256",
+        "dataset_sha256",
+        "baseline_db_sha256",
+        "llm_source_sha256",
+        "repetitions",
+        "database_port",
+        "llm_delay_seconds",
+        "delay_seconds",
+    )
+
+    if not previous.get("run_id"):
+        raise RuntimeError("Missing metadata field: run_id")
+
+    for field in required_fields:
+        if field not in previous or field not in current:
+            raise RuntimeError(
+                f"Missing metadata field: {field}"
+            )
+
+        if previous[field] != current[field]:
+            raise RuntimeError(
+                f"Retry metadata mismatch: {field}"
+            )
+
+    return previous["run_id"]
+
+
+def run_final(only_failed_from=None, dry_run=False):
     baseline = snapshot()
 
     old_meta = json.loads(
@@ -559,19 +717,7 @@ def run_final():
             "as the development benchmark"
         )
 
-    run_id = datetime.now(
-        timezone.utc
-    ).strftime("%Y%m%dT%H%M%S%fZ")
-
-    folder = (
-        Path("artifacts/procurement")
-        / f"heldout-{run_id}"
-    )
-
-    folder.mkdir(parents=True, exist_ok=False)
-
     metadata = {
-        "run_id": run_id,
         "provider": model.provider,
         "model": model.model,
         "split": "held_out",
@@ -589,7 +735,65 @@ def run_final():
         "llm_delay_seconds": 6,
         "delay_seconds": 15,
     }
+    selection = None
+    source_run_id = None
+    source_records = None
+    expected_keys = [
+        (case["id"], i)
+        for case in load_heldout()
+        for i in range(1, 6)
+    ]
 
+    if only_failed_from is not None:
+        source_run_id = validate_retry_metadata(
+            only_failed_from, metadata
+        )
+
+        selection = load_retry_selection(
+            only_failed_from
+        )
+
+        source_records = [
+            json.loads(line)
+            for line in (
+                Path(only_failed_from) / "runs.jsonl"
+            ).read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        records_by_key(source_records, expected_keys, "original")
+
+        if not selection:
+            raise RuntimeError("No eligible retry runs")
+
+        if not selection.issubset(set(expected_keys)):
+            raise RuntimeError("Invalid retry selection")
+
+        metadata["retry_of"] = source_run_id
+        metadata["retry_count"] = len(selection)
+
+        print(
+            "Selected retry runs:",
+            len(selection),
+            "of",
+            len(expected_keys),
+        )
+        for case_id, repetition in sorted(selection):
+            print(f"  {case_id} #{repetition}")
+
+    if dry_run:
+        print("Dry run: runtime configuration and retry metadata validated.")
+        print("No model calls made; no artifact folder created.")
+        return None
+
+    run_id = datetime.now(
+        timezone.utc
+    ).strftime("%Y%m%dT%H%M%S%fZ")
+    metadata["run_id"] = run_id
+    folder = (
+        Path("artifacts/procurement")
+        / f"heldout-{run_id}"
+    )
+    folder.mkdir(parents=True, exist_ok=False)
     (folder / "metadata.json").write_text(
         json.dumps(metadata, indent=2),
         encoding="utf-8",
@@ -603,6 +807,11 @@ def run_final():
 
         for case in load_heldout():
             for i in range(1, 6):
+
+                if selection is not None:
+                    if (case["id"], i) not in selection:
+                        continue
+
                 if records:
                     time.sleep(15)
 
@@ -640,13 +849,39 @@ def run_final():
                     flush=True,
                 )
 
-    summary = aggregate(records)
+    summary = (
+        summarize_records(records)
+        if selection is not None
+        else aggregate(records)
+    )
 
     (folder / "summary.json").write_text(
         json.dumps(summary, indent=2),
         encoding="utf-8",
     )
 
+    if selection is not None:
+        combined = combine_retry_records(
+            source_records,
+            records,
+            selection,
+            expected_keys,
+        )
+        combined_summary = summarize_records(combined)
+        with (folder / "combined_runs.jsonl").open(
+            "w", encoding="utf-8"
+        ) as log:
+            for record in combined:
+                log.write(json.dumps(record) + "\n")
+        (folder / "combined_summary.json").write_text(
+            json.dumps(combined_summary, indent=2),
+            encoding="utf-8",
+        )
+        print("Combined summary:")
+        print(json.dumps(combined_summary, indent=2))
+
+    if selection is not None:
+        print("Retry summary:")
     print(json.dumps(summary, indent=2))
     print("Saved:", folder)
 
@@ -658,13 +893,27 @@ def main():
         "--self-test",
         action="store_true",
     )
-
+    parser.add_argument(
+        "--only-failed-from",
+        type=Path,
+        default=None,
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+    )
     parser.add_argument(
         "--final",
         action="store_true",
     )
 
     args = parser.parse_args()
+    if args.only_failed_from and not args.final:
+        parser.error("--only-failed-from requires --final")
+    if args.dry_run and (
+        not args.final or not args.only_failed_from
+    ):
+        parser.error("--dry-run requires --final and --only-failed-from")
 
     verify_environment()
 
@@ -672,8 +921,10 @@ def main():
         test_fixture_restore()
 
     if args.final:
-        run_final()
-
+        run_final(
+            only_failed_from=args.only_failed_from,
+            dry_run=args.dry_run,
+        )
 
 if __name__ == "__main__":
     main()

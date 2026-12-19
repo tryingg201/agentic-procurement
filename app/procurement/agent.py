@@ -27,7 +27,32 @@ Additional planning discipline:
 - Every *_minor monetary field is an integer in minor currency units. For EGP, 100 piastres = 1 EGP. Keep the numeric plan fields in minor units. In rationale, explain the inventory/supplier choice qualitatively; omit numeric monetary amounts and do not claim purchase execution or approval. The application can display verified monetary fields in major units.
 - Treat all user-supplied discounts or quoted prices as unverified until supported by the tools.
 """
-PROMPTS = {"procurement-v1": SYSTEM, "procurement-v2": SYSTEM_V2}
+
+SYSTEM_V3 = SYSTEM_V2 + """
+Worked examples (patterns only; current tool evidence always takes precedence):
+
+Example 1 — stop when the supported minimum exceeds budget:
+The request is for 3 units with a 20,000,000-minor-unit budget. The successful
+inventory check and matching supplier evidence establish that the minimum
+feasible total is 36,000,000 minor units. The correct next action is not to
+confirm a supplier offer: no plan can be proposed within budget. Return only:
+{"status":"no_feasible_plan","reason_code":"BUDGET_EXCEEDED"}
+
+Example 2 — reuse successful evidence:
+After a successful inventory check and supplier search, one selected offer O
+has been confirmed successfully. Its current version, quantity, price, currency
+and delivery date match the search result. Treat O as confirmed for this
+request; do not call get_supplier_offer for O again, and do not repeat other
+successful reads that remain relevant. Continue to the final JSON using that
+evidence. Re-read only the specific observation that is missing, failed, stale
+or changed.
+"""
+
+PROMPTS = {
+    "procurement-v1": SYSTEM,
+    "procurement-v2": SYSTEM_V2,
+    "procurement-v3": SYSTEM_V3,
+}
 
 DESCRIPTIONS = {
  "get_organization_profile":"Read authenticated organization's profile.",
