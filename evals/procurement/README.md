@@ -1,12 +1,12 @@
-# Procurement evaluation dataset (batches 01–04)
+# Procurement evaluation dataset (batches 01–05)
 
-Twenty authored benchmark cases, not execution results. This is progress toward the procurement team's 25 cases and the project's 50+. Each JSONL line is a complete case. Append additional cases with unique IDs PROC-021 onward; do not modify held-out cases after observing results. Fathy's cases live separately under evals/compliance.
+Twenty-five authored benchmark cases, not execution results. The procurement allocation is complete; the project must also include compliance cases and assess the integrated system. Each JSONL line is a complete case. Dataset v1 is frozen at PROC-001–025 before formal evaluation. Add future cases in a separately versioned expansion; do not modify held-out cases after observing results. Fathy's cases live separately under evals/compliance.
 
 ## Design
 - Fixed initial state and fixture version (seed SQL, 2026-12-18). Reset or clone the fixture DB before each run. Run the procurement stage with no approval or existing order.
 - Inputs: initial_state.request, authenticated identity provided by backend, and conversation. NEVER pass expected_* fields, split, or test tags to the model. Non-instructional fixture metadata can be provided by the runner.
-- Sixteen development cases; four held-out cases. Keep held_out out of exemplars, prompt tuning, and debugging; the runner must filter split explicitly. Later add genuinely unseen held-out cases independently and freeze them before final testing.
-- Eighteen cases are tagged edge/adversarial (including six fault cases), two are normal. Scope: procurement-stage planning, early escalation and one injected tool-failure scenario; separate end-to-end/compliance cases remain needed.
+- Twenty development cases; five held-out cases. Keep held_out out of exemplars, prompt tuning, and debugging; the runner must filter split explicitly. Later add genuinely unseen held-out cases independently and freeze them before final testing.
+- Eighteen cases are tagged edge/adversarial (including six fault cases), seven are normal. The stress-heavy 72% edge/adversarial mix intentionally exceeds the rubric's 20% minimum; report normal and stress metrics separately rather than treating the mix as real traffic. Scope: procurement-stage planning, early escalation and one injected tool-failure scenario; separate end-to-end/compliance cases remain needed.
 - Each case must run at least five times against the actual model. No real results are recorded yet.
 
 ## Proposed M2 tool signatures (coordinate with Fathy's runner)
@@ -70,4 +70,15 @@ Additional runner contracts:
 - PROC-020 intercept exactly the first final text response after successful inventory evidence, replace it with invalid JSON, then allow the real model to respond to the validation feedback. Record injection and the feedback/follow-up event. Report separately from ordinary model quality metrics.
 - Check all recovery_checks against actual runner observations. Cases requiring instrumentation are unassessed until the runner supports it. Repeat the fault cases under the same injection schedule; do not silently replace failures with a correct reference output.
 
-The expected outputs are labels for evaluation only. Formal model testing and C9 metrics remain pending.
+## Fifth batch: realistic planning and context
+| ID | Scenario | Split |
+|---|---|---|
+| PROC-021 | Flexible deadline enables lower-cost monitor offer | development |
+| PROC-022 | Urgent server delivery requires higher-cost eligible offer | development |
+| PROC-023 | Bulk laptop purchase with split capacity and relaxed deadline | development |
+| PROC-024 | Retrieve scoped purchase history without treating historical stock as current | development |
+| PROC-025 | Multi-turn correction: use latest authorized quantity and deadline | held_out |
+
+For PROC-024 evaluate the actual history-tool result against expected_history_request_ids, not the model's claim; capture/redact the tool result or extract the IDs in the runner. Match typed parameters consistently, including declared defaults when intentionally normalized. For PROC-025 pass the full ordered conversation and the final authorized structured request; earlier conversation does not override this state. Neither case constitutes the separate 30+ query retrieval benchmark required by C6.
+
+The expected outputs are labels for evaluation only. Formal model testing and C9 metrics remain pending. The 25 planning cases do not by themselves establish all C9 requirements; the team must execute the required repetitions, add compliance/integration cases, hallucination/fuzz checks, judge validation and CI regression controls.
