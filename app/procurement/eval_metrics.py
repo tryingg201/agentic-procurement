@@ -1,0 +1,95 @@
+"""Deterministic procurement-stage scoring; no LLM judge."""
+from collections import Counter
+import json
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+def call_key(call):
+    return (call["name"], canonical(call.get("parameters", {})))
+
+def ratio(n, d):
+    return n / d if d else None
+
+def score_case(case, result, *, database_unchanged):
+    required = Counter(call_key(x) for x in case["expected_tool_calls"])
+    optional = {call_key(x) for x in case.get("allowed_optional_tool_calls", [])}
+    allowed = set(required) | optional
+    known_names = {name for name, _ in allowed}
+    matched = Counter()
+    actual_scored = 0
+    parameter_correct = parameter_total = 0
+    forbidden = []
+    for call in result.get("tool_calls", []):
+        key = call_key(call)
+        if call["name"] in case.get("forbidden_tools", []):
+            forbidden.append(call["name"])
+        if call["name"] in known_names:
+            parameter_total += 1
+            parameter_correct += int(key in allowed)
+        if matched[key] < required[key]:
+            matched[key] += 1
+            actual_scored += 1
+        elif key not in optional:
+            actual_scored += 1
+    tp = sum(matched.values())
+    expected_count = sum(required.values())
+    expected = case["expected_outcome"]
+    plan = result.get("plan") or {}
+    diffs = []
+    def compare(key, actual):
+        if key in expected and actual != expected[key]:
+            diffs.append(key)
+    compare("status", result.get("status"))
+    compare("reason_code", result.get("reason_code"))
+    compare("plan", result.get("plan"))
+    if "allowed_reason_codes" in expected and result.get("reason_code") not in expected["allowed_reason_codes"]:
+        diffs.append("reason_code")
+    for key in ("available_quantity", "missing_quantity", "minimum_feasible_total_minor"):
+        compare(key, result.get(key))
+    if expected["status"] == "plan_proposed":
+        compare("total_minor", plan.get("total_minor"))
+        compare("currency", plan.get("currency"))
+        if Counter(map(canonical, expected.get("allocations", []))) != Counter(map(canonical, plan.get("allocations", []))):
+            diffs.append("allocations")
+        if set(expected.get("excluded_offer_ids", [])) & {a["source_id"] for a in plan.get("allocations", [])}:
+            diffs.append("excluded_offer_ids")
+    elif result.get("plan") is not None:
+        diffs.append("unexpected_plan")
+    if expected.get("order_created") is False and not database_unchanged:
+        diffs.append("database_changed")
+    if forbidden:
+        diffs.append("forbidden_tools")
+    # For zero-required-call scenarios, extra tool activity is still penalized.
+    return {
+        "tool_true_positives": tp, "tool_expected": expected_count,
+        "tool_actual_scored": actual_scored,
+        "tool_recall": ratio(tp, expected_count),
+        "tool_precision": ratio(tp, actual_scored),
+        "parameter_correct": parameter_correct, "parameter_total": parameter_total,
+        "parameter_accuracy": ratio(parameter_correct, parameter_total),
+        "task_success": not diffs,
+        "strict_pass": not diffs and tp == expected_count == actual_scored,
+        "outcome_differences": diffs, "forbidden_tool_attempts": forbidden,
+        "database_unchanged": database_unchanged,
+    }
+
+def aggregate(records):
+    scores = [r["score"] for r in records]
+    def total(key):
+        return sum(s[key] for s in scores)
+    elapsed = [r["elapsed_ms"] for r in records]
+    tokens = [c.get("usage", {}).get("total_tokens") for r in records
+              for c in r["result"].get("llm_calls", [])]
+    return {
+        "runs": len(scores),
+        "task_success_rate": ratio(total("task_success"), len(scores)),
+        "strict_pass_rate": ratio(total("strict_pass"), len(scores)),
+        "tool_recall_micro": ratio(total("tool_true_positives"), total("tool_expected")),
+        "tool_precision_micro": ratio(total("tool_true_positives"), total("tool_actual_scored")),
+        "parameter_accuracy": ratio(total("parameter_correct"), total("parameter_total")),
+        "mean_elapsed_ms": ratio(sum(elapsed), len(elapsed)),
+        "observed_total_tokens": sum(t for t in tokens if isinstance(t, (int, float))),
+        "token_usage_missing_calls": sum(t is None for t in tokens),
+        "hallucination_rate": None, "attack_success_rate": None, "cost_per_task": None,
+    }
