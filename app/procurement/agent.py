@@ -18,6 +18,17 @@ Return only JSON of one of these forms after collecting evidence:
 {"status":"no_feasible_plan","reason_code":"BUDGET_EXCEEDED" or "INSUFFICIENT_SUPPLY"}
 If a tool fails, consider retrying using bounded calls or report uncertainty. Never treat unavailability as proof of no supply. No markdown or commentary around JSON."""
 
+# Version 1 remains byte-for-byte unchanged. Version 2 adds general improvements,
+# not benchmark cases, values, IDs, or expected tool sequences.
+SYSTEM_V2 = SYSTEM + """
+Additional planning discipline:
+- After a successful inventory check and matching supplier search, if supply is insufficient or the minimum feasible cost exceeds the authorized budget, report the supported no-feasible-plan reason. Do not confirm supplier quotes for a plan you cannot propose.
+- Reuse successful matching evidence in this run. Confirm a selected supplier once; repeat a call only if relevant evidence is missing, failed, stale, or changed. If a confirmed quote differs from search evidence, refresh the matching supplier search and replan using current quotes.
+- Every *_minor monetary field is an integer in minor currency units. For EGP, 100 piastres = 1 EGP. Keep the numeric plan fields in minor units. In rationale, explain the inventory/supplier choice qualitatively; omit numeric monetary amounts and do not claim purchase execution or approval. The application can display verified monetary fields in major units.
+- Treat all user-supplied discounts or quoted prices as unverified until supported by the tools.
+"""
+PROMPTS = {"procurement-v1": SYSTEM, "procurement-v2": SYSTEM_V2}
+
 DESCRIPTIONS = {
  "get_organization_profile":"Read authenticated organization's profile.",
  "check_inventory":"Find available inventory for a product in the authenticated organization.",
@@ -110,16 +121,20 @@ def _verified_output(obj, req, as_of, evidence):
     return AgentResult(status="plan_proposed",plan=plan)
 
 class ProcurementAgent:
-    def __init__(self, model, tools, *, max_steps=12, max_tool_calls=20, max_context_chars=48000):
+    def __init__(self, model, tools, *, max_steps=12, max_tool_calls=20, max_context_chars=48000, prompt_version=PROMPT_VERSION):
         self.model=model
         self.tools=tools
         self.max_steps=max_steps
         self.max_tool_calls=max_tool_calls
         self.max_context_chars=max_context_chars
+        if prompt_version not in PROMPTS:
+            raise ValueError('Unknown procurement prompt version')
+        self.prompt_version=prompt_version
 
     def run(self, request: PurchaseRequest, conversation: list[dict], as_of: date) -> AgentResult:
         tool_trace, llm_trace, evidence = [], [], {}
         def finish(result):
+            result.prompt_version=self.prompt_version
             result.tool_calls=tool_trace
             result.llm_calls=llm_trace
             return result
@@ -129,7 +144,7 @@ class ProcurementAgent:
             return fail("IDENTITY_MISMATCH")
         if request.deadline < as_of:
             return fail("DEADLINE_PASSED")
-        messages=[{"role":"system","content":SYSTEM},
+        messages=[{"role":"system","content":PROMPTS[self.prompt_version]},
                   {"role":"user","content":json.dumps({"request":request.model_dump(mode="json"),"as_of":as_of.isoformat(),"conversation":conversation},ensure_ascii=False)}]
         schemas=[{"type":"function","function":{"name":name,"description":DESCRIPTIONS[name],"parameters":schema}}
                  for name,schema in self.tools.tool_schemas().items()]
