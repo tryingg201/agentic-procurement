@@ -1,6 +1,6 @@
 # Root-cause analyses (C11)
 
-Four RCAs. Each one: symptom → evidence → root cause → fix → before/after measurement. All three were found by
+Five RCAs. Each one: symptom → evidence → root cause → fix → before/after measurement. All three were found by
 running the system (simulator, eval runner, red team), not by reading code.
 
 ## RCA-1 — Replanning loop that can never succeed
@@ -57,6 +57,21 @@ running the system (simulator, eval runner, red team), not by reading code.
 - **Before / after.** Seeded policies flagged: **1 → 0**. Remaining guard events are real injection attempts
   (seed-7 simulator: 15 input blocks in the fault storm, 2 in normal, 2 in drift), so the alert now measures attacks.
 - **Lesson.** Alerts need a check for false positives; a firing alert is not evidence until you know why it fired.
+
+## RCA-5 — Generic validation errors trapped the 8B model in a retry loop
+
+- **Symptom.** Live eval: qwen3:8b passed only 0.08 of the *normal* cases (qwen3.5:4b: 1.00) and ended them in
+  `STEP_LIMIT` escalations (run 20261219T191128837076Z). No run approved anything wrongly; all 28 failures escalated.
+- **Evidence.** 30 `request_approval` calls failed with `INVALID_ARGUMENT: Tool arguments failed validation.` and 15
+  more were refused by the loop guard. The arguments were `{request_id, required_role, kind}`; the required `reason`
+  field was missing.
+- **Root cause.** The structured error had the right code but no detail, so the model had no way to know what to fix
+  and resent the same call. A tool error is an instruction to the model; it has to be actionable.
+- **Fix.** `validation_message()` in `app/compliance/tools.py` (also used by the MCP client) names each failing field
+  and the reason (`reason: Field required`) without echoing input values, so injected text cannot be reflected back.
+  Test: `test_validation_error_names_missing_field_without_values`.
+- **Before / after.** Re-run on the affected cases with `scripts\live.ps1 rca5` (qwen3:8b, 6 cases x 5 runs).
+  Before: task success on those 6 cases **0.07** (2/30). After: see `docs/results-live.md` once re-run.
 
 ## Versioned prompts and experiments
 

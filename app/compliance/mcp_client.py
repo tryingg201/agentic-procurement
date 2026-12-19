@@ -10,7 +10,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from pydantic import ValidationError
 
-from app.compliance.tools import TOOL_INPUTS, AuthContext, _error
+from app.compliance.tools import TOOL_INPUTS, AuthContext, _error, validation_message
 from app.shared.contracts import ProcurementPlan, PurchaseRequest, ToolResult
 
 
@@ -27,8 +27,8 @@ class MCPComplianceTools:
             return _error("FORBIDDEN", "Tool is not available.")
         try:
             args = TOOL_INPUTS[name].model_validate({} if parameters is None else parameters)
-        except ValidationError:
-            return _error("INVALID_ARGUMENT", "Tool arguments failed validation.")
+        except ValidationError as exc:
+            return _error("INVALID_ARGUMENT", validation_message(exc))
         try:
             response = await self.session.call_tool(name, args.model_dump(mode="json"))
             if response.isError or len(response.content) != 1 or response.content[0].type != "text":

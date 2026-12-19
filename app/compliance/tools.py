@@ -75,6 +75,15 @@ DESCRIPTIONS = {
     "request_approval": "Create (idempotently) a pending human approval or escalation for the session's plan for one required role.",
 }
 
+def validation_message(exc: ValidationError) -> str:
+    """RCA-5: say which fields are wrong so the model can fix its call; never echo input values."""
+    parts = []
+    for e in exc.errors()[:5]:
+        field = ".".join(str(x) for x in e.get("loc", ())) or "arguments"
+        parts.append(f"{field}: {e.get('msg', 'invalid')}"[:120])
+    return "Tool arguments failed validation: " + "; ".join(parts)
+
+
 def _error(code: str, message: str, retryable: bool = False) -> ToolResult:
     return ToolResult(ok=False, error=ToolError(code=code, message=message, retryable=retryable))
 
@@ -147,8 +156,8 @@ class ComplianceTools:
             return _error("FORBIDDEN", "Tool is not available to the compliance agent.")
         try:
             args = schema.model_validate({} if parameters is None else parameters)
-        except ValidationError:
-            return _error("INVALID_ARGUMENT", "Tool arguments failed validation.")
+        except ValidationError as exc:
+            return _error("INVALID_ARGUMENT", validation_message(exc))
         attempts = 1 if name in WRITE_TOOLS else self.max_attempts
         result = None
         for attempt in range(attempts):

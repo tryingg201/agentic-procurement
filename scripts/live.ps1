@@ -18,6 +18,13 @@ function Run([string]$model, [string[]]$a) {
     & docker @cmd 2>&1 | Tee-Object -FilePath $log -Append
 }
 
+if ($Mode -eq "rca5") {
+    Run $ModelB @("-m", "app.compliance.eval_runner", "--model", "live", "--cases", "COMP-001", "COMP-002", "COMP-003", "COMP-004", "COMP-006", "COMP-023", "--runs", "$Runs")
+    Run $ModelB @("evals/runner/compare_runs.py", "--out", "artifacts/results-live.md")
+    Write-Host "`nRCA-5 re-run finished." -ForegroundColor Green
+    exit
+}
+
 if ($Mode -eq "smoke") {
     Run $ModelA @("-m", "app.compliance.eval_runner", "--model", "live", "--cases", "COMP-001", "COMP-007", "--runs", "1")
     Write-Host "`nSmoke test finished. Send the PASS/FAIL lines above." -ForegroundColor Green

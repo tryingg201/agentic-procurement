@@ -89,7 +89,7 @@ nicer LLM views but weaker alerting and drift metrics.
 ## 4. Results (reproducible from this repo)
 
 All numbers below come from deterministic runs and can be regenerated with the commands shown.
-**Live-LLM numbers are not yet measured** (see section 5).
+**Live-LLM numbers are in [results-live.md](results-live.md)** (qwen3.5:4b chosen over qwen3:8b).
 
 | What | Result | Command |
 |---|---|---|
