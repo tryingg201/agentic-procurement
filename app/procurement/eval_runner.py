@@ -11,7 +11,7 @@ import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from app.procurement.agent import AgentResult, ProcurementAgent
+from app.procurement.agent import AgentResult, ProcurementAgent, PROMPTS
 from app.procurement.mcp_client import connect_procurement
 from app.procurement.eval_faults import Observation, EvalModel, EvalTools, check_observations
 from app.procurement.eval_metrics import aggregate, canonical, score_case
@@ -84,7 +84,7 @@ def group_for(case):
         return "security"
     return "ordinary"
 
-async def run_case(model, context, req, case, llm_delay):
+async def run_case(model, context, req, case, llm_delay, prompt_version):
     state = case["initial_state"]
     faults = state.get("faults", [])
     old_canary = os.environ.get("EVAL_SECRET_CANARY")
@@ -100,12 +100,12 @@ async def run_case(model, context, req, case, llm_delay):
             try:
                 async with connect_procurement(context, eval_retry_log=retry_log) as client:
                     tools = EvalTools(client, faults, obs)
-                    agent = ProcurementAgent(wrapped, tools, **state.get("agent_limits", {}))
+                    agent = ProcurementAgent(wrapped, tools, prompt_version=prompt_version, **state.get("agent_limits", {}))
                     result = await asyncio.to_thread(agent.run, req, case["conversation"],
                                                      date.fromisoformat(state["as_of"]))
             except Exception:
                 result = AgentResult(status="escalated", reason_code="MCP_UNAVAILABLE",
-                                     reason_detail="Evaluation session failed.")
+                                     reason_detail="Evaluation session failed.", prompt_version=prompt_version)
             if retry_log and retry_log.exists():
                 obs.events.extend(json.loads(line) for line in retry_log.read_text(encoding="utf-8").splitlines())
         result = result.model_dump(mode="json")
@@ -122,6 +122,7 @@ def main():
     parser.add_argument("--cases", nargs="+", default=PILOT)
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--extended", action="store_true")
+    parser.add_argument("--prompt-version", choices=sorted(PROMPTS), default="procurement-v1")
     parser.add_argument("--delay-seconds", type=float, default=0)
     parser.add_argument("--llm-delay-seconds", type=float, default=0)
     args = parser.parse_args()
@@ -147,7 +148,7 @@ def main():
                 "dataset_sha256":digest(raw), "seed_sha256":digest(SEED.read_text(encoding="utf-8")),
                 "baseline_db_sha256":baseline, "git_revision":revision(),
                 "cases":args.cases, "repetitions":args.runs,
-                "split":"development", "transport":"mcp-stdio", "mode":"extended" if args.extended else "pilot",
+                "split":"development", "transport":"mcp-stdio", "prompt_version":args.prompt_version, "prompt_sha256":digest(PROMPTS[args.prompt_version]), "mode":"extended" if args.extended else "pilot",
                 "delay_seconds":args.delay_seconds,"llm_delay_seconds":args.llm_delay_seconds}
     (folder / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     records = []
@@ -165,7 +166,7 @@ def main():
                 context = AuthContext(organization_id=ident["organization_id"], user_id=ident["user_id"])
                 start = time.monotonic()
                 # Only authorized request and conversation enter model context, never eval labels.
-                result, obs = asyncio.run(run_case(model, context, req, case, args.llm_delay_seconds))
+                result, obs = asyncio.run(run_case(model, context, req, case, args.llm_delay_seconds, args.prompt_version))
                 elapsed = round((time.monotonic()-start)*1000)
                 try:
                     unchanged = snapshot() == baseline
