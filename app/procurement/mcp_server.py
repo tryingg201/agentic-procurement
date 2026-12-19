@@ -12,7 +12,9 @@ async def main():
         organization_id=os.environ["MCP_ORGANIZATION_ID"],
         user_id=os.environ["MCP_USER_ID"],
     )
-    registry = ProcurementTools(context)
+    await serve(ProcurementTools(context))
+
+async def serve(registry):
     server = Server("procurement-read-tools")
 
     @server.list_tools()
