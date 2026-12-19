@@ -53,15 +53,20 @@ class MCPProcurementTools:
             return _error("UNAVAILABLE", "MCP transport failed.", retryable=True)
 
 @asynccontextmanager
-async def connect_procurement(context: AuthContext, dsn=None):
+async def connect_procurement(context: AuthContext, dsn=None, *, eval_retry_log=None):
     # SDK supplies basic subprocess environment; never pass LLM API keys.
     env = {key: os.environ[key] for key in ("DATABASE_URL", "PROCUREMENT_DB_PASSWORD")
            if key in os.environ}
     if dsn:
         env["DATABASE_URL"] = dsn
     env.update(MCP_ORGANIZATION_ID=context.organization_id, MCP_USER_ID=context.user_id)
+    module = "app.procurement.mcp_server"
+    if eval_retry_log is not None:
+        # Only explicitly selected by the evaluation runner, never by model arguments.
+        module = "app.procurement.eval_mcp_server"
+        env["MCP_EVAL_RETRY_LOG"] = str(eval_retry_log)
     params = StdioServerParameters(
-        command=sys.executable, args=["-m", "app.procurement.mcp_server"], env=env)
+        command=sys.executable, args=["-m", module], env=env)
     async with stdio_client(params) as (reader, writer):
         async with ClientSession(reader, writer, read_timeout_seconds=timedelta(seconds=20)) as session:
             await session.initialize()
