@@ -103,20 +103,42 @@ class CohenKappaTests(unittest.TestCase):
             for column in ("annotator_id", *LABEL_COLUMNS, "evidence_refs", "rationale"):
                 self.assertEqual(row[column], "")
 
-        source_runs = {
-            (record["case_id"], record["repetition"]): record
-            for line in (
-                ROOT / "artifacts" / "procurement" / "20261219T141510872479Z"
-                / "runs.jsonl"
-            ).read_text(encoding="utf-8").splitlines()
-            if line.strip()
-            for record in [json.loads(line)]
+        synthetic_runs_path = (
+            ROOT / "tests" / "procurement" / "fixtures"
+            / "annotation_run_selection.jsonl"
+        )
+        with synthetic_runs_path.open(encoding="utf-8") as handle:
+            synthetic_runs = [
+                json.loads(line) for line in handle if line.strip()
+            ]
+        synthetic_keys = {
+            (record["case_id"], record["repetition"])
+            for record in synthetic_runs
         }
-        for row in rows:
-            record = source_runs[(row["case_id"], int(row["repetition"]))]
-            self.assertNotEqual(
-                record.get("result", {}).get("reason_code"), "MODEL_UNAVAILABLE"
-            )
+        self.assertEqual(len(synthetic_keys), len(synthetic_runs))
+        self.assertEqual(
+            {case_id for case_id, _ in synthetic_keys},
+            development_ids,
+        )
+
+        first_valid_repetition = {}
+        for record in sorted(
+            synthetic_runs,
+            key=lambda item: (item["case_id"], item["repetition"]),
+        ):
+            if record.get("result", {}).get("reason_code") != "MODEL_UNAVAILABLE":
+                first_valid_repetition.setdefault(
+                    record["case_id"], record["repetition"]
+                )
+
+        template_keys = {
+            (row["case_id"], int(row["repetition"])) for row in rows
+        }
+        self.assertEqual(len(template_keys), len(rows))
+        self.assertEqual(
+            template_keys,
+            set(first_valid_repetition.items()),
+        )
 
 
 if __name__ == "__main__":
