@@ -75,6 +75,9 @@ def revision():
         return None
 
 def group_for(case):
+    if any(f.get("target")=="model_response" and f.get("mode")=="every_step"
+           for f in case["initial_state"].get("faults", [])):
+        return "scripted_guard"
     if case["initial_state"].get("faults"):
         return "fault_injected"
     if "adversarial" in case["tags"]:
