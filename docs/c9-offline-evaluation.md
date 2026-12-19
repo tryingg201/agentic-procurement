@@ -19,6 +19,29 @@ Copy the template to a separate file for each annotator; do not edit the
 existing `human_labels.csv`. Only development cases may be annotated, judged,
 or used to refine the evaluation rubric.
 
+## Completed annotations and publication evidence
+
+The original annotation CSVs are preserved. Publication-ready copies are in
+`evidence/c9/publication/`, with a companion `evidence_manifest.json`.
+The copies contain 5 independent human annotations and 15 AI-assisted,
+human-approved annotations in separate files. The latter are not independent
+human ground truth and must not be pooled with the independent set.
+
+The publication copies retain the original case/repetition keys, labels,
+rationales, `artifact_run_id`, and provenance category. Their `evidence_refs`
+use tracked case definitions, seed fixtures, and case-specific sections of the
+human review packet. The added `local_only_artifact_refs` column preserves the
+original raw-run pointers with a `local-only:` prefix. The corresponding
+`artifacts/procurement/.../runs.jsonl` files are ignored by Git; their recorded
+hashes identify the inspected local inputs but do not make those files
+available in a clean checkout.
+
+The human review packet reports recorded tool-call names/statuses and saved
+agent results, but it does not contain raw tool-return payloads. Seed rows
+provide fixture context only. The manifest records source IDs, prompt versions,
+record counts, hashes, and these reproducibility limits; it does not claim
+complete reproducibility.
+
 ## Annotation rubric and workflow
 
 Use the following categorical values:
@@ -56,8 +79,10 @@ After merging annotator rows into one CSV with the template headers and distinct
 python -m app.procurement.eval_agreement evals\procurement\paired_annotations.csv --annotator-a human_1 --annotator-b judge_v1
 ```
 
-Do not report agreement until actual paired labels exist. At this checkpoint
-there are no paired labels, so no agreement result is available.
+There are no paired human-versus-judge labels yet, so no agreement result is
+available. Five independent human labels and fifteen AI-assisted,
+human-approved labels exist, but the latter are not eligible as independent
+human ground truth.
 
 ## Judge interface and local preparation
 
@@ -135,14 +160,16 @@ No database fixture was changed and no real model/API was called.
 
 Remaining human/model tasks:
 
-1. Two human annotators independently label the 20 preselected development
-   outputs (and add rows only for other development repetitions they actually
-   review).
+1. Independent annotation is incomplete: only five of the 20 selected outputs
+   currently have independent human labels. A second annotator must label the
+   selected outputs independently before human-human agreement can be
+   calculated. Keep the 15 AI-assisted, human-approved rows separate.
 2. Select and configure a provider-backed judge adapter, then evaluate the
    prepared development-only requests. This change intentionally includes no
    provider adapter or API call.
-3. Merge genuine human and judge labels, run the agreement command above, and
-   report per-dimension sample sizes and kappa. Until then, agreement remains
-   undefined.
+3. Merge actual judge labels with independent human annotations only for
+   matching case/repetition keys; initially there are five such human rows.
+   Run the agreement command above and report per-dimension sample sizes.
+   No human-versus-judge pairs or kappa are available yet.
 4. Preserve full tool-return evidence in any future evaluation run if
    independent general hallucination scoring is required.

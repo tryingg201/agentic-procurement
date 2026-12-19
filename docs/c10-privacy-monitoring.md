@@ -25,6 +25,23 @@ Exported from the existing artifacts without editing them:
 
 These are strict-pass failures (not all are task failures). Source `runs.jsonl` SHA-256 values were checked before and after export and remained unchanged. The exported JSONL files are scanned for email and phone patterns; the scan found none.
 
+### Publication status of sanitized traces
+
+The two sanitized exports in `evidence/failing_traces/` are suitable to track
+as standalone offline evidence: 13 Gemini and 4 Qwen development records, all
+verified against source rows with `strict_pass: false`. Both source artifacts
+record `procurement-v2`. The exports include score fields and event/result
+text; `strict_pass: false` is not equivalent to task failure and must not be
+presented as a task-success metric or production result.
+
+`evidence/c9/publication/evidence_manifest.json` records the SHA-256 hashes,
+source artifact IDs, prompt versions, and record counts for the exports and
+their source files. The raw source artifacts remain local-only and ignored by
+Git. Their hashes provide provenance, not reconstruction: exact re-export
+requires those local `runs.jsonl` files. The sanitized export contents are
+available without them, but the exporter is not reproducible from an
+artifact-free checkout.
+
 ## Drift thresholds and offline shadow/canary evidence
 
 The deterministic drift checker uses these proposed thresholds:

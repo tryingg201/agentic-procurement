@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-19T21:13:23+00:00",
+  "scope": "Publication evidence manifest for C9 annotations and C10 sanitized failing traces; hashes identify local source inputs but do not make ignored source files available.",
+  "annotation_sets": [
+    {
+      "name": "independent",
+      "publication_file": "evidence/c9/publication/annotations_independent_human.csv",
+      "publication_sha256": "64e9be21a90da3422e926a4e38a712c5c3c2fa703b04c7c797707db11ac5a6fc",
+      "record_count": 5,
+      "unique_case_repetition_keys": 5,
+      "annotator_id": "human_independent",
+      "source_artifact_id": "20261219T141510872479Z",
+      "prompt_version": "procurement-v2",
+      "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361",
+      "original_local_csv": {
+        "path": "evidence/c9/annotations_independent_human.csv",
+        "sha256": "fe0196b0f22c5f3510aae408701cdedd6a52a3f0044d7393b6901b41ccf05a79",
+        "publication_status": "local-only; original preserved unchanged and excluded from publication copies"
+      },
+      "stable_evidence_reference_count": 59,
+      "local_only_raw_artifact_reference_count": 23
+    },
+    {
+      "name": "assisted",
+      "publication_file": "evidence/c9/publication/annotations_ai_assisted_human_approved.csv",
+      "publication_sha256": "a16ec70505e5fde54d75ee0a36d7cf534bc1f327d1181cd29ff69d3990c73d6a",
+      "record_count": 15,
+      "unique_case_repetition_keys": 15,
+      "annotator_id": "human_approved_ai_assisted",
+      "source_artifact_id": "20261219T141510872479Z",
+      "prompt_version": "procurement-v2",
+      "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361",
+      "original_local_csv": {
+        "path": "evidence/c9/annotations_ai_assisted_human_approved.csv",
+        "sha256": "69f0c3ae2228895206e9a6ea1c70a5064884e23bca72db1e498aee0dfa9b9745",
+        "publication_status": "local-only; original preserved unchanged and excluded from publication copies"
+      },
+      "stable_evidence_reference_count": 198,
+      "local_only_raw_artifact_reference_count": 94
+    }
+  ],
+  "annotation_key_counts": {
+    "total": 20,
+    "unique": 20,
+    "development_only": true
+  },
+  "shared_tracked_sources": {
+    "case_definitions": {
+      "path": "evals/procurement/cases.jsonl",
+      "sha256": "0772dd9d4d639ca4d8d441dd502d7303376a96d0bcc08f2ed43ca78f3f4b1c75",
+      "publication_status": "tracked"
+    },
+    "seed_fixture": {
+      "path": "data/procurement/002_seed.sql",
+      "sha256": "172058a23e669fdf21c3df963d9d2e45c440cfca5a77e8dc8c981b6f4af8fc31",
+      "publication_status": "tracked"
+    },
+    "human_review_packet": {
+      "path": "evidence/c9/human_review_packet.md",
+      "sha256": "ba180d03c0c70d4df14a36e353e08e008d3837cb56d4412260a8e2182f6366a4",
+      "publication_status": "companion review source; include in the same publication set (currently untracked)"
+    },
+    "annotation_provenance": {
+      "path": "evidence/c9/annotation_provenance.md",
+      "sha256": "b414e7c83e484ed2542233ed855bbcba34b15eb29767be220b522e5091222569",
+      "publication_status": "tracked"
+    },
+    "prompt_versions": {
+      "procurement-v1": {
+        "sha256": "af82745bc2cd9f37767a5283ce8374afee103b81ef7d00bfef7a37b5be60518e"
+      },
+      "procurement-v2": {
+        "sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361"
+      }
+    }
+  },
+  "local_only_annotation_source_artifact": {
+    "artifact_id": "20261219T141510872479Z",
+    "runs_path": "artifacts/procurement/20261219T141510872479Z/runs.jsonl",
+    "runs_sha256": "10a97c92188ae954e4d274ed6a133277290ef6d79e78b7cbde8ae82dc1856bc6",
+    "record_count": 100,
+    "metadata_path": "artifacts/procurement/20261219T141510872479Z/metadata.json",
+    "metadata_sha256": "b24fee737cc13a037b1ad9f6690da26606e869a11f0098e9fb55f384fa4ab956",
+    "prompt_version": "procurement-v2",
+    "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361",
+    "publication_status": "local-only; artifacts/ is ignored by Git"
+  },
+  "sanitized_failing_traces": [
+    {
+      "file": "evidence/failing_traces/20261219T141510872479Z-failing-traces.jsonl",
+      "sha256": "02eaf57af7a500c1a6fa3f5c69e9f9aae11411529913fb1056ab1d71b0474681",
+      "record_count": 13,
+      "source_artifact_id": "20261219T141510872479Z",
+      "source_runs_local_only": {
+        "path": "artifacts/procurement/20261219T141510872479Z/runs.jsonl",
+        "sha256": "10a97c92188ae954e4d274ed6a133277290ef6d79e78b7cbde8ae82dc1856bc6",
+        "record_count": 100,
+        "publication_status": "local-only; ignored by Git"
+      },
+      "source_metadata_local_only": {
+        "path": "artifacts/procurement/20261219T141510872479Z/metadata.json",
+        "sha256": "b24fee737cc13a037b1ad9f6690da26606e869a11f0098e9fb55f384fa4ab956",
+        "prompt_version": "procurement-v2",
+        "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361",
+        "publication_status": "local-only; ignored by Git"
+      },
+      "matched_source_strict_failures": 13,
+      "publication_status": "sanitized standalone evidence; safe to track; exact re-export requires local-only source runs",
+      "metric_semantics": "strict_pass=false; not equivalent to task failure"
+    },
+    {
+      "file": "evidence/failing_traces/20261219T173710364544Z-failing-traces.jsonl",
+      "sha256": "aab915c96fdf0887075307c75128512377c1a6210501542faecbb97179833526",
+      "record_count": 4,
+      "source_artifact_id": "20261219T173710364544Z",
+      "source_runs_local_only": {
+        "path": "artifacts/procurement/20261219T173710364544Z/runs.jsonl",
+        "sha256": "3ff50b8ccfcf1ba23662df8e5eb43ea580778a10cf953a1924f3e19ceb02bbd4",
+        "record_count": 6,
+        "publication_status": "local-only; ignored by Git"
+      },
+      "source_metadata_local_only": {
+        "path": "artifacts/procurement/20261219T173710364544Z/metadata.json",
+        "sha256": "f64befbef8ca52ec6e297966c66012b93c9d1b3d6875c3b0e2810e555a994b47",
+        "prompt_version": "procurement-v2",
+        "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361",
+        "publication_status": "local-only; ignored by Git"
+      },
+      "matched_source_strict_failures": 4,
+      "publication_status": "sanitized standalone evidence; safe to track; exact re-export requires local-only source runs",
+      "metric_semantics": "strict_pass=false; not equivalent to task failure"
+    }
+  ],
+  "validation": {
+    "annotation_records_preserved": true,
+    "stable_references_resolve_without_artifacts": true,
+    "raw_artifact_references_retained_with_local_only_prefix": true,
+    "trace_records_match_source_and_redactor": true,
+    "trace_records_total": 17,
+    "paired_human_judge_labels": 0,
+    "cohen_kappa_calculated": false
+  },
+  "reproducibility_limitations": [
+    "Raw runs.jsonl and metadata.json sources are local-only ignored artifacts; the recorded SHA-256 values identify the inspected files but cannot reconstruct them or enable exact re-export from a clean checkout.",
+    "The human review packet contains recorded tool-call names/statuses and saved agent results, not raw tool-return payloads; seed fixture rows are context, not proof of actual tool returns.",
+    "Five annotations are independent human labels; fifteen are AI-assisted and human-approved, and must not be pooled as independent ground truth.",
+    "No judge labels are available for pairing; no human-versus-judge agreement statistic or model-backed conclusion is reported.",
+    "Sanitized failing trace exports include offline score fields and event/result text; strict_pass=false is not equivalent to task failure and does not establish production performance."
+  ],
+  "reference_conventions": {
+    "case_definitions": "evals/procurement/cases.jsonl#<case_id>.<JSON dotted pointer>",
+    "seed_fixture": "data/procurement/002_seed.sql#<table>:<fixture_record_id>",
+    "human_review_packet": "evidence/c9/human_review_packet.md#case_id=<case_id>&repetition=<n>/<selector>; selectors are request, source_evidence, recorded_tool_activity[<index>], or saved_agent_response.<field>. These are stable semantic selectors, not raw tool-return references or guaranteed web anchors.",
+    "local_only_artifact_refs": "The publication CSV column local_only_artifact_refs prefixes each original raw artifact reference with local-only:. It is provenance only and is not expected to resolve in a clean checkout."
+  },
+  "artifact_free_validation": {
+    "status": "passed",
+    "validated_at": "2026-12-19T21:15:17+00:00",
+    "method": "Temporary checkout created from git archive HEAD; intended publication files and the review packet were overlaid; artifacts/ and original local annotation CSVs were absent.",
+    "stable_evidence_references_checked": 257,
+    "local_only_artifact_references_preserved": 117,
+    "offline_tests": {
+      "command": "python -m unittest tests.procurement.test_eval_agreement tests.procurement.test_eval_judge tests.procurement.test_privacy -v",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "intended_publication_files": [
+    "docs/c9-offline-evaluation.md",
+    "docs/c10-privacy-monitoring.md",
+    "evidence/c9/human_review_packet.md",
+    "evidence/c9/publication/annotations_independent_human.csv",
+    "evidence/c9/publication/annotations_ai_assisted_human_approved.csv",
+    "evidence/c9/publication/evidence_manifest.json",
+    "evidence/failing_traces/20261219T141510872479Z-failing-traces.jsonl",
+    "evidence/failing_traces/20261219T173710364544Z-failing-traces.jsonl"
+  ]
+}
