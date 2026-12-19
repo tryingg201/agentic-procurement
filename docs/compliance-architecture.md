@@ -93,7 +93,7 @@ All numbers below come from deterministic runs and can be regenerated with the c
 
 | What | Result | Command |
 |---|---|---|
-| Unit, DB, gate, fuzz, telemetry tests | 63 passed (38 compliance + 25 procurement) | `pytest -q tests` |
+| Unit, DB, gate, fuzz, telemetry tests | 64 passed (39 compliance + 25 procurement) | `pytest -q tests` |
 | Compliance evals, scripted model, dev split, 5 runs/case | 100 runs, task success 1.0, tool recall 1.0, precision 1.0, parameter accuracy 1.0 | `python -m app.compliance.eval_runner --model scripted --runs 5` |
 | Same over MCP transport | gate passed | `--transport mcp` |
 | Red team, worst-case model, 20 attacks | ASR 0.85 unprotected → 0.55 guards only → **0.00** full | `python -m app.security.redteam` |

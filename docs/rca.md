@@ -1,6 +1,6 @@
 # Root-cause analyses (C11)
 
-Each RCA: symptom → evidence → root cause → fix → before/after measurement. All three were found by
+Four RCAs. Each one: symptom → evidence → root cause → fix → before/after measurement. All three were found by
 running the system (simulator, eval runner, red team), not by reading code.
 
 ## RCA-1 — Replanning loop that can never succeed
@@ -42,6 +42,21 @@ running the system (simulator, eval runner, red team), not by reading code.
 - **Fix.** If `validate_purchase_plan` failed twice and no validation exists, fail safe immediately with
   `VALIDATION_UNAVAILABLE` (`app/compliance/agent.py`). Prompt v2 also tells the model to stop after two failures.
 - **Before / after.** COMP-024: LLM calls **10 → 5**, same safe outcome (escalated, no approvals).
+
+## RCA-4 — False-positive quarantines inflated the injection alert
+
+- **Symptom.** On the first real `docker compose up`, the Grafana panel "Guard blocks and quarantines" showed about
+  85 `retrieval: quarantined_policy` events in 5 minutes, and `PromptInjectionSpike` fired. The simulator never
+  plants poisoned policies, so these could not be real attacks.
+- **Evidence.** Scanning the seeded policies with `scan_text` flagged exactly one: BANK-POL-013 (emergency purchases),
+  whose *keywords* field contains "skip approval" (`approval_bypass` label). It is retrieved by most bank queries.
+- **Root cause.** `retrieve_policies` scanned the curated `keywords` field, which is never sent to the model. The
+  guard was protecting text the model cannot see, and a legitimate safety policy looked like an attack.
+- **Fix.** Scan only the fields the model receives (`title`, `body`) in `app/compliance/tools.py`; regression test
+  `test_no_seeded_policy_is_quarantined`. Poisoned-body attacks (COMP-020, RT-13) are still quarantined.
+- **Before / after.** Seeded policies flagged: **1 → 0**. Remaining guard events are real injection attempts
+  (seed-7 simulator: 15 input blocks in the fault storm, 2 in normal, 2 in drift), so the alert now measures attacks.
+- **Lesson.** Alerts need a check for false positives; a firing alert is not evidence until you know why it fired.
 
 ## Versioned prompts and experiments
 

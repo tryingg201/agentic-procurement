@@ -208,7 +208,8 @@ class ComplianceTools:
             hits = PolicyIndex(rows).search(args.query, args.top_k, method="bm25_category", category=args.category)
             out = []
             for h in hits:
-                clean, labels = quarantine_fields(h)
+                # RCA-4: scan only what the model will see; curated keywords are dropped before output.
+                clean, labels = quarantine_fields(h, fields=("title", "body"))
                 if labels:
                     self.quarantine_events.append({"policy_id": h["id"], "labels": labels})
                 clean.pop("keywords", None)

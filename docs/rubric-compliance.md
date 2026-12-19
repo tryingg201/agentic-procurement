@@ -11,10 +11,10 @@ Status: ✅ built and verified here · 🔑 built, needs a live-LLM run (API key
 | **C8 Multi-agent** | Two agents with a typed contract; plan treated as untrusted between agents | 🤝 single- vs multi-agent ablation |
 | **C9 Validation** | 25 cases (state, conversation, expected tool calls + params), 64% edge/adversarial/fault, 20 dev / 5 held-out; tool recall, precision, parameter accuracy; 5 runs/case; hallucination checks; 400-call fuzz test; CI gate | ✅ scripted · 🔑 live numbers · 🔑 judge kappa (`judge_agreement.py`) |
 | **C10 Monitoring** | OTel spans per node/tool/LLM with tokens, latency, version; Grafana/Tempo/Loki/Prometheus as code; 6 alert rules; PSI + KS drift; shadow run; failure → eval candidates; PII redaction | ✅ code · run `docker compose up` once for screenshots |
-| **C11 Improvement** | 3 RCAs with before/after (`docs/rca.md`); versioned prompts with SHA in artifacts; shadow experiment | ✅ · 🔑 live v1 vs v2 |
+| **C11 Improvement** | 4 RCAs with before/after (`docs/rca.md`); versioned prompts with SHA in artifacts; shadow experiment | ✅ · 🔑 live v1 vs v2 |
 | **C12 Security** | MAESTRO model (`docs/maestro-threat-model.md`); red team ASR 0.85 → 0.00; DeepTeam scan; guards; least-privilege tools; RLS isolation; non-root container | ✅ · 🔑 DeepTeam/live ASR |
 | **C13 Human-agent** | Approval gate on every order (digest-bound, role, limit, separation of duties, expiry); escalation with context (violations, policy IDs, amounts); append-only audit log | ✅ |
-| Must-haves | `docker compose up`, eval set in repo, 320-session simulator with faults feeding the stack, gitleaks in CI | ✅ (compose not run here: images can't be pulled in this sandbox) |
+| Must-haves | `docker compose up`, eval set in repo, 320-session simulator with faults feeding the stack, gitleaks in CI | ✅ verified on the laptop: all 7 containers up, Prometheus target UP, 3 alerts firing (`screenshots/`) |
 
 ## Demo checks — how each one is handled
 

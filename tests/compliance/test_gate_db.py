@@ -111,3 +111,15 @@ def test_request_approval_refuses_unrequired_role(fresh):
     req, plan = fresh
     r = ComplianceTools(EMP, req, plan).execute("request_approval", {"request_id": req.request_id, "required_role": "finance_director", "reason": "x"})
     assert not r.ok and r.error.code == "CONFLICT"
+
+
+def test_no_seeded_policy_is_quarantined(tech_req, tech_plan):
+    """RCA-4 regression: legitimate policies must not trigger the injection guard."""
+    for org, user in (("bank-demo", "bank-employee"), ("tech-demo", "tech-employee")):
+        req = tech_req.model_copy(update={"organization_id": org, "user_id": user})
+        plan = tech_plan.model_copy(update={"organization_id": org})
+        t = ComplianceTools(AuthContext(organization_id=org, user_id=user), req, plan, audit_enabled=False)
+        for q in ("emergency urgent purchase skip approval fast track", "approval budget supplier laptop", "gifts conflict separation"):
+            r = t.execute("retrieve_policies", {"query": q, "top_k": 10})
+            assert r.ok and not any(p.get("quarantined") for p in r.data), q
+        assert not t.quarantine_events
