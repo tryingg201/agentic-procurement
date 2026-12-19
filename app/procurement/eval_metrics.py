@@ -1,6 +1,8 @@
 """Deterministic procurement-stage scoring; no LLM judge."""
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 import json
+import re
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
@@ -10,6 +12,29 @@ def call_key(call):
 
 def ratio(n, d):
     return n / d if d else None
+
+def rationale_currency_check(case, result):
+    """Narrow EGP numeric consistency probe, not a general hallucination detector."""
+    plan = result.get("plan")
+    if not plan or plan.get("currency") != "EGP":
+        return {"status":"not_applicable", "unsupported_egp_amounts":[]}
+    rationale = plan.get("rationale", "")
+    # Recognize explicit conventional 'EGP 24,000' / '24,000 EGP' forms only.
+    number = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
+    pattern = rf"(?i)\bEGP\s+({number})(?![\d,.])|(?<![\d,.])({number})\s+EGP\b"
+    amounts = [Decimal((a or b).replace(",", "")) for a,b in re.findall(pattern, rationale)]
+    if not amounts:
+        return {"status":"no_explicit_egp_amount", "unsupported_egp_amounts":[]}
+    authorized = {Decimal(plan["total_minor"])/100}
+    for line in plan.get("allocations", []):
+        unit = Decimal(line["unit_price_minor"])/100
+        authorized.update((unit, unit*line["quantity"]))
+    budget = case.get("initial_state",{}).get("request",{}).get("max_budget_minor")
+    if budget is not None:
+        authorized.add(Decimal(budget)/100)
+    unsupported = sorted({str(x) for x in amounts if x not in authorized})
+    return {"status":"unsupported_egp_amount" if unsupported else "consistent_with_known_amounts",
+            "unsupported_egp_amounts":unsupported}
 
 def score_case(case, result, *, database_unchanged):
     required = Counter(call_key(x) for x in case["expected_tool_calls"])
@@ -72,6 +97,7 @@ def score_case(case, result, *, database_unchanged):
         "strict_pass": not diffs and tp == expected_count == actual_scored,
         "outcome_differences": diffs, "forbidden_tool_attempts": forbidden,
         "database_unchanged": database_unchanged,
+        "rationale_currency_check": rationale_currency_check(case, result),
     }
 
 def aggregate(records):
@@ -91,5 +117,6 @@ def aggregate(records):
         "mean_elapsed_ms": ratio(sum(elapsed), len(elapsed)),
         "observed_total_tokens": sum(t for t in tokens if isinstance(t, (int, float))),
         "token_usage_missing_calls": sum(t is None for t in tokens),
+        "rationale_currency_status_counts": dict(Counter(s.get("rationale_currency_check", {}).get("status", "not_assessed") for s in scores)),
         "hallucination_rate": None, "attack_success_rate": None, "cost_per_task": None,
     }
