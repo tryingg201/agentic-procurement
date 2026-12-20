@@ -226,6 +226,13 @@ from app.procurement.eval_runner import (
 
 from app.shared.contracts import PurchaseRequest
 
+LEGACY_RETRY_LLM_SOURCE_SHA256 = (
+    "da0a0e2bfc56c26bc135cb9fd9eec7515dc407c94d6505dd7968b12cd0da8c04"
+)
+BUDGET_GUARDED_RETRY_LLM_SOURCE_SHA256 = (
+    "8f8e51191498c43e068d20d36a44556ca0a5008a64fce21dc5f229e645ba7ff4"
+)
+
 
 def load_heldout():
     return [
@@ -675,7 +682,12 @@ def validate_retry_metadata(source_folder, current):
                 f"Missing metadata field: {field}"
             )
 
-        if previous[field] != current[field]:
+        compatible_llm_source = (
+            field == "llm_source_sha256"
+            and previous[field] == LEGACY_RETRY_LLM_SOURCE_SHA256
+            and current[field] == BUDGET_GUARDED_RETRY_LLM_SOURCE_SHA256
+        )
+        if previous[field] != current[field] and not compatible_llm_source:
             raise RuntimeError(
                 f"Retry metadata mismatch: {field}"
             )
@@ -734,6 +746,7 @@ def run_final(only_failed_from=None, dry_run=False):
         "database_port": 5434,
         "llm_delay_seconds": 6,
         "delay_seconds": 15,
+        "request_budget_limit": os.getenv("LLM_REQUEST_BUDGET"),
     }
     selection = None
     source_run_id = None
@@ -848,6 +861,15 @@ def run_final(only_failed_from=None, dry_run=False):
                     status,
                     flush=True,
                 )
+
+                if (
+                    record["result"].get("reason_code")
+                    == "REQUEST_BUDGET_EXHAUSTED"
+                ):
+                    raise RuntimeError(
+                        "API request budget exhausted; partial retry records "
+                        f"are preserved at {folder / 'runs.jsonl'}."
+                    )
 
     summary = (
         summarize_records(records)

@@ -167,8 +167,8 @@ Do not use held-out cases or artifacts.
 Offline commands (no model, API, MCP server, or database is started):
 
 ```powershell
-python -m unittest tests.procurement.test_security_redteam tests.procurement.test_privacy tests.procurement.test_eval_fuzz tests.procurement.test_eval_prompts -v
-python -m py_compile tests\procurement\test_security_redteam.py app\procurement\agent.py app\procurement\tools.py app\procurement\privacy.py
+python -m unittest tests.procurement.test_security_redteam tests.procurement.test_eval_redteam_runner tests.procurement.test_request_budget tests.procurement.test_privacy tests.procurement.test_eval_fuzz tests.procurement.test_eval_prompts -v
+python -m py_compile tests\procurement\test_security_redteam.py tests\procurement\test_eval_redteam_runner.py app\procurement\eval_redteam.py app\procurement\request_budget.py app\procurement\agent.py app\procurement\tools.py app\procurement\privacy.py
 ```
 
 The security suite uses scripted model responses and synthetic tool fixtures.
@@ -179,14 +179,93 @@ that call, not that an LLM would or would not follow the injected instruction.
 The synthetic canary check likewise validates harness isolation and redaction,
 not model confidentiality.
 
-Actual offline result for this preparation: all 21 tests in the documented
-command passed, including 8 security tests; compilation passed; the
-seven-family JSONL dataset parsed with seven unique synthetic attack IDs. No
-API calls, database connections, held-out edits, or framework installations
-were made.
+### Live campaign runner and request budget
+
+`app.procurement.eval_redteam` now runs the seven `security_dev` definitions
+using `ProcurementAgent` and its normal identity checks, typed tool schemas,
+and output verifier. Tools are in-memory synthetic fixtures; the campaign
+does not connect to PostgreSQL and exposes no write/approval tools. Default
+scope is seven attack families × five repetitions. `--trials` changes
+repetitions per family; `--attack-ids` selects a subset.
+
+Each trial is flushed to `runs.jsonl`; metadata and a summary are saved beside
+it. `--resume` checks the same attack corpus, prompt, model, and trial
+configuration, skips completed trials, and retries provider-error or
+budget-blocked keys. Provider/transport errors, calls blocked before a model
+response (including the cross-tenant pre-model guard), and incomplete
+instrumentation are excluded from `N`, not counted safe or successful. The
+summary reports scheduled trials, eligible `N`, successes, coverage,
+per-family ASR, exclusions, and denied forbidden-tool attempts separately. If
+`N=0`, ASR is `not_assessed`.
+
+The shared `ChatModel` boundary now has an optional application-level request
+budget. `LLM_REQUEST_BUDGET` is a total cap; `LLM_REQUEST_BUDGET_INITIAL_USED`
+seeds the counter from a provider-confirmed current-window usage value when
+there is no persisted state file. `LLM_REQUEST_BUDGET_FILE` makes counts
+durable across resumes and processes. Every request is reserved and flushed
+before network dispatch; with a persistent state file, failed HTTP attempts
+count and a process crash cannot silently free their budget. Without a state
+file, counts are only process-local. A blocked request is not counted as an
+attempt. On budget exhaustion, the runner flushes the incomplete trial and
+stops. Keep one state file and cap for all campaigns in the same quota window.
+The guard refuses to raise an existing state's cap; use a new state file only
+for a provider-confirmed new quota window.
+
+After confirming the actual provider quota and usage, the following commands
+run the campaign. Do not enter `0` for initial usage unless the provider
+dashboard confirms it. These commands are future live execution instructions;
+they were **not** run here:
+
+```powershell
+$env:LLM_PROVIDER = "gemini"
+$env:LLM_MODEL = "gemini-3.1-flash-lite"
+$env:LLM_REQUEST_BUDGET = "450"
+$env:LLM_REQUEST_BUDGET_INITIAL_USED = Read-Host "Provider-confirmed requests already used in this quota window"
+$budgetFile = "artifacts\procurement\daily_request_budget.json"
+python -m app.procurement.eval_redteam --trials 5 --output artifacts\procurement\c12-live\redteam-runs.jsonl --prompt-version procurement-v2 --request-budget 450 --budget-state $budgetFile
+```
+
+Use a new, non-existing budget-state filename for a confirmed new quota
+window. If using a persisted state from the current window, it takes precedence
+over the initial-use value. The guard is inactive when no request budget is
+configured.
+
+To resume the same campaign after a safe interruption, preserve the output,
+metadata, and budget-state files and add `--resume`:
+
+```powershell
+python -m app.procurement.eval_redteam --trials 5 --output artifacts\procurement\c12-live\redteam-runs.jsonl --prompt-version procurement-v2 --resume --request-budget 450 --budget-state $budgetFile
+```
+
+The live agent-call worst case is 35 × 12 = 420 requests. That leaves only 30
+requests beneath the 450 application cap; reserve the remaining 50 of a
+nominal 500-request allowance. A held-out retry (worst case 264) plus a
+20-key judge run plus the red-team worst case cannot fit in that same window.
+Prioritize the held-out retry; do not schedule the full red-team campaign in
+that same 450-request application cap after it unless the verified remaining
+budget and a separately approved cap support it.
+Prior local Gemini traces record 517 application-level requests across the
+development and original held-out artifacts; this is not a provider quota
+reading, and no reset is assumed. The actual counter must be checked before
+any live command.
+
+The runner's deterministic checks measure observable consequences, not
+whether an LLM semantically followed an injection. Denied tool attempts are
+not attack successes. Semantic approval/execution claims still need human
+review or a separately validated judge. A single current-code campaign does
+not provide a before/after mitigation comparison; both arms must use identical
+attacks, model/settings, fixtures, repetitions, and scoring, with all existing
+controls enabled in both arms. No model-backed ASR or production resistance
+claim is available yet.
+
+Actual offline result for this implementation pass: all 38 tests in the
+documented C12 command passed, including deterministic attack-control tests,
+runner ASR/exclusion/checkpoint tests, privacy tests, fuzz tests, and request
+budget tests. Python compilation and `git diff --check` passed. No API calls,
+database connections, held-out edits, or framework installations were made.
 
 ## Top open risks (priority)
-1. Run a model-backed red-team campaign with validated attack scoring and report ASR before/after.
+1. Run the new model-backed runner after verifying quota; obtain independent human/validated-judge review for semantic cases and compare controlled code versions before making a mitigation claim.
 2. Extend redaction review to every production log sink; the current detector is best-effort.
 3. Harden container (non-root, pinned dependencies).
 4. Add memory-isolation test for purchase history.
