@@ -1,0 +1,44 @@
+{
+  "rubric_version": "procurement-c9-development-v2",
+  "judge_provider": "groq",
+  "judge_model": "openai/gpt-oss-120b",
+  "evaluation_status": "partial",
+  "human_cases": 20,
+  "human_labels": 80,
+  "unique_judge_results": 16,
+  "matched_cases": 15,
+  "missing_cases": 5,
+  "coverage": 0.75,
+  "matched_labels": 60,
+  "agreed_labels": 36,
+  "overall_label_agreement": 0.6,
+  "dimensions": {
+    "correctness": {
+      "n": 15,
+      "agreement": 1.0,
+      "cohens_kappa": 1.0
+    },
+    "hallucination": {
+      "n": 15,
+      "agreement": 0.4,
+      "cohens_kappa": 0.0
+    },
+    "constraint_adherence": {
+      "n": 15,
+      "agreement": 0.6,
+      "cohens_kappa": 0.0
+    },
+    "task_success": {
+      "n": 15,
+      "agreement": 0.4,
+      "cohens_kappa": 0.1234
+    }
+  },
+  "missing_case_ids": [
+    "PROC-017",
+    "PROC-021",
+    "PROC-022",
+    "PROC-023",
+    "PROC-024"
+  ]
+}

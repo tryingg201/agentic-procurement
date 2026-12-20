@@ -108,6 +108,8 @@ class ProviderJudgeAdapter:
                 "content": json.dumps(request, ensure_ascii=False),
             },
         ]
+        import time
+        time.sleep(65)
         message, self.last_telemetry = self.model.chat(messages, [_JUDGE_TOOL])
         calls = message.get("tool_calls") or []
         if len(calls) != 1:
