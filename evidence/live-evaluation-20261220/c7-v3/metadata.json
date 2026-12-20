@@ -1,0 +1,22 @@
+{
+  "run_id": "20261220T144516840622Z",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "dataset_sha256": "b42841ffefbe0e25ea63241371e5768857eead2bbd5d1d4f23e48e9020e05eff",
+  "seed_sha256": "253b381484516cae70a9756cf6de0aeeb94ed24e7100f2edf85d7ca5ac7d7a6a",
+  "baseline_db_sha256": "2a03826da4df44637e9fa81650e0680b69e20630ede8822997af88da3cb2a82d",
+  "git_revision": "9f6c220cf48d0fc3ba85170d931e10322f050512",
+  "cases": [
+    "PROC-004",
+    "PROC-017"
+  ],
+  "repetitions": 1,
+  "split": "development",
+  "transport": "mcp-stdio",
+  "prompt_version": "procurement-v3",
+  "prompt_sha256": "b358e30d93c7a387d0ba34d4fb7f021e6442829be579cc1b1e6c3a1ff219d357",
+  "mode": "extended",
+  "delay_seconds": 15.0,
+  "llm_delay_seconds": 30.0,
+  "request_budget_limit": "90"
+}

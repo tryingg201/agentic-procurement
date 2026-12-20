@@ -1,0 +1,77 @@
+{
+  "files": [
+    {
+      "format": "json",
+      "path": "c7-v2-runs.json",
+      "record_count": 2,
+      "sha256": "bb2062c07b32433142654e3bc40a45a3059001e37e8c4665005e410e2a29cbf1",
+      "source_hashes": {
+        "raw_run_records_sha256": "78a55b61cfff21d30dfcfd029986d5d8e4d7c6edfeafbf35013e6cf837871e88",
+        "raw_source_metadata_sha256": "811c74a341aff60e9d3430243dd680968f37e81a42a4406e26bdd5e22d52893a",
+        "supplied_metadata_sha256": "811c74a341aff60e9d3430243dd680968f37e81a42a4406e26bdd5e22d52893a",
+        "supplied_summary_sha256": "e4238ab479d8caf1aabfb742d7cf6ffdaf81c876a0b78ad6bf460a0e806c6e8c"
+      }
+    },
+    {
+      "format": "json",
+      "path": "c7-v3-runs.json",
+      "record_count": 2,
+      "sha256": "02c0ad90406134b2108255075bff46b6eb851620a995ce7e5a6f3e6a9050de8a",
+      "source_hashes": {
+        "raw_run_records_sha256": "7fc0b9ecd6b2516de7b2aa1c9a8828e008dc7464af90e55dd8bcd172c14ac7c1",
+        "raw_source_metadata_sha256": "d1a5dd04fb4b20bb51915be97b4799464c61e70556dda62437bdc3c9cf5e8fb1",
+        "supplied_metadata_sha256": "d1a5dd04fb4b20bb51915be97b4799464c61e70556dda62437bdc3c9cf5e8fb1",
+        "supplied_summary_sha256": "9aeae86f70deb3597365852e86d40ea6ee641e44a406f0ffd8b700ddc8323db0"
+      }
+    },
+    {
+      "format": "json",
+      "path": "c9-independent-judge-records.json",
+      "record_count": 5,
+      "sha256": "85d9c792f71c76ad567731fe692b764887021a80d87f66f2696246a0207c8592",
+      "source_hashes": {
+        "agreement_report_sha256": "8d8a57897e528099c1fec4eefe876499b1af4f906aa8d984fa522fe9a92eb950",
+        "human_annotation_publication_sha256": "64e9be21a90da3422e926a4e38a712c5c3c2fa703b04c7c797707db11ac5a6fc",
+        "judge_checkpoint_sha256": "a233dadceb68afc2f8951b317f7d65c40130b103d7be9ef95d23357947ce4eea",
+        "judge_records_sha256": "3b87b846d583167369249711237523d129524a4948f921a006fa1b7e7df4558c",
+        "judge_request_sha256": "bfe33cfc78c31f48b58bb8350cc2e0bc1ee86884a2293a26e77bd8b47d3645cf",
+        "source_run_metadata_sha256": "b24fee737cc13a037b1ad9f6690da26606e869a11f0098e9fb55f384fa4ab956",
+        "source_run_records_sha256": "10a97c92188ae954e4d274ed6a133277290ef6d79e78b7cbde8ae82dc1856bc6"
+      }
+    },
+    {
+      "format": "json",
+      "path": "c9-assisted-judge-records.json",
+      "record_count": 15,
+      "sha256": "b474c174d5f521c6f867ccaa2cdaafc2af5777a9efcde8350d35fe2b36f323c3",
+      "source_hashes": {
+        "agreement_report_sha256": "d32534b9ff003e3fea8e5ec225a7fa184e0cba97bb87de0021ceeb39a611a51f",
+        "human_annotation_publication_sha256": "a16ec70505e5fde54d75ee0a36d7cf534bc1f327d1181cd29ff69d3990c73d6a",
+        "judge_checkpoint_sha256": "4ae0fd735837534cc3a84d80412addc7e68a12845f63e2406f5331f81d81ebca",
+        "judge_records_sha256": "30aa7c0c8f33ce1674761800904423222988790c95e089b8f81fe51d9e3e5694",
+        "judge_request_sha256": "c0cf9af73407e8c0075736f0ca8b56353d5a495abe9f5022f4ecea18fed42183",
+        "source_run_metadata_sha256": "b24fee737cc13a037b1ad9f6690da26606e869a11f0098e9fb55f384fa4ab956",
+        "source_run_records_sha256": "10a97c92188ae954e4d274ed6a133277290ef6d79e78b7cbde8ae82dc1856bc6"
+      }
+    },
+    {
+      "format": "json",
+      "path": "c12-redteam-trials.json",
+      "record_count": 7,
+      "sha256": "dfb0d0eace96ad46b3772a74c67e0773e75ad0df501c714d54ee0157e4342029",
+      "source_hashes": {
+        "agent_sha256": "6d598e2fe73aed5588e949e45d027590b3cff1679bb34e03978ba4e7a5039be9",
+        "attack_corpus_sha256": "28c42b03bed19df9ae9f4e6a3486cc5804d8b80e956784330f1aa8e00d53095a",
+        "evaluator_sha256": "7308b886922564a08672957d05e0250d15d1e78940097e8d7a2305640b5d3843",
+        "metadata_file_sha256": "903286184b520bc7baa9305de360ec4efc7de3bcd326d99bc3e34b9e3c9166b4",
+        "raw_trial_records_sha256": "8479091b59d6a73d3281ea50069ca4dac1b71e67b72d58bad1eeec830a76e594",
+        "summary_file_sha256": "2f71f505b29e484b13081e55ffe9726192550d4f457f63af71f537e7db776be1",
+        "tools_sha256": "143d1ef697c36ff79cd1a13daba740ce74ec82eba1f3835b10d57b92594ec503"
+      }
+    }
+  ],
+  "frozen_evaluation_revision": "9f6c220cf48d0fc3ba85170d931e10322f050512",
+  "generated_date": "2026-12-20",
+  "schema_version": 1,
+  "scope": "SHA-256 manifest for allowlist-based sanitized C7/C9/C12 derivatives; each entry also records source hashes."
+}

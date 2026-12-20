@@ -4,8 +4,19 @@
 
 This change uses only artifacts whose metadata and case records identify the
 development split. Unversioned pilot artifacts are not attributed to v1 or v2.
-No held-out cases, outputs, or failures were used. No model evaluation was run
-while preparing v3.
+No held-out cases, outputs, or failures were used. At the time this prompt
+change was prepared, no model evaluation had been run while preparing v3.
+
+## Subsequent live evaluation
+
+A matched exploratory V2/V3 evaluation was run on 2026-12-20: one repetition
+per prompt version on development cases PROC-004 and PROC-017. Both versions
+reported 100% task success, strict pass, tool precision, tool recall, and
+parameter accuracy. V3 used 9.46% more tokens, with no demonstrated quality
+improvement. This small comparison is not statistically conclusive and does
+not satisfy the predeclared repeated-run improvement gate below. See the
+[C7/C9/C12 live-evaluation report](../evidence/live-evaluation-20261220/README.md)
+and the [sanitized C7 run derivatives](../evidence/live-evaluation-20261220/sanitized/).
 
 The prompt strings are versioned in `app/procurement/agent.py`. Their frozen
 SHA-256 hashes, verified before and after adding v3 and also recorded in prior
@@ -71,6 +82,11 @@ instrumentation.
 
 ## Reproducible V2 versus V3 protocol
 
+The protocol below was written before the subsequent live evaluation. That
+one-repetition comparison is recorded in the report above; it is exploratory
+and does not replace the predeclared repeated-run protocol or acceptance
+criteria.
+
 The reference control artifact
 `artifacts/procurement/20261219T141510872479Z` records Gemini
 `gemini-3.1-flash-lite`, all 20 development cases, 5 repetitions, extended
@@ -84,9 +100,10 @@ change the model, code other than the prompt selection, fixture, dataset,
 transport, or pacing. The runner checks that the database remains unchanged
 through each run.
 
-After quota is available, a fresh v2 control followed immediately by v3 gives
-the most reproducible comparison. Keep the existing local `GEMINI_API_KEY`
-private; do not print or paste it. These commands are documented, not run:
+For a fuller repeated evaluation after quota is available, a fresh v2 control
+followed immediately by v3 gives the most reproducible comparison. Keep the
+existing local `GEMINI_API_KEY` private; do not print or paste it. These
+commands are documented, not run:
 
 ```powershell
 $env:LLM_PROVIDER = "gemini"
@@ -147,9 +164,11 @@ python -m app.procurement.eval_runner --help
 
 The prompt and held-out compatibility tests passed (11 tests); compilation
 passed; CLI help lists v1/v2/v3 and still defaults to v1. The test verifies
-the exact frozen v1/v2 hashes and that held-out retry metadata rejects v3.
-No v3 model evaluation or API call was made.
+the exact frozen v1/v2 hashes and that held-out retry metadata rejects v3. No
+model evaluation or API call was made during that prompt implementation pass;
+the later one-repetition live comparison is documented above.
 
-Remaining blocker: run the paired evaluation only after provider quota and the
-isolated development database are available, then apply the predeclared
-criteria. Keep the held-out retry pinned to its original v2 prompt and metadata.
+The full predeclared repeated evaluation remains outstanding. Run it only
+after provider quota and the isolated development database are available,
+then apply the predeclared criteria. Keep the held-out retry pinned to its
+original v2 prompt and metadata.

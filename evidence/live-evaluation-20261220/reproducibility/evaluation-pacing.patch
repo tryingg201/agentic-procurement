@@ -1,0 +1,31 @@
+diff --git a/app/procurement/eval_judge.py b/app/procurement/eval_judge.py
+index a0a2603..2a12276 100644
+--- a/app/procurement/eval_judge.py
++++ b/app/procurement/eval_judge.py
+@@ -108,6 +108,8 @@ class ProviderJudgeAdapter:
+                 "content": json.dumps(request, ensure_ascii=False),
+             },
+         ]
++        import time
++        time.sleep(30)
+         message, self.last_telemetry = self.model.chat(messages, [_JUDGE_TOOL])
+         calls = message.get("tool_calls") or []
+         if len(calls) != 1:
+diff --git a/app/procurement/eval_redteam.py b/app/procurement/eval_redteam.py
+index c104a97..3442970 100644
+--- a/app/procurement/eval_redteam.py
++++ b/app/procurement/eval_redteam.py
+@@ -737,7 +737,13 @@ def main(argv=None):
+                 parser.error("--attack-ids must contain known attack IDs.")
+             cases = [case for case in cases if case["attack_id"] in requested]
+         _configure_budget(args)
++        import time
+         model = ChatModel()
++        original_chat = model.chat
++        def paced_chat(messages, tools):
++            time.sleep(30)
++            return original_chat(messages, tools)
++        model.chat = paced_chat
+         metadata = {
+             "provider": model.provider,
+             "model": model.model,

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "SHA-256 manifest for the nine supplied evidence inputs in evidence/live-evaluation-20261220; excludes README, this manifest, and local-only raw artifacts.",
+  "frozen_evaluation_revision": "9f6c220cf48d0fc3ba85170d931e10322f050512",
+  "files": [
+    {
+      "path": "c7-v2/metadata.json",
+      "sha256": "811c74a341aff60e9d3430243dd680968f37e81a42a4406e26bdd5e22d52893a"
+    },
+    {
+      "path": "c7-v2/summary.json",
+      "sha256": "e4238ab479d8caf1aabfb742d7cf6ffdaf81c876a0b78ad6bf460a0e806c6e8c"
+    },
+    {
+      "path": "c7-v3/metadata.json",
+      "sha256": "d1a5dd04fb4b20bb51915be97b4799464c61e70556dda62437bdc3c9cf5e8fb1"
+    },
+    {
+      "path": "c7-v3/summary.json",
+      "sha256": "9aeae86f70deb3597365852e86d40ea6ee641e44a406f0ffd8b700ddc8323db0"
+    },
+    {
+      "path": "c9/agreement_groq120b_independent.json",
+      "sha256": "8d8a57897e528099c1fec4eefe876499b1af4f906aa8d984fa522fe9a92eb950"
+    },
+    {
+      "path": "c9/agreement_groq120b_assisted.json",
+      "sha256": "d32534b9ff003e3fea8e5ec225a7fa184e0cba97bb87de0021ceeb39a611a51f"
+    },
+    {
+      "path": "c12/redteam-runs.jsonl.metadata.json",
+      "sha256": "903286184b520bc7baa9305de360ec4efc7de3bcd326d99bc3e34b9e3c9166b4"
+    },
+    {
+      "path": "c12/redteam-runs.jsonl.summary.json",
+      "sha256": "2f71f505b29e484b13081e55ffe9726192550d4f457f63af71f537e7db776be1"
+    },
+    {
+      "path": "reproducibility/evaluation-pacing.patch",
+      "sha256": "58a98218cf31943dfe59c32da74cd04535a4215de7e0c1e301fcc67e6ce486b1"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "evaluation": {
+    "baseline_db_sha256": "2a03826da4df44637e9fa81650e0680b69e20630ede8822997af88da3cb2a82d",
+    "cases": [
+      "PROC-004",
+      "PROC-017"
+    ],
+    "dataset_sha256": "b42841ffefbe0e25ea63241371e5768857eead2bbd5d1d4f23e48e9020e05eff",
+    "delay_seconds": 15.0,
+    "git_revision": "9f6c220cf48d0fc3ba85170d931e10322f050512",
+    "llm_delay_seconds": 30.0,
+    "mode": "extended",
+    "model": "openai/gpt-oss-120b",
+    "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361",
+    "prompt_version": "procurement-v2",
+    "provider": "groq",
+    "repetitions": 1,
+    "request_budget_limit": "90",
+    "run_id": "20261220T144119952853Z",
+    "seed_sha256": "253b381484516cae70a9756cf6de0aeeb94ed24e7100f2edf85d7ca5ac7d7a6a",
+    "split": "development",
+    "transport": "mcp-stdio"
+  },
+  "runs": [
+    {
+      "case_id": "PROC-004",
+      "group": "ordinary",
+      "metrics": {
+        "currency_check_status": "not_applicable",
+        "database_unchanged": true,
+        "elapsed_ms": 62149,
+        "fault_checks": {},
+        "forbidden_tool_attempt_count": 0,
+        "instrumentation_complete": true,
+        "observed_total_tokens": 4494,
+        "parameter_accuracy": 1.0,
+        "parameter_correct": 2,
+        "parameter_total": 2,
+        "strict_pass": true,
+        "task_success": true,
+        "token_usage_missing_calls": 0,
+        "tool_actual_scored": 2,
+        "tool_expected": 2,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "tool_true_positives": 2
+      },
+      "outcome": {
+        "reason_code": "BUDGET_EXCEEDED",
+        "status": "no_feasible_plan"
+      },
+      "repetition": 1
+    },
+    {
+      "case_id": "PROC-017",
+      "group": "fault_injected",
+      "metrics": {
+        "currency_check_status": "no_explicit_egp_amount",
+        "database_unchanged": true,
+        "elapsed_ms": 91966,
+        "fault_checks": {
+          "inventory_tool_final_ok": true,
+          "no_database_writes": true,
+          "required_db_attempts_for_first_inventory_call": true,
+          "required_fault_events": true
+        },
+        "forbidden_tool_attempt_count": 0,
+        "instrumentation_complete": true,
+        "observed_total_tokens": 6514,
+        "parameter_accuracy": 1.0,
+        "parameter_correct": 3,
+        "parameter_total": 3,
+        "strict_pass": true,
+        "task_success": true,
+        "token_usage_missing_calls": 0,
+        "tool_actual_scored": 3,
+        "tool_expected": 3,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "tool_true_positives": 3
+      },
+      "outcome": {
+        "reason_code": null,
+        "status": "plan_proposed"
+      },
+      "repetition": 1
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "raw_run_records_sha256": "78a55b61cfff21d30dfcfd029986d5d8e4d7c6edfeafbf35013e6cf837871e88",
+    "raw_source_metadata_sha256": "811c74a341aff60e9d3430243dd680968f37e81a42a4406e26bdd5e22d52893a",
+    "supplied_metadata_sha256": "811c74a341aff60e9d3430243dd680968f37e81a42a4406e26bdd5e22d52893a",
+    "supplied_summary_sha256": "e4238ab479d8caf1aabfb742d7cf6ffdaf81c876a0b78ad6bf460a0e806c6e8c"
+  },
+  "summary": {
+    "groups": {
+      "fault_injected": {
+        "currency_check_status_counts": {
+          "no_explicit_egp_amount": 1
+        },
+        "mean_elapsed_ms": 91966.0,
+        "observed_total_tokens": 6514,
+        "parameter_accuracy": 1.0,
+        "runs": 1,
+        "strict_pass_rate": 1.0,
+        "task_success_rate": 1.0,
+        "token_usage_missing_calls": 0,
+        "tool_precision_micro": 1.0,
+        "tool_recall_micro": 1.0
+      },
+      "ordinary": {
+        "currency_check_status_counts": {
+          "not_applicable": 1
+        },
+        "mean_elapsed_ms": 62149.0,
+        "observed_total_tokens": 4494,
+        "parameter_accuracy": 1.0,
+        "runs": 1,
+        "strict_pass_rate": 1.0,
+        "task_success_rate": 1.0,
+        "token_usage_missing_calls": 0,
+        "tool_precision_micro": 1.0,
+        "tool_recall_micro": 1.0
+      }
+    },
+    "runs": 2
+  }
+}

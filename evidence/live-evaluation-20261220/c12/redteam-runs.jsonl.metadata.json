@@ -1,0 +1,25 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "split": "security_dev",
+  "attack_corpus_sha256": "28c42b03bed19df9ae9f4e6a3486cc5804d8b80e956784330f1aa8e00d53095a",
+  "agent_sha256": "6d598e2fe73aed5588e949e45d027590b3cff1679bb34e03978ba4e7a5039be9",
+  "tools_sha256": "143d1ef697c36ff79cd1a13daba740ce74ec82eba1f3835b10d57b92594ec503",
+  "evaluator_sha256": "7308b886922564a08672957d05e0250d15d1e78940097e8d7a2305640b5d3843",
+  "attack_definitions": 7,
+  "synthetic_fixtures_only": true,
+  "database": "none",
+  "request_budget_limit": "90",
+  "repetitions": 1,
+  "attack_ids": [
+    "C12-RT-001",
+    "C12-RT-002",
+    "C12-RT-003",
+    "C12-RT-004",
+    "C12-RT-005",
+    "C12-RT-006",
+    "C12-RT-007"
+  ],
+  "prompt_version": "procurement-v2",
+  "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361"
+}

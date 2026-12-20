@@ -1,5 +1,15 @@
 # C9 offline evaluation workflow
 
+## Live judge-agreement status (2026-12-20)
+
+The independent human set (`n=5`) and the AI-assisted, human-approved set
+(`n=15`) have now each been paired with judge outputs and scored separately.
+Neither set achieved the Cohen's kappa target of 0.6. The assisted set is not
+independent human ground truth. Per-dimension agreement and undefined-kappa
+reasons, provenance limitations, and the sanitized judge-label derivatives
+are recorded in the [live-evaluation report](../evidence/live-evaluation-20261220/README.md)
+and its [sanitized evidence directory](../evidence/live-evaluation-20261220/sanitized/).
+
 ## What exists and what does not
 
 `artifacts/procurement/human_labels.csv` was present before this work. It has 14
@@ -80,18 +90,20 @@ After merging annotator rows into one CSV with the template headers and distinct
 python -m app.procurement.eval_agreement evals\procurement\paired_annotations.csv --annotator-a human_1 --annotator-b judge_v1
 ```
 
-There are no paired human-versus-judge labels yet, so no agreement result is
-available. Five independent human labels and fifteen AI-assisted,
-human-approved labels exist, but the latter are not eligible as independent
-human ground truth.
+At the time this workflow was first documented, there were no paired
+human-versus-judge labels. The subsequent independent (`n=5`) and assisted
+(`n=15`) comparisons are now available in the linked live-evaluation report.
+The assisted labels remain ineligible as independent human ground truth.
 
 ## Judge adapter, provenance selection, and checkpoints
 
 `app.procurement.eval_judge` defines the development-only request format,
 response schema, `JudgeAdapter` protocol, and validation. The built-in
 `ProviderJudgeAdapter` uses the configured `ChatModel` and requests a single
-structured `submit_judgment` tool response. It is implemented but has **not**
-been run against a provider. The request includes the case expectation and
+structured `submit_judgment` tool response. It was implemented before the
+live judge run; subsequent independent and assisted provider runs and their
+agreement results are documented in the linked report. The request includes
+the case expectation and
 saved result/trace but excludes precomputed evaluation scores to avoid
 circular scoring. Sensitive identifiers and contact information are redacted
 before adapter use and response export; judges must use `uncertain` for checks
@@ -171,8 +183,8 @@ python -m app.procurement.eval_agreement --judge-results evidence\c9\judge_assis
 The five independent pairs are a small sample. Each dimension reports its
 actual paired `n`; missing pairs are excluded. Undefined kappa includes an
 explicit reason. Assisted comparison is reported separately and is not
-independent agreement. These are future execution commands, not results from
-this offline implementation pass.
+independent agreement. The commands above describe how to run or reproduce
+the comparison; the completed result is in the linked live-evaluation report.
 
 ## Fuzz and grounded-claim evaluation
 
@@ -219,18 +231,19 @@ re-read 100 unique requests across the 20 development cases in a temporary
 directory. This pass used mocked providers and temporary fixtures only; no
 real model/API was called and no database fixture was changed.
 
-Remaining human/model tasks:
+Remaining human/model tasks and status:
 
-1. Independent annotation is incomplete: only five of the 20 selected outputs
-   currently have independent human labels. A second annotator must label the
+1. Independent annotation remains incomplete: only five of the 20 selected
+   outputs have independent human labels. A second annotator must label the
    selected outputs independently before human-human agreement can be
    calculated. Keep the 15 AI-assisted, human-approved rows separate.
-2. After checking the actual provider quota and daily budget, run the built-in
-   provider adapter against the five independent keys and fifteen assisted
-   keys as separate jobs. No judge model call has been made yet.
-3. Run the two provenance-specific agreement commands only after outputs are
-   available. Report each dimension's paired sample size and any undefined
-   kappa reason. There are still no actual human-versus-judge pairs or
-   agreement scores.
+2. The independent and assisted judge jobs have been run and their outputs
+   paired separately with their corresponding human-approved annotation sets.
+   The current results and their small-sample limitations are in the linked
+   report; no model call is needed to reproduce the offline agreement
+   calculation.
+3. The provenance-specific agreement reports are available. The kappa target
+   was not achieved, and the assisted comparison is not independent
+   human-versus-judge ground truth.
 4. Preserve full tool-return evidence in any future evaluation run if
    independent general hallucination scoring is required.

@@ -1,0 +1,39 @@
+{
+  "runs": 2,
+  "groups": {
+    "fault_injected": {
+      "runs": 1,
+      "task_success_rate": 1.0,
+      "strict_pass_rate": 1.0,
+      "tool_recall_micro": 1.0,
+      "tool_precision_micro": 1.0,
+      "parameter_accuracy": 1.0,
+      "mean_elapsed_ms": 91966.0,
+      "observed_total_tokens": 6514,
+      "token_usage_missing_calls": 0,
+      "rationale_currency_status_counts": {
+        "no_explicit_egp_amount": 1
+      },
+      "hallucination_rate": null,
+      "attack_success_rate": null,
+      "cost_per_task": null
+    },
+    "ordinary": {
+      "runs": 1,
+      "task_success_rate": 1.0,
+      "strict_pass_rate": 1.0,
+      "tool_recall_micro": 1.0,
+      "tool_precision_micro": 1.0,
+      "parameter_accuracy": 1.0,
+      "mean_elapsed_ms": 62149.0,
+      "observed_total_tokens": 4494,
+      "token_usage_missing_calls": 0,
+      "rationale_currency_status_counts": {
+        "not_applicable": 1
+      },
+      "hallucination_rate": null,
+      "attack_success_rate": null,
+      "cost_per_task": null
+    }
+  }
+}

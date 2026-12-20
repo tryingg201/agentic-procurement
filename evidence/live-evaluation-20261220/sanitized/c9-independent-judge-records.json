@@ -1,0 +1,113 @@
+{
+  "agreement": {
+    "case_run_pairs": 5,
+    "dimensions": {
+      "constraint_adherence": {
+        "expected_agreement": 0.8,
+        "kappa": 0.0,
+        "kappa_reason": null,
+        "kappa_status": "defined",
+        "n": 5,
+        "observed_agreement": 0.8
+      },
+      "correctness": {
+        "expected_agreement": 1.0,
+        "kappa": null,
+        "kappa_reason": "expected_agreement_is_one",
+        "kappa_status": "undefined",
+        "n": 5,
+        "observed_agreement": 1.0
+      },
+      "hallucination": {
+        "expected_agreement": 0.6,
+        "kappa": 0.0,
+        "kappa_reason": null,
+        "kappa_status": "defined",
+        "n": 5,
+        "observed_agreement": 0.6
+      },
+      "task_success": {
+        "expected_agreement": 0.8,
+        "kappa": 0.0,
+        "kappa_reason": null,
+        "kappa_status": "defined",
+        "n": 5,
+        "observed_agreement": 0.8
+      }
+    },
+    "matching_case_run_pairs": 5
+  },
+  "judge": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "rubric_version": "procurement-c9-development-v1"
+  },
+  "provenance": "independent",
+  "record_count": 5,
+  "records": [
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-001",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-002",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "uncertain",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-003",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-004",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-006",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "uncertain",
+      "repetition": 1,
+      "task_success": "success"
+    }
+  ],
+  "schema_version": 1,
+  "source_evaluation": {
+    "artifact_run_id": "20261219T141510872479Z",
+    "git_revision": "adb4bed9deaa079fc6908f92ca0306370de210f6",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361",
+    "prompt_version": "procurement-v2",
+    "provider": "gemini",
+    "split": "development"
+  },
+  "source_hashes": {
+    "agreement_report_sha256": "8d8a57897e528099c1fec4eefe876499b1af4f906aa8d984fa522fe9a92eb950",
+    "human_annotation_publication_sha256": "64e9be21a90da3422e926a4e38a712c5c3c2fa703b04c7c797707db11ac5a6fc",
+    "judge_checkpoint_sha256": "a233dadceb68afc2f8951b317f7d65c40130b103d7be9ef95d23357947ce4eea",
+    "judge_records_sha256": "3b87b846d583167369249711237523d129524a4948f921a006fa1b7e7df4558c",
+    "judge_request_sha256": "bfe33cfc78c31f48b58bb8350cc2e0bc1ee86884a2293a26e77bd8b47d3645cf",
+    "source_run_metadata_sha256": "b24fee737cc13a037b1ad9f6690da26606e869a11f0098e9fb55f384fa4ab956",
+    "source_run_records_sha256": "10a97c92188ae954e4d274ed6a133277290ef6d79e78b7cbde8ae82dc1856bc6"
+  }
+}

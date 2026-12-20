@@ -1,0 +1,50 @@
+﻿{
+  "annotators": [
+    "human_independent",
+    "llm_judge"
+  ],
+  "case_run_pairs": 5,
+  "dimensions": {
+    "constraint_adherence": {
+      "excluded_pairs": 0,
+      "expected_agreement": 0.8,
+      "kappa": 0.0,
+      "kappa_reason": null,
+      "kappa_status": "defined",
+      "n": 5,
+      "observed_agreement": 0.8
+    },
+    "correctness": {
+      "excluded_pairs": 0,
+      "expected_agreement": 1.0,
+      "kappa": null,
+      "kappa_reason": "expected_agreement_is_one",
+      "kappa_status": "undefined",
+      "n": 5,
+      "observed_agreement": 1.0
+    },
+    "hallucination": {
+      "excluded_pairs": 0,
+      "expected_agreement": 0.6,
+      "kappa": 0.0,
+      "kappa_reason": null,
+      "kappa_status": "defined",
+      "n": 5,
+      "observed_agreement": 0.6
+    },
+    "task_success": {
+      "excluded_pairs": 0,
+      "expected_agreement": 0.8,
+      "kappa": 0.0,
+      "kappa_reason": null,
+      "kappa_status": "defined",
+      "n": 5,
+      "observed_agreement": 0.8
+    }
+  },
+  "ground_truth_note": "Independent human annotations; interpret kappa with the reported small sample size.",
+  "matching_case_run_pairs": 5,
+  "provenance": "independent",
+  "unmatched_human_pairs": 0,
+  "unmatched_judge_pairs": 0
+}

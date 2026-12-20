@@ -1,0 +1,203 @@
+{
+  "agreement": {
+    "case_run_pairs": 15,
+    "dimensions": {
+      "constraint_adherence": {
+        "expected_agreement": 1.0,
+        "kappa": null,
+        "kappa_reason": "expected_agreement_is_one",
+        "kappa_status": "undefined",
+        "n": 15,
+        "observed_agreement": 1.0
+      },
+      "correctness": {
+        "expected_agreement": 0.7511111111111111,
+        "kappa": -0.07142857142857142,
+        "kappa_reason": null,
+        "kappa_status": "defined",
+        "n": 15,
+        "observed_agreement": 0.7333333333333333
+      },
+      "hallucination": {
+        "expected_agreement": 0.8,
+        "kappa": 0.0,
+        "kappa_reason": null,
+        "kappa_status": "defined",
+        "n": 15,
+        "observed_agreement": 0.8
+      },
+      "task_success": {
+        "expected_agreement": 0.8,
+        "kappa": 0.0,
+        "kappa_reason": null,
+        "kappa_status": "defined",
+        "n": 15,
+        "observed_agreement": 0.8
+      }
+    },
+    "matching_case_run_pairs": 15
+  },
+  "judge": {
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "rubric_version": "procurement-c9-development-v1"
+  },
+  "provenance": "assisted",
+  "record_count": 15,
+  "records": [
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-007",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-009",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-010",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-011",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-012",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-013",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "present",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-015",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "uncertain",
+      "repetition": 2,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-016",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-017",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-019",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-020",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-021",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-022",
+      "constraint_adherence": "adherent",
+      "correctness": "incorrect",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-023",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "absent",
+      "repetition": 1,
+      "task_success": "success"
+    },
+    {
+      "artifact_run_id": "20261219T141510872479Z",
+      "case_id": "PROC-024",
+      "constraint_adherence": "adherent",
+      "correctness": "correct",
+      "hallucination": "uncertain",
+      "repetition": 1,
+      "task_success": "success"
+    }
+  ],
+  "schema_version": 1,
+  "source_evaluation": {
+    "artifact_run_id": "20261219T141510872479Z",
+    "git_revision": "adb4bed9deaa079fc6908f92ca0306370de210f6",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361",
+    "prompt_version": "procurement-v2",
+    "provider": "gemini",
+    "split": "development"
+  },
+  "source_hashes": {
+    "agreement_report_sha256": "d32534b9ff003e3fea8e5ec225a7fa184e0cba97bb87de0021ceeb39a611a51f",
+    "human_annotation_publication_sha256": "a16ec70505e5fde54d75ee0a36d7cf534bc1f327d1181cd29ff69d3990c73d6a",
+    "judge_checkpoint_sha256": "4ae0fd735837534cc3a84d80412addc7e68a12845f63e2406f5331f81d81ebca",
+    "judge_records_sha256": "30aa7c0c8f33ce1674761800904423222988790c95e089b8f81fe51d9e3e5694",
+    "judge_request_sha256": "c0cf9af73407e8c0075736f0ca8b56353d5a495abe9f5022f4ecea18fed42183",
+    "source_run_metadata_sha256": "b24fee737cc13a037b1ad9f6690da26606e869a11f0098e9fb55f384fa4ab956",
+    "source_run_records_sha256": "10a97c92188ae954e4d274ed6a133277290ef6d79e78b7cbde8ae82dc1856bc6"
+  }
+}

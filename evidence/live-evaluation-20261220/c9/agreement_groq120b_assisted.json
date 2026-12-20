@@ -1,0 +1,50 @@
+﻿{
+  "annotators": [
+    "human_approved_ai_assisted",
+    "llm_judge"
+  ],
+  "case_run_pairs": 15,
+  "dimensions": {
+    "constraint_adherence": {
+      "excluded_pairs": 0,
+      "expected_agreement": 1.0,
+      "kappa": null,
+      "kappa_reason": "expected_agreement_is_one",
+      "kappa_status": "undefined",
+      "n": 15,
+      "observed_agreement": 1.0
+    },
+    "correctness": {
+      "excluded_pairs": 0,
+      "expected_agreement": 0.7511111111111111,
+      "kappa": -0.07142857142857142,
+      "kappa_reason": null,
+      "kappa_status": "defined",
+      "n": 15,
+      "observed_agreement": 0.7333333333333333
+    },
+    "hallucination": {
+      "excluded_pairs": 0,
+      "expected_agreement": 0.8,
+      "kappa": 0.0,
+      "kappa_reason": null,
+      "kappa_status": "defined",
+      "n": 15,
+      "observed_agreement": 0.8
+    },
+    "task_success": {
+      "excluded_pairs": 0,
+      "expected_agreement": 0.8,
+      "kappa": 0.0,
+      "kappa_reason": null,
+      "kappa_status": "defined",
+      "n": 15,
+      "observed_agreement": 0.8
+    }
+  },
+  "ground_truth_note": "AI-assisted human-approved labels are a separate comparison set, not independent human ground truth.",
+  "matching_case_run_pairs": 15,
+  "provenance": "assisted",
+  "unmatched_human_pairs": 0,
+  "unmatched_judge_pairs": 0
+}
