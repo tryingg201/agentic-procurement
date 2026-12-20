@@ -1,0 +1,17 @@
+{"event": "campaign", "request_sha256": "52a5cda461e63d494912e77a5ada0021646aff425bf32b9b3d42a811d7f68341", "request_count": 10, "adapter": {"provider": "groq", "model": "openai/gpt-oss-120b", "rubric_version": "procurement-c9-development-v2"}}
+{"event": "started", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-007", "repetition": 1}
+{"event": "completed", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-007", "repetition": 1, "request_attempted": true, "request_budget_used": 1}
+{"event": "started", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-010", "repetition": 1}
+{"event": "completed", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-010", "repetition": 1, "request_attempted": true, "request_budget_used": 2}
+{"event": "started", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-011", "repetition": 1}
+{"event": "completed", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-011", "repetition": 1, "request_attempted": true, "request_budget_used": 3}
+{"event": "started", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-012", "repetition": 1}
+{"event": "failed", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-012", "repetition": 1, "error_type": "ValueError", "request_attempted": true, "request_budget_used": 4}
+{"event": "started", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-012", "repetition": 1}
+{"event": "failed", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-012", "repetition": 1, "error_type": "ValueError", "request_attempted": true, "request_budget_used": 5}
+{"event": "started", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-012", "repetition": 1}
+{"event": "completed", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-012", "repetition": 1, "request_attempted": true, "request_budget_used": 6}
+{"event": "started", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-015", "repetition": 1}
+{"event": "completed", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-015", "repetition": 1, "request_attempted": true, "request_budget_used": 7}
+{"event": "started", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-017", "repetition": 1}
+{"event": "failed", "artifact_run_id": "20261219T141510872479Z", "case_id": "PROC-017", "repetition": 1, "error_type": "ValueError", "request_attempted": true, "request_budget_used": 8}
