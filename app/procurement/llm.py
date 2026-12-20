@@ -5,13 +5,36 @@ import time
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
+from app.procurement.request_budget import (
+    RequestBudgetExceeded,
+    configured_request_budget,
+)
+
 class ModelError(RuntimeError):
-    pass
+    def __init__(
+        self,
+        message,
+        *,
+        request_attempted=False,
+        budget_used=None,
+        budget_limit=None,
+        budget_exhausted=False,
+    ):
+        super().__init__(message)
+        self.request_attempted = request_attempted
+        self.budget_used = budget_used
+        self.budget_limit = budget_limit
+        self.budget_exhausted = budget_exhausted
 
 class ChatModel:
-    def __init__(self):
+    def __init__(self, request_budget=None):
         self.provider = os.getenv("LLM_PROVIDER", "ollama").lower()
         self.model = os.getenv("LLM_MODEL", "").strip()
+        self.request_budget = (
+            configured_request_budget()
+            if request_budget is None
+            else request_budget
+        )
         if not self.model:
             raise ModelError("Set LLM_MODEL to an installed or available tool-capable model.")
         if self.provider == "ollama":
@@ -45,6 +68,18 @@ class ChatModel:
 
         req = Request(self.url + "/chat/completions", data=json.dumps(payload).encode(), headers=headers)
         start = time.monotonic()
+        request_count = None
+
+        if self.request_budget is not None:
+            try:
+                request_count = self.request_budget.reserve_attempt()
+            except RequestBudgetExceeded as exc:
+                raise ModelError(
+                    str(exc),
+                    budget_used=exc.attempted,
+                    budget_limit=exc.limit,
+                    budget_exhausted=True,
+                ) from None
 
         try:
             with urlopen(req, timeout=60) as response:
@@ -54,15 +89,35 @@ class ChatModel:
         except HTTPError as exc:
             error_body = exc.read().decode("utf-8", errors="replace")
             raise ModelError(
-                f"HTTP {exc.code}: {error_body[:1500]}"
+                f"HTTP {exc.code}: {error_body[:1500]}",
+                request_attempted=True,
+                budget_used=request_count,
+                budget_limit=(
+                    self.request_budget.limit
+                    if self.request_budget is not None else None
+                ),
             ) from None
 
         except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError):
-            raise ModelError("Model endpoint unavailable or returned an invalid response.") from None
+            raise ModelError(
+                "Model endpoint unavailable or returned an invalid response.",
+                request_attempted=True,
+                budget_used=request_count,
+                budget_limit=(
+                    self.request_budget.limit
+                    if self.request_budget is not None else None
+                ),
+            ) from None
 
         return message, {
             "model": self.model,
             "provider": self.provider,
             "latency_ms": round((time.monotonic()-start)*1000),
-            "usage": result.get("usage") or {}
+            "usage": result.get("usage") or {},
+            "request_attempted": True,
+            "request_budget_used": request_count,
+            "request_budget_limit": (
+                self.request_budget.limit
+                if self.request_budget is not None else None
+            ),
         }

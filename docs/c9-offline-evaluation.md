@@ -69,8 +69,9 @@ artifact, case, and repetition key. If recorded, `confidence` is `low`,
 per dimension. It pairs rows by artifact, case, and repetition; excludes a pair
 if either label is blank; rejects duplicate annotation keys and non-development
 cases; and reports `n`, excluded pairs, observed agreement, expected agreement,
-and kappa. Kappa is `null` when no pairs exist or expected agreement is 1.
-`uncertain` is a valid category, not a missing value.
+and kappa. Undefined kappa is JSON `null` with `kappa_status: "undefined"` and
+a reason (`no_paired_labels` or `expected_agreement_is_one`); it is never
+replaced with zero. `uncertain` is a valid category, not a missing value.
 
 After merging annotator rows into one CSV with the template headers and distinct
 `annotator_id` values, run:
@@ -84,36 +85,94 @@ available. Five independent human labels and fifteen AI-assisted,
 human-approved labels exist, but the latter are not eligible as independent
 human ground truth.
 
-## Judge interface and local preparation
+## Judge adapter, provenance selection, and checkpoints
 
 `app.procurement.eval_judge` defines the development-only request format,
-response schema, `JudgeAdapter` protocol, and response validation. The request
-includes the case expectation and saved result/trace but excludes precomputed
-evaluation scores to avoid circular scoring. Sensitive identifiers and
-contact information are redacted before adapter use and before response
-export; therefore, judges must use `uncertain` for identity checks that depend
-on the exact masked values. It rejects held-out and unknown cases. The
-prepare-only CLI writes local JSONL and does not instantiate a model, read
-provider credentials, or call a network service:
+response schema, `JudgeAdapter` protocol, and validation. The built-in
+`ProviderJudgeAdapter` uses the configured `ChatModel` and requests a single
+structured `submit_judgment` tool response. It is implemented but has **not**
+been run against a provider. The request includes the case expectation and
+saved result/trace but excludes precomputed evaluation scores to avoid
+circular scoring. Sensitive identifiers and contact information are redacted
+before adapter use and response export; judges must use `uncertain` for checks
+that depend on masked values. Held-out and unknown cases are rejected.
+
+The prepare-only command below does not instantiate a model, read provider
+credentials, or call a network service:
 
 ```powershell
 python -m app.procurement.eval_judge --artifact artifacts\procurement\20261219T141510872479Z --output evidence\c9\judge_requests_dev.jsonl
 ```
 
-The included judge adapter interface can be exercised with a deterministic
-offline adapter in tests. No provider-backed judge adapter has been selected or
-implemented. After selecting and implementing one, this is the exact scoring
-command shape (the adapter module must be provided first):
+The publication-ready human files are separate provenance sets:
+`evidence/c9/publication/annotations_independent_human.csv` has five
+independent keys (`human_independent`); `annotations_ai_assisted_human_approved.csv`
+has fifteen human-approved AI-assisted keys
+(`human_approved_ai_assisted`). `--annotations` plus `--provenance` selects
+only the matching `(artifact_run_id, case_id, repetition)` keys and sends no
+human labels to the judge. Mixed provenance and missing/duplicate keys fail
+closed.
+
+Before any live call, confirm the provider quota window and seed the request
+guard from the provider's actual usage counter. `LLM_REQUEST_BUDGET` is the
+total application request cap for that window; use 450 to leave the requested
+50 of a 500-request allowance unspent. Replace the prompted initial-use value
+with the **verified** count; do not assume the provider quota reset:
 
 ```powershell
-python -m app.procurement.eval_judge --requests evidence\c9\judge_requests_dev.jsonl --adapter app.procurement.provider_judge:build_adapter --output evidence\c9\judge_results_dev.jsonl
+$env:LLM_PROVIDER = "gemini"
+$env:LLM_MODEL = "gemini-3.1-flash-lite"
+$env:LLM_REQUEST_BUDGET = "450"
+$env:LLM_REQUEST_BUDGET_INITIAL_USED = Read-Host "Provider-confirmed requests already used in this quota window"
+$budgetFile = "artifacts\procurement\daily_request_budget.json"
+$env:LLM_REQUEST_BUDGET_FILE = $budgetFile
 ```
 
-The runner rechecks development-only keys, validates every response, and
-refuses to overwrite an existing output file. The command above is intentionally
-not run in this offline task; no model-backed judge result is claimed. Merge
-validated judge rows with the human annotations under a distinct `annotator_id`
-before running the kappa command.
+The held-out selective retry remains the first live priority. It is estimated
+at about 118 calls from the development trace but has a 264-call hard
+application bound. Start only if at least 314 requests remain in the verified
+500-request window (264 worst-case plus the 50-request reserve). The local
+artifacts record 517 earlier application attempts; they are not a live quota
+counter, and no reset is assumed.
+To preserve the original retry metadata contract after adding the guard, the
+retry validator accepts the original LLM-source digest only when the current
+`llm.py` digest equals the explicitly pinned budget-guarded implementation
+digest. Other source, prompt, dataset, model, fixture, or timing mismatches
+remain errors; neither the original metadata nor artifact is rewritten.
+
+```powershell
+python -m app.procurement.eval_heldout --final --only-failed-from artifacts\procurement\heldout-20261219T162713990301Z --dry-run
+if ($LASTEXITCODE -ne 0) { throw "Preflight failed; do not run the live retry." }
+python -m app.procurement.eval_heldout --final --only-failed-from artifacts\procurement\heldout-20261219T162713990301Z
+```
+
+Score the independent and assisted groups separately. Both commands share the
+same durable budget state, and each validated response is flushed to JSONL.
+The sidecar `<output>.checkpoint.jsonl` records started/completed/failed keys.
+After an interruption, repeat the same command with `--resume`; completed
+responses are validated and skipped, while an incomplete/failed key is retried.
+The checkpoint binds the exact selected redacted requests and provider/model/
+rubric metadata; resume rejects changed inputs or model settings.
+
+```powershell
+python -m app.procurement.eval_judge --artifact artifacts\procurement\20261219T141510872479Z --annotations evidence\c9\publication\annotations_independent_human.csv --provenance independent --adapter app.procurement.eval_judge:build_provider_adapter --output evidence\c9\judge_independent.jsonl --request-budget 450 --budget-state $budgetFile
+python -m app.procurement.eval_judge --artifact artifacts\procurement\20261219T141510872479Z --annotations evidence\c9\publication\annotations_ai_assisted_human_approved.csv --provenance assisted --adapter app.procurement.eval_judge:build_provider_adapter --output evidence\c9\judge_assisted.jsonl --request-budget 450 --budget-state $budgetFile
+```
+
+Resume each interrupted group using its same output and adding `--resume`.
+Do not combine the two CSVs or report assisted-label agreement as independent
+human ground truth. Compute the comparisons separately:
+
+```powershell
+python -m app.procurement.eval_agreement --judge-results evidence\c9\judge_independent.jsonl --human-annotations evidence\c9\publication\annotations_independent_human.csv --provenance independent
+python -m app.procurement.eval_agreement --judge-results evidence\c9\judge_assisted.jsonl --human-annotations evidence\c9\publication\annotations_ai_assisted_human_approved.csv --provenance assisted
+```
+
+The five independent pairs are a small sample. Each dimension reports its
+actual paired `n`; missing pairs are excluded. Undefined kappa includes an
+explicit reason. Assisted comparison is reported separately and is not
+independent agreement. These are future execution commands, not results from
+this offline implementation pass.
 
 ## Fuzz and grounded-claim evaluation
 
@@ -149,14 +208,16 @@ grounding checks.
 Run the relevant checks from the repository root:
 
 ```powershell
-python -m unittest tests.procurement.test_eval_agreement tests.procurement.test_eval_judge tests.procurement.test_eval_fuzz tests.procurement.test_eval_metrics tests.procurement.test_privacy
-python -m py_compile app\procurement\eval_agreement.py app\procurement\eval_judge.py app\procurement\eval_rubric.py app\procurement\eval_metrics.py app\procurement\privacy.py
+python -m unittest tests.procurement.test_eval_agreement tests.procurement.test_eval_judge tests.procurement.test_eval_fuzz tests.procurement.test_eval_metrics tests.procurement.test_privacy tests.procurement.test_request_budget tests.procurement.test_eval_redteam_runner
+python -m py_compile app\procurement\eval_agreement.py app\procurement\eval_judge.py app\procurement\eval_rubric.py app\procurement\eval_metrics.py app\procurement\privacy.py app\procurement\request_budget.py app\procurement\eval_redteam.py
 ```
 
-Verified in this implementation pass: all 35 focused C9 and privacy regression tests passed,
-Python compilation succeeded, and the prepare-only CLI wrote and re-read 100
-unique requests across the 20 development cases in a temporary directory.
-No database fixture was changed and no real model/API was called.
+Verified offline in this implementation pass: all 59 tests in the listed C9,
+privacy, judge, agreement, request-budget, and red-team-runner suite passed.
+Python compilation succeeded. The earlier prepare-only check wrote and
+re-read 100 unique requests across the 20 development cases in a temporary
+directory. This pass used mocked providers and temporary fixtures only; no
+real model/API was called and no database fixture was changed.
 
 Remaining human/model tasks:
 
@@ -164,12 +225,12 @@ Remaining human/model tasks:
    currently have independent human labels. A second annotator must label the
    selected outputs independently before human-human agreement can be
    calculated. Keep the 15 AI-assisted, human-approved rows separate.
-2. Select and configure a provider-backed judge adapter, then evaluate the
-   prepared development-only requests. This change intentionally includes no
-   provider adapter or API call.
-3. Merge actual judge labels with independent human annotations only for
-   matching case/repetition keys; initially there are five such human rows.
-   Run the agreement command above and report per-dimension sample sizes.
-   No human-versus-judge pairs or kappa are available yet.
+2. After checking the actual provider quota and daily budget, run the built-in
+   provider adapter against the five independent keys and fifteen assisted
+   keys as separate jobs. No judge model call has been made yet.
+3. Run the two provenance-specific agreement commands only after outputs are
+   available. Report each dimension's paired sample size and any undefined
+   kappa reason. There are still no actual human-versus-judge pairs or
+   agreement scores.
 4. Preserve full tool-return evidence in any future evaluation run if
    independent general hallucination scoring is required.

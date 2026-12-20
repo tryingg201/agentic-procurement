@@ -180,8 +180,21 @@ class ProcurementAgent:
             try:
                 message, telemetry=self.model.chat(messages,schemas)
             except ModelError as exc:
-                llm_trace.append({"model":getattr(self.model,"model","unknown"),"provider":getattr(self.model,"provider","unknown"),"latency_ms":round((time.monotonic()-start)*1000),"ok":False,"error_code":"MODEL_UNAVAILABLE"})
-                return fail("MODEL_UNAVAILABLE",str(exc))
+                reason_code = (
+                    "REQUEST_BUDGET_EXHAUSTED"
+                    if exc.budget_exhausted else "MODEL_UNAVAILABLE"
+                )
+                llm_trace.append({
+                    "model":getattr(self.model,"model","unknown"),
+                    "provider":getattr(self.model,"provider","unknown"),
+                    "latency_ms":round((time.monotonic()-start)*1000),
+                    "ok":False,
+                    "error_code":reason_code,
+                    "request_attempted":exc.request_attempted,
+                    "request_budget_used":exc.budget_used,
+                    "request_budget_limit":exc.budget_limit,
+                })
+                return fail(reason_code,str(exc))
             llm_trace.append(telemetry)
             calls=message.get("tool_calls") or []
             if calls:

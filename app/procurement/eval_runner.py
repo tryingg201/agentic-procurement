@@ -137,7 +137,8 @@ def main():
                 "baseline_db_sha256":baseline, "git_revision":revision(),
                 "cases":args.cases, "repetitions":args.runs,
                 "split":"development", "transport":"mcp-stdio", "prompt_version":args.prompt_version, "prompt_sha256":digest(PROMPTS[args.prompt_version]), "mode":"extended" if args.extended else "pilot",
-                "delay_seconds":args.delay_seconds,"llm_delay_seconds":args.llm_delay_seconds}
+                "delay_seconds":args.delay_seconds,"llm_delay_seconds":args.llm_delay_seconds,
+                "request_budget_limit":os.getenv("LLM_REQUEST_BUDGET")}
     (folder / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     records = []
     with (folder / "runs.jsonl").open("w", encoding="utf-8") as log:
@@ -177,6 +178,11 @@ def main():
                 log.flush()
                 print(f"{cid} #{i}: {'PASS' if score['strict_pass'] else 'FAIL'} "
                       f"({result['status']}, {elapsed} ms)", flush=True)
+                if result.get("reason_code") == "REQUEST_BUDGET_EXHAUSTED":
+                    raise RuntimeError(
+                        "API request budget exhausted; partial run records are "
+                        f"preserved at {folder / 'runs.jsonl'}."
+                    )
                 if not unchanged:
                     raise RuntimeError("Fixture changed or could not be verified; stop.")
     groups = {r["group"] for r in records}

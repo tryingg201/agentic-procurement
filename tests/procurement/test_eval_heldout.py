@@ -120,6 +120,48 @@ class HeldoutRetryTests(unittest.TestCase):
                     folder, current
                 )
 
+    def test_budget_guard_keeps_frozen_retry_source_metadata_compatible(self):
+        source_hash = eval_heldout.digest(
+            Path("app/procurement/llm.py").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            source_hash,
+            eval_heldout.BUDGET_GUARDED_RETRY_LLM_SOURCE_SHA256,
+        )
+        fields = {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "split": "held_out",
+            "prompt_version": "procurement-v2",
+            "prompt_sha256": "prompt",
+            "dataset_sha256": "dataset",
+            "baseline_db_sha256": "database",
+            "llm_source_sha256": eval_heldout.LEGACY_RETRY_LLM_SOURCE_SHA256,
+            "repetitions": 5,
+            "database_port": 5434,
+            "llm_delay_seconds": 6,
+            "delay_seconds": 15,
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            (folder / "metadata.json").write_text(
+                json.dumps({"run_id": "frozen-original", **fields}),
+                encoding="utf-8",
+            )
+            current = dict(
+                fields,
+                llm_source_sha256=(
+                    eval_heldout.BUDGET_GUARDED_RETRY_LLM_SOURCE_SHA256
+                ),
+            )
+            self.assertEqual(
+                eval_heldout.validate_retry_metadata(folder, current),
+                "frozen-original",
+            )
+            current["llm_source_sha256"] = "unrecognized-source"
+            with self.assertRaisesRegex(RuntimeError, "llm_source_sha256"):
+                eval_heldout.validate_retry_metadata(folder, current)
+
     def test_combines_only_selected_records_and_excludes_provider_errors(self):
         expected = [("A", 1), ("B", 1), ("C", 1)]
         original = [
