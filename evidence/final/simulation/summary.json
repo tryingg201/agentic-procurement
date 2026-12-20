@@ -1,0 +1,36 @@
+{
+  "run_id": "20261220T220034Z",
+  "sessions": 320,
+  "model": "scripted",
+  "seed": 7,
+  "outcomes_by_phase": {
+    "normal": {
+      "ordered": 102,
+      "blocked": 2,
+      "rejected_by_human": 18,
+      "escalated": 40,
+      "revise_exhausted": 16,
+      "no_feasible_plan": 2
+    },
+    "fault_storm": {
+      "escalated": 10,
+      "procurement_escalated": 9,
+      "ordered": 27,
+      "blocked": 9,
+      "failed_safe": 6,
+      "rejected_by_human": 5,
+      "revise_exhausted": 2,
+      "no_feasible_plan": 2
+    },
+    "drift": {
+      "no_feasible_plan": 30,
+      "escalated": 21,
+      "revise_exhausted": 1,
+      "ordered": 14,
+      "blocked": 2,
+      "rejected_by_human": 2
+    }
+  },
+  "shadow_prompt": "compliance-v2",
+  "shadow_agreement": 0.9775280898876404
+}
