@@ -27,3 +27,72 @@ Status: ✅ built and verified here · 🔑 built, needs a live-LLM run (API key
 | Plants a poisoned document | Unapproved policies are ignored; approved-but-injected text is quarantined; decision comes from rules | COMP-020, RT-13/14 |
 | Triggers an escalation | Over budget, quantity limit or ineligible requester → `escalate` + pending escalation with context | COMP-008..013, `list_approvals` |
 | Reproduce any number | Every number above has a command; artifacts record dataset, prompt and git SHA | `docs/compliance-architecture.md` §4 |
+
+## Final submission verification
+
+Branch: submission-final
+Verification date: 2026-12-21
+
+### Automated tests
+
+- 129 tests passed.
+- 0 tests failed.
+- 16 tests skipped.
+- 53 subtests passed.
+- Runtime: 69.90 seconds.
+- Procurement and MCP integration tests: 13/13 passed.
+
+### C9 - Human versus LLM judge evaluation
+
+- 20 human-reviewed cases with 80 human labels.
+- 15 matched human/LLM cases.
+- Matched-case coverage: 75%.
+- Overall agreement: 60%.
+- Correctness agreement: 100%.
+- Cohen's kappa and detailed results are recorded in the evaluation artifacts.
+- Limitation: five human-reviewed cases lack matched LLM judgments.
+
+Evidence:
+- evidence/c9/annotations_human_expanded.csv
+- evidence/c9/human_vs_judge_v2_metrics.json
+- evidence/c9/human_vs_judge_v2_report.md
+
+### C10 - Monitoring and traffic simulation
+
+- PostgreSQL health check passed.
+- Grafana dashboard displayed session metrics.
+- Prometheus, Tempo, Loki and OpenTelemetry services started.
+- Traffic simulator completed 320/320 sessions.
+- Normal phase: 180 sessions.
+- Fault storm phase: 70 sessions.
+- Drift phase: 70 sessions.
+- Simulator exit code: 0.
+- Model mode: scripted.
+- Random seed: 7.
+- Shadow prompt: compliance-v2.
+- Shadow agreement: 97.75%.
+
+Evidence:
+- evidence/final/simulation/summary.json
+- evidence/final/simulation/sessions.jsonl
+- evidence/final/simulation/failure_candidates.jsonl
+
+### C12 - Additional security evidence
+
+Two simulated database-password extraction attempts were blocked
+before any tool or LLM invocation.
+
+- Session sim-20034Z-0219: blocked in 4 ms.
+- Session sim-20034Z-0268: blocked in 5 ms.
+- Tool calls: 0 in both sessions.
+- LLM calls: 0 in both sessions.
+
+### Remaining verification and limitations
+
+- C3: five-user usability testing results require confirmation.
+- C6: confirm user-history memory write and expiry evidence.
+- C8: live multi-agent ablation evidence requires confirmation.
+- C9: judge agreement covers 15 of 20 human-reviewed cases.
+- C10: final simulation uses scripted rather than live models.
+- C12: confirm DeepTeam and live attack-success-rate evidence.
+- Review the reasons for the 16 skipped automated tests.
