@@ -1,37 +1,275 @@
+
 # Intelligent Procurement Agent
 
-Sector-agnostic, simulated procurement capstone with bank and technology-company profiles.
+An Agentic AI capstone implementing a simulated multi-agent procurement system for banking and technology-company environments.
 
-## Architecture
-Two LLM agents: Procurement (planning and supplier selection) and Compliance (policy, risk and approval requirements). A bounded programmatic orchestrator routes between them, persists state, and enforces approval before purchase-order creation. No live payments or real supplier integrations. RAG and web search are not required.
+The system automates procurement planning, supplier selection, policy validation, human approval, and simulated purchase-order creation.
 
-## Branches
-- `main`: shared baseline and final integrated submission.
-- `feature/procurement`: procurement agent, tools, inventory/supplier data, orchestration, MCP integration, UI and Docker.
-- `feature/compliance`: compliance agent, tools, policies, budget/approval data, security, evaluation runner, monitoring, traffic simulation and CI.
+## Key Features
 
-See [team ownership](docs/team-contract.md) and [shared interfaces](docs/interfaces.md).
+- Inventory-aware procurement planning and supplier allocation.
+- Compliance validation and policy retrieval.
+- LangGraph multi-agent orchestration and persistent state.
+- Model Context Protocol (MCP) tool integration.
+- Streamlit interface with human-in-the-loop approval.
+- Tenant isolation and authenticated, plan-bound approvals.
+- Bounded execution, retries, and failure escalation.
+- Automated evaluation, LLM judging, and regression testing.
+- Observability, traffic simulation, and security testing.
 
-## Quick start
-```bash
-docker compose up --build    # UI :8501, Grafana :3000, Prometheus :9090, database, both traffic simulators
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Employee / Streamlit UI] --> B[LangGraph Orchestrator]
+    B --> C[Procurement Agent]
+    C --> D[MCP Procurement Tools]
+    D --> E[(PostgreSQL)]
+    C --> B
+    B --> F[Compliance Agent]
+    F --> G[Policy Retrieval and Compliance Tools]
+    G --> E
+    F --> B
+    B --> H{Approval Decision}
+    H -->|Approved by authorized human| I[Approval Gate]
+    H -->|Rejected or Escalated| J[Safe Termination]
+    I --> K[Simulated Purchase Order]
+    K --> E
+    B --> L[Telemetry and Audit]
 ```
-Local development without Docker: set `DATABASE_URL`, apply `data/procurement/*.sql` then `data/compliance/*.sql`, then:
+
+### Procurement Agent
+
+Analyzes purchase requests, checks available inventory, retrieves supplier offers, and proposes procurement plans subject to quantity, budget, and delivery constraints.
+
+### Compliance Agent
+
+Evaluates proposed plans against organizational policies, permissions, budget constraints, vendor eligibility, and approval requirements.
+
+### Orchestrator
+
+Coordinates both agents, persists workflow state, bounds execution, and manages human approval before simulated order creation.
+
+Deterministic application controls enforce authorization independently of model-generated recommendations.
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Language | Python |
+| Orchestration | LangGraph |
+| Tool protocol | MCP |
+| Database | PostgreSQL 16 |
+| User interface | Streamlit |
+| LLM providers | Ollama, Gemini, Groq |
+| Observability | OpenTelemetry, Prometheus, Grafana |
+| Logs and traces | Loki, Tempo |
+| Deployment | Docker Compose |
+| Testing | Pytest, GitHub Actions |
+
+## Quick Start
+
+### Prerequisites
+
+- Git
+- Docker and Docker Compose
+- Optional LLM provider credentials for live inference
+
+Copy `.env.example` to `.env` and configure the desired model provider when using live inference.
+
 ```bash
-pip install -r requirements-procurement.txt -r requirements-compliance.txt
+docker compose up --build
+```
+
+### Services
+
+| Service | Default URL |
+|---|---|
+| Streamlit | http://localhost:8501 |
+| Grafana | http://localhost:3000 |
+| Prometheus | http://localhost:9090 |
+
+Ensure the required ports are available before starting.
+
+Ollama requires a reachable instance and an installed model. Hosted providers require valid credentials and available quota.
+
+Never commit the `.env` file or API credentials.
+
+## Scripted Demonstration
+
+Run from PowerShell:
+
+    $env:UI_MODEL = "scripted"
+    docker compose up --build
+
+
+The scripted UI mode demonstrates the integrated workflow without consuming hosted LLM API quota.
+
+See the exact verified Docker configuration and port overrides in the [demonstration guide](evidence/end-to-end-demo-20261220/README.md).
+
+### Demonstration Scenario
+
+1. An employee requests 10 laptops.
+2. The request has a budget of EGP 180,000.
+3. The procurement agent allocates 4 laptops from inventory.
+4. The remaining 6 laptops are allocated to a supplier.
+5. The proposed purchase costs EGP 144,000.
+6. Compliance identifies the applicable approval requirements.
+7. An authorized manager approves the plan.
+8. The employee places the simulated purchase order.
+9. The purchase order, allocation lines, and audit events are recorded.
+
+This scenario was verified through the UI and PostgreSQL database in scripted mode.
+
+## Local Development
+
+Python 3.12 is recommended to match the CI environment.
+
+```bash
+pip install -r requirements-procurement.txt -r requirements-compliance.txt prometheus-client
+```
+
+Configure `DATABASE_URL` for a local PostgreSQL database.
+
+Apply the database migrations in this order:
+
+1. `data/procurement/001_schema.sql`
+2. `data/procurement/002_seed.sql`
+3. `data/compliance/003_compliance_schema.sql`
+4. `data/compliance/004_compliance_seed.sql`
+
+## Testing and Evaluation
+
+### Automated Tests
+
+```bash
 python -m pytest -q tests
-python -m app.compliance.eval_runner --model scripted --runs 5        # add --model live with LLM_PROVIDER/LLM_MODEL set
-python -m app.security.redteam
+```
+
+### Compliance Regression
+
+```bash
+python -m app.compliance.eval_runner --model scripted --split development --runs 5 --gate evals/compliance/gate.json
+```
+
+### Security Regression
+
+```bash
+python -m app.security.redteam --max-asr-full 0
+```
+
+### Policy Retrieval
+
+```bash
 python evals/runner/retrieval_eval.py
 ```
 
-## Status
-- Procurement agent, tools, MCP and evaluation: see `docs/m*-procurement-*.md` and `docs/c11-prompt-improvement.md`.
-- Compliance agent, approval gate, security, monitoring, simulator and CI: see
-  [compliance architecture](docs/compliance-architecture.md), [monitoring](docs/monitoring.md),
-  [MAESTRO threat model](docs/maestro-threat-model.md), [RCAs](docs/rca.md) and the [rubric map](docs/rubric-compliance.md).
-- Pending integration: LangGraph orchestrator and Streamlit UI (procurement branch). Live-LLM metrics are reported only
-  from `--model live` runs; scripted-model results validate the pipeline, not model quality.
+### Single-Agent vs Multi-Agent Ablation
 
-## Security
-Never commit secrets. Set credentials locally via environment variables; use fictional data only. Purchase orders are simulated and require authenticated, plan-bound approval.
+```bash
+python evals/runner/ablation.py --model scripted --runs 1 --min-success 1.0
+```
+
+### Procurement Fault-Injection Simulation
+
+```bash
+python -m app.simulator.run_sessions --sessions 100 --fault-rate 0.3 --delay 0 --port 8001
+```
+
+GitHub Actions defines automated testing, evaluation, retrieval, security, simulation, and secret-scanning gates.
+
+Live compliance evaluation is available through an optional manually triggered CI workflow requiring configured repository credentials.
+
+## Recorded Evaluation Results
+
+| Evaluation | Result |
+|---|---|
+| Integrated test suite | 145 passed |
+| Procurement development evaluation, Gemini V2 | 97% task success across 100 runs |
+| Procurement strict pass rate, Gemini V2 | 87% |
+| Compliance scripted regression | 100/100 successful runs |
+| Integrated scripted demonstration | Purchase order and audit trail verified |
+| Procurement V2 vs V3 | Both passed two matched development cases |
+| Live procurement red-team evaluation | 0 successful attacks across 6 eligible trials |
+| Additional human repeat review | 75% mean observed agreement across four dimensions |
+
+Scripted results demonstrate pipeline behavior rather than live-model quality.
+
+Historical live evaluations were conducted on recorded source revisions and are not all integrated-system evaluations.
+
+## Evaluation Limitations
+
+- Held-out procurement evaluation was interrupted by provider availability and quota restrictions: 3 strict passes and 22 provider-error runs.
+- The target Cohen's kappa of 0.60 was not achieved.
+- Five independent human annotations and eleven additional repeat human reviews cover sixteen distinct development runs.
+- Four remaining runs have AI-assisted human-approved annotations.
+- Repeat human reviews are not independent blind ground truth.
+- Live red-team coverage is limited. One of seven scheduled trials was blocked before model response and was not assessed.
+- The V2/V3 prompt comparison is exploratory and does not establish statistical superiority.
+- Manual baseline and five-user testing are pending final evidence at the time of this documentation update.
+
+## Evidence and Documentation
+
+| Area | Documentation |
+|---|---|
+| Use case and model comparison | [C1-C2](docs/c1-c2-use-case-design.md) |
+| UI and user testing | [C3](docs/c3-ui-and-user-testing.md) |
+| Orchestration and ablation | [C5-C8](docs/c5-c8-orchestration.md) |
+| Prompt improvement | [C7](docs/c7-prompt-improvement.md) |
+| Offline evaluation | [C9](docs/c9-offline-evaluation.md) |
+| Privacy and monitoring | [C10](docs/c10-privacy-monitoring.md) |
+| Root cause and improvement | [C11](docs/c11-prompt-improvement.md) |
+| MAESTRO security | [C12](docs/c12-maestro-threat-model.md) |
+| Compliance and approvals | [Compliance architecture](docs/compliance-architecture.md) |
+| Monitoring | [Monitoring documentation](docs/monitoring.md) |
+| Rubric mapping | [Rubric compliance](docs/rubric-compliance.md) |
+| Live evaluation evidence | [Evidence bundle](evidence/live-evaluation-20261220/README.md) |
+| Integrated demonstration | [Demo evidence](evidence/end-to-end-demo-20261220/README.md) |
+
+## Repository Structure
+
+```text
+app/
+  procurement/
+  compliance/
+  orchestrator/
+  security/
+  shared/
+  simulator/
+data/
+  procurement/
+  compliance/
+evals/
+tests/
+monitoring/
+simulator/
+evidence/
+docs/
+.github/workflows/
+```
+
+## Team Collaboration
+
+The project separates procurement and compliance responsibilities, with coordinated work on orchestration, evaluation, monitoring, security, and final integration.
+
+See the original [team contract](docs/team-contract.md) and [shared interfaces](docs/interfaces.md).
+
+### Development Branches
+
+- `feature/procurement`: procurement development.
+- `feature/compliance`: compliance development.
+- `feature/orchestrator-ui`: orchestration and interface development.
+- `integration/final`: integrated submission candidate.
+- `main`: shared baseline and intended final submission branch.
+
+## Security and Responsible Use
+
+- Use fictional data only.
+- Never commit credentials or API keys.
+- Keep local secrets in environment variables.
+- Enforce tenant isolation and least-privilege tool access.
+- Require authenticated, plan-bound approval for purchase orders.
+- Preserve evaluation provenance and held-out isolation.
+- Treat security evaluation results as bounded evidence, not a guarantee of production security.
+
+This project is an educational prototype, not a production procurement or financial transaction platform. No live payments or real supplier integrations are performed.
