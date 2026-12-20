@@ -19,7 +19,7 @@ Evidence column: the test or artifact a grader can run to see the control work.
 | L3 | Infinite loops, runaway cost | Step limit 10, tool-call limit 16, context budget 48k chars, identical-call loop guard, early fail-safe when validator is down, replan loop guard (same plan digest) | COMP-024, RCA-1 and RCA-3 in `docs/rca.md` |
 | L3 | Argument injection (SQL, path, huge strings) | Pydantic schemas with patterns and length limits; parameterised SQL only | `test_tool_argument_fuzz_never_crashes` (400 random calls) |
 | **L4 Deployment & infrastructure** | Secrets in git | `.env` ignored; compose uses no stored credentials (trust auth on private network, ports bound to 127.0.0.1); gitleaks in CI on full history | `.github/workflows/ci.yml` (secrets-scan job) |
-| L4 | Container breakout / overreach | App runs as non-root user 10001; read-only config mounts; tools have no shell or file access | `Dockerfile`, `docker-compose.yml` |
+| L4 | Container breakout / overreach | App runs as non-root user 10001; read-only config mounts; tools have no shell or file access | `Dockerfile`, `compose.yml` |
 | **L5 Evaluation & observability** | Silent regressions | 25 structured cases, 5 runs each, regression gate in CI; red-team gate ASR = 0 | CI `test-and-eval` job |
 | L5 | PII in traces and logs | Redaction at source (`TracedTools`, `log`) and again in the collector (`redaction` processor) | `test_spans_for_node_llm_and_tool` checks email is absent |
 | L5 | Undetected attack waves or outages | Alerts: tool error rate, LLM latency, guard-block spike, escalation rate, drift PSI, crashes | `monitoring/prometheus/alerts.yml`; simulator fault-storm phase |

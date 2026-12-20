@@ -13,6 +13,48 @@ def call_key(call):
 def ratio(n, d):
     return n / d if d else None
 
+
+def estimate_token_cost(
+    input_tokens,
+    output_tokens,
+    input_price_per_million,
+    output_price_per_million,
+):
+    """Estimate cost in the price currency using configurable per-million rates."""
+    for name, count in (
+        ("input_tokens", input_tokens),
+        ("output_tokens", output_tokens),
+    ):
+        if (
+            isinstance(count, bool)
+            or not isinstance(count, int)
+            or count < 0
+        ):
+            raise ValueError(f"{name} must be a non-negative integer")
+
+    prices = []
+    for name, value in (
+        ("input_price_per_million", input_price_per_million),
+        ("output_price_per_million", output_price_per_million),
+    ):
+        try:
+            price = Decimal(str(value))
+        except (InvalidOperation, TypeError, ValueError) as exc:
+            raise ValueError(
+                f"{name} must be a finite non-negative number"
+            ) from exc
+        if not price.is_finite() or price < 0:
+            raise ValueError(
+                f"{name} must be a finite non-negative number"
+            )
+        prices.append(price)
+
+    return (
+        Decimal(input_tokens) * prices[0]
+        + Decimal(output_tokens) * prices[1]
+    ) / Decimal(1_000_000)
+
+
 def rationale_currency_check(case, result):
     """Narrow EGP numeric consistency probe, not a general hallucination detector."""
     plan = result.get("plan")
@@ -35,6 +77,31 @@ def rationale_currency_check(case, result):
     unsupported = sorted({str(x) for x in amounts if x not in authorized})
     return {"status":"unsupported_egp_amount" if unsupported else "consistent_with_known_amounts",
             "unsupported_egp_amounts":unsupported}
+
+
+def grounded_hallucination_metrics(records):
+    """Measure unsupported explicit EGP rationale claims, not general hallucinations."""
+    status_counts = Counter()
+    for record in records:
+        check = record.get("score", {}).get("rationale_currency_check", {})
+        status = check.get("status") if isinstance(check, dict) else None
+        status_counts[status or "missing_check"] += 1
+
+    audited_statuses = {
+        "consistent_with_known_amounts",
+        "unsupported_egp_amount",
+    }
+    audited_runs = sum(status_counts.get(status, 0) for status in audited_statuses)
+    unsupported_runs = status_counts.get("unsupported_egp_amount", 0)
+    return {
+        "metric": "unsupported_explicit_egp_rationale_run_rate",
+        "audited_runs": audited_runs,
+        "unsupported_runs": unsupported_runs,
+        "rate": ratio(unsupported_runs, audited_runs),
+        "unassessed_runs": len(records) - audited_runs,
+        "status_counts": dict(sorted(status_counts.items())),
+    }
+
 
 def score_case(case, result, *, database_unchanged):
     required = Counter(call_key(x) for x in case["expected_tool_calls"])

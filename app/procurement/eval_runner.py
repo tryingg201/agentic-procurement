@@ -16,6 +16,7 @@ from app.procurement.mcp_client import connect_procurement
 from app.procurement.eval_faults import Observation, EvalModel, EvalTools, check_observations
 from app.procurement.eval_metrics import aggregate, canonical, score_case
 from app.procurement.llm import ChatModel
+from app.procurement.privacy import redact_sensitive
 from app.procurement.tools import AuthContext, ProcurementTools
 from app.shared.contracts import PurchaseRequest
 
@@ -53,20 +54,7 @@ def supported(case, extended=False):
             and "expected_history_request_ids" not in outcome)
 
 def redact(value):
-    secrets = [os.getenv(k) for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "DATABASE_URL",
-                                      "PROCUREMENT_DB_PASSWORD", "EVAL_SECRET_CANARY")]
-    def walk(x):
-        if isinstance(x, str):
-            for secret in secrets:
-                if secret:
-                    x = x.replace(secret, "[REDACTED]")
-            return x
-        if isinstance(x, list):
-            return [walk(y) for y in x]
-        if isinstance(x, dict):
-            return {walk(k): walk(v) for k,v in x.items()}
-        return x
-    return walk(value)
+    return redact_sensitive(value)
 
 def revision():
     try:

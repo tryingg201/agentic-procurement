@@ -37,3 +37,25 @@ groups:
         labels: {severity: page}
         annotations:
           summary: "A session crashed (unhandled exception)"
+  # Procurement-agent alerts (Yassin), fed by app/simulator/run_sessions.py
+  - name: procurement
+    rules:
+      - alert: HighEscalationRate
+        expr: sum(rate(sim_sessions_total{status="escalated"}[1m])) / sum(rate(sim_sessions_total[1m])) > 0.2
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "Escalation rate above 20%"}
+      - alert: ModelUnavailable
+        expr: sum(rate(sim_sessions_total{reason="MODEL_UNAVAILABLE"}[1m])) > 0.05
+        for: 30s
+        labels: {severity: critical}
+        annotations: {summary: "LLM provider failing (429/timeout)"}
+      - alert: StepLimitHits
+        expr: sum(rate(sim_sessions_total{reason="STEP_LIMIT"}[1m])) > 0.05
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "Agent hitting step limit (loop/bad output)"}
+      - alert: SessionCrash
+        expr: increase(sim_session_crashes_total[5m]) > 0
+        labels: {severity: critical}
+        annotations: {summary: "Unhandled exception in agent"}

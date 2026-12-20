@@ -1,0 +1,11 @@
+{
+  "baseline": {
+    "runs": 50,
+    "task_successes": 50,
+    "escalations": 5,
+    "latency_repeat_count": 49,
+    "latency_repeat_ms": 19391,
+    "latency_last_ms": 19384
+  },
+  "simulated_escalation_rate": 0.3076923076923077
+}

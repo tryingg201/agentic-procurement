@@ -32,21 +32,27 @@ class ChatModel:
         else:
             raise ModelError("LLM_PROVIDER must be ollama, groq, or gemini.")
 
+    
     def chat(self, messages, tools):
         payload = {"model": self.model, "messages": messages, "tools": tools,
                    "tool_choice": "auto", "temperature": 0, "max_tokens": 2048, "stream": False}
-        # Optional provider-specific fields, e.g. LLM_EXTRA_BODY='{"reasoning_effort":"none"}' to turn off
-        # slow "thinking" on local reasoning models. Unset = unchanged behaviour.
+        # Optional provider-specific fields, e.g. LLM_REASONING_EFFORT=none turns off slow "thinking" on local
+        # reasoning models; LLM_EXTRA_BODY takes a JSON object. Unset = unchanged behaviour.
         if os.getenv("LLM_REASONING_EFFORT"):
             payload["reasoning_effort"] = os.getenv("LLM_REASONING_EFFORT")
         extra = os.getenv("LLM_EXTRA_BODY")
         if extra:
             payload.update(json.loads(extra))
-        headers = {"Content-Type": "application/json"}
+        headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "agentic-procurement/1.0"
+        }
         if self.key:
             headers["Authorization"] = "Bearer " + self.key
+
         req = Request(self.url + "/chat/completions", data=json.dumps(payload).encode(), headers=headers)
         start = time.monotonic()
+
         try:
             with urlopen(req, timeout=float(os.getenv("LLM_TIMEOUT_SECONDS", "60"))) as response:
                 result = json.loads(response.read())
@@ -54,9 +60,17 @@ class ChatModel:
             if isinstance(message.get("content"), str) and "</think>" in message["content"]:
                 message["content"] = message["content"].split("</think>", 1)[1].strip()
         except HTTPError as exc:
-            raise ModelError(f"Model endpoint returned HTTP {exc.code}. Check model/tool support and rate limits.") from None
+            error_body = exc.read().decode("utf-8", errors="replace")
+            raise ModelError(
+                f"HTTP {exc.code}: {error_body[:1500]}"
+            ) from None
+
         except (URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError):
             raise ModelError("Model endpoint unavailable or returned an invalid response.") from None
-        return message, {"model": self.model, "provider": self.provider,
-                         "latency_ms": round((time.monotonic()-start)*1000),
-                         "usage": result.get("usage") or {}}
+
+        return message, {
+            "model": self.model,
+            "provider": self.provider,
+            "latency_ms": round((time.monotonic()-start)*1000),
+            "usage": result.get("usage") or {}
+        }

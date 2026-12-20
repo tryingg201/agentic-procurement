@@ -31,7 +31,7 @@ request ─► input guard ─► Procurement agent ─► ProcurementPlan
 | Red teaming (own suite + DeepTeam) | `app/security/redteam.py`, `app/security/deepteam_scan.py` |
 | Schema, RLS, append-only audit; fixtures | `data/compliance/003_compliance_schema.sql`, `004_compliance_seed.sql` |
 | OpenTelemetry (spans, metrics, logs) | `app/observability/telemetry.py` |
-| Monitoring stack as code, 6 alert rules, dashboard | `monitoring/`, `docker-compose.yml` |
+| Monitoring stack as code, 6 alert rules, dashboard | `monitoring/`, `compose.yml` |
 | Traffic simulator (320 sessions, faults, drift, shadow) | `simulator/traffic.py` |
 | Eval cases, runner, scoring, retrieval eval, judge kappa | `evals/compliance/`, `app/compliance/eval_runner.py`, `evals/runner/` |
 | CI with regression gates | `.github/workflows/ci.yml` |

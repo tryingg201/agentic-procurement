@@ -1,0 +1,6 @@
+case_id,actual_manual_completion_time_seconds,proposed_decision,total_cost_egp,correctness,constraint_adherence
+PROC-003,,,,,
+PROC-002,,,,,
+PROC-004,,,,,
+PROC-022,,,,,
+PROC-001,,,,,

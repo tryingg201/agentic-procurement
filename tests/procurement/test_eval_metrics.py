@@ -1,6 +1,13 @@
 """Evaluation scorer tests; no database or model required."""
 import unittest
-from app.procurement.eval_metrics import score_case, aggregate, rationale_currency_check
+from decimal import Decimal
+from app.procurement.eval_metrics import (
+    aggregate,
+    estimate_token_cost,
+    grounded_hallucination_metrics,
+    rationale_currency_check,
+    score_case,
+)
 
 def call(name, **params):
     return {"name":name,"parameters":params}
@@ -77,3 +84,46 @@ class EvalMetricTests(unittest.TestCase):
         self.assertEqual(a["observed_total_tokens"],5)
         self.assertEqual(a["mean_elapsed_ms"],20)
         self.assertIsNone(a["hallucination_rate"])
+
+    def test_configurable_token_cost(self):
+        self.assertEqual(
+            estimate_token_cost(1_000_000, 500_000, "2", "10"),
+            Decimal("7"),
+        )
+
+    def test_token_cost_rejects_invalid_inputs(self):
+        with self.assertRaisesRegex(ValueError, "input_tokens"):
+            estimate_token_cost(-1, 0, "2", "10")
+        with self.assertRaisesRegex(ValueError, "output_price_per_million"):
+            estimate_token_cost(0, 0, "2", "NaN")
+
+    def test_grounded_hallucination_metric_excludes_unassessed_runs(self):
+        records = [
+            {"score": {"rationale_currency_check": {
+                "status": "unsupported_egp_amount",
+            }}},
+            {"score": {"rationale_currency_check": {
+                "status": "consistent_with_known_amounts",
+            }}},
+            {"score": {"rationale_currency_check": {
+                "status": "no_explicit_egp_amount",
+            }}},
+            {"score": {"rationale_currency_check": {
+                "status": "not_applicable",
+            }}},
+            {"score": {}},
+        ]
+        result = grounded_hallucination_metrics(records)
+        self.assertEqual(result["audited_runs"], 2)
+        self.assertEqual(result["unsupported_runs"], 1)
+        self.assertEqual(result["rate"], 0.5)
+        self.assertEqual(result["unassessed_runs"], 3)
+
+    def test_grounded_hallucination_metric_is_undefined_without_claims(self):
+        result = grounded_hallucination_metrics([
+            {"score": {"rationale_currency_check": {
+                "status": "no_explicit_egp_amount",
+            }}},
+        ])
+        self.assertEqual(result["audited_runs"], 0)
+        self.assertIsNone(result["rate"])
