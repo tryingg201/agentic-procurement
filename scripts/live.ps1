@@ -10,7 +10,7 @@ $log = "artifacts\live-$Mode-log.txt"
 
 function Run([string]$model, [string[]]$a) {
     $envs = @("-e", "LLM_PROVIDER=ollama", "-e", "OLLAMA_BASE_URL=http://host.docker.internal:11434",
-              "-e", "LLM_TIMEOUT_SECONDS=300", "-e", "LLM_MODEL=$model")
+              "-e", "LLM_TIMEOUT_SECONDS=300", "-e", "LLM_MODEL=$model", "-e", "GIT_REVISION=$(git rev-parse HEAD)")
     if ($Reasoning) { $envs += @("-e", "LLM_REASONING_EFFORT=$Reasoning") }
     $cmd = @("compose", "run", "--rm") + $envs + @("simulator", "python") + $a
     Write-Host "`n=== $model : $($a -join ' ') ===" -ForegroundColor Cyan

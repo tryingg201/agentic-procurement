@@ -35,6 +35,8 @@ def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 def revision():
+    if os.getenv("GIT_REVISION"):
+        return os.getenv("GIT_REVISION")
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
     except (OSError, subprocess.SubprocessError):

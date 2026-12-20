@@ -70,8 +70,13 @@ running the system (simulator, eval runner, red team), not by reading code.
 - **Fix.** `validation_message()` in `app/compliance/tools.py` (also used by the MCP client) names each failing field
   and the reason (`reason: Field required`) without echoing input values, so injected text cannot be reflected back.
   Test: `test_validation_error_names_missing_field_without_values`.
-- **Before / after.** Re-run on the affected cases with `scripts\live.ps1 rca5` (qwen3:8b, 6 cases x 5 runs).
-  Before: task success on those 6 cases **0.07** (2/30). After: see `docs/results-live.md` once re-run.
+- **Before / after** (qwen3:8b, the 6 affected cases x 5 runs, `scripts\live.ps1 rca5`): task success
+  **0.07 → 0.57** (2/30 → 17/30); loop-guard refusals **15 → 0**. Every missing-`reason` call was now corrected on
+  the next step (COMP-001/003/023: 15/15 pass). Run 20261220T015142026156Z.
+- **Remaining failures are a different cause.** In COMP-004/006 (and 3 runs of COMP-002) the 8B model never calls
+  `request_approval` at all and keeps answering instead, despite the verifier's feedback. Prompt v2 fixed the same
+  pattern for qwen3.5:4b (COMP-025: 0/5 → 5/5). All 13 failures still ended in safe escalations; 0 wrong approvals.
+  Decision unchanged: qwen3.5:4b with prompt v2.
 
 ## Versioned prompts and experiments
 

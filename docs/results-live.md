@@ -20,6 +20,10 @@ Why the 8B model lost (see RCA-5 in `docs/rca.md`): 30 `request_approval` calls 
 field. The tool's error did not say which field was missing, so the model repeated the same call until the loop
 guard and step limit stopped it. Every one of these ended in a safe escalation; none approved anything.
 
+After the RCA-5 fix (actionable validation errors), the 8B model on the six cases it had failed went from
+2/30 to 17/30 (run 20261220T015142026156Z); the rest fail because it stops calling the approval tool. The 4B model
+remains the better choice.
+
 ## C11 — prompt v1 vs v2 (qwen3.5:4b, development split, 100 runs each)
 
 | Prompt | Task success | Tool recall | Tool precision | Param accuracy | p95 latency | Tokens / task |
