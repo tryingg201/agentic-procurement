@@ -1,0 +1,3 @@
+organization_id,order_id,line_no,product_id,inventory_id,offer_id,offer_version,quantity,unit_price_minor,delivery_date
+tech-demo,po-acbddccf02af,1,laptop,inv-laptop,,,4,0,2026-12-18
+tech-demo,po-acbddccf02af,2,laptop,,lap-a,v1,6,2400000,2026-12-20

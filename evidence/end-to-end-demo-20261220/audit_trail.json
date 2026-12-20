@@ -1,0 +1,32 @@
+[
+  {
+    "node": "guard",
+    "at": 1797780230.275,
+    "verdict": "allow",
+    "labels": []
+  },
+  {
+    "node": "procurement",
+    "at": 1797780230.297,
+    "status": "plan_proposed",
+    "reason": null,
+    "tool_calls": 3
+  },
+  {
+    "node": "compliance",
+    "at": 1797780230.359,
+    "status": "decided",
+    "decision": "approve",
+    "reason": null
+  },
+  {
+    "node": "human_approval",
+    "at": 1797780723.225,
+    "result": "approved"
+  },
+  {
+    "node": "order",
+    "at": 1797780723.237,
+    "ok": true
+  }
+]

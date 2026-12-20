@@ -1,0 +1,2 @@
+organization_id,id,request_id,product_id,approval_id,plan_digest,idempotency_key,total_minor,currency,created_at
+tech-demo,po-acbddccf02af,req-ui-3e7f8c83,laptop,apr-6d0645d1bd8a,98cb0dbb2aad89f4f7170b18a767a0ee40dcd8f5f71559a471da293e4f592e64,req-ui-3e7f8c83,14400000,EGP,2026-12-20 15:32:03.228581+00

@@ -1,0 +1,8 @@
+NAME                                IMAGE                                          COMMAND                  SERVICE          CREATED          STATUS                    PORTS
+procurement-demo-db-1               postgres:16                                    "docker-entrypoint.sΓÇª"   db               13 minutes ago   Up 12 minutes (healthy)   127.0.0.1:5545->5432/tcp
+procurement-demo-grafana-1          grafana/grafana:11.3.1                         "/run.sh"                grafana          12 minutes ago   Up 12 minutes             127.0.0.1:3001->3000/tcp
+procurement-demo-loki-1             grafana/loki:3.3.2                             "/usr/bin/loki -confΓÇª"   loki             13 minutes ago   Up 12 minutes             3100/tcp
+procurement-demo-otel-collector-1   otel/opentelemetry-collector-contrib:0.116.1   "/otelcol-contrib --ΓÇª"   otel-collector   12 minutes ago   Up 12 minutes             127.0.0.1:4318->4318/tcp
+procurement-demo-prometheus-1       prom/prometheus:v2.55.1                        "/bin/prometheus --cΓÇª"   prometheus       13 minutes ago   Up 12 minutes             127.0.0.1:9090->9090/tcp
+procurement-demo-tempo-1            grafana/tempo:2.6.1                            "/tempo -config.fileΓÇª"   tempo            13 minutes ago   Up 12 minutes
+procurement-demo-ui-1               procurement-demo-ui                            "streamlit run app/uΓÇª"   ui               12 minutes ago   Up 12 minutes             127.0.0.1:8501->8501/tcp
