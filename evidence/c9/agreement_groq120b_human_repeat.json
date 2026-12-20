@@ -1,0 +1,54 @@
+{
+  "provenance": "human_repeat_review",
+  "matching_case_run_pairs": 11,
+  "unmatched_pairs": 0,
+  "normalization": {
+    "violated_to_violation": 1
+  },
+  "ground_truth_note": "Human-selected labels from previously reviewed cases. Not independent blind ground truth.",
+  "results": {
+    "annotators": [
+      "human_repeat_review",
+      "llm_judge"
+    ],
+    "case_run_pairs": 11,
+    "dimensions": {
+      "correctness": {
+        "n": 11,
+        "excluded_pairs": 0,
+        "observed_agreement": 0.9090909090909091,
+        "expected_agreement": 0.9090909090909091,
+        "kappa": 0.0,
+        "kappa_status": "defined",
+        "kappa_reason": null
+      },
+      "hallucination": {
+        "n": 11,
+        "excluded_pairs": 0,
+        "observed_agreement": 0.45454545454545453,
+        "expected_agreement": 0.5537190082644629,
+        "kappa": -0.22222222222222238,
+        "kappa_status": "defined",
+        "kappa_reason": null
+      },
+      "constraint_adherence": {
+        "n": 11,
+        "excluded_pairs": 0,
+        "observed_agreement": 0.8181818181818182,
+        "expected_agreement": 0.8181818181818182,
+        "kappa": 0.0,
+        "kappa_status": "defined",
+        "kappa_reason": null
+      },
+      "task_success": {
+        "n": 11,
+        "excluded_pairs": 0,
+        "observed_agreement": 0.8181818181818182,
+        "expected_agreement": 0.8181818181818182,
+        "kappa": 0.0,
+        "kappa_status": "defined",
+        "kappa_reason": null
+      }
+    }
+  }
+}

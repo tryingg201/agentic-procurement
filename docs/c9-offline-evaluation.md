@@ -247,3 +247,43 @@ Remaining human/model tasks and status:
    human-versus-judge ground truth.
 4. Preserve full tool-return evidence in any future evaluation run if
    independent general hallucination scoring is required.
+
+## Additional human repeat review - 2026-12-20
+
+Eleven previously reviewed development runs were
+re-annotated through human-selected categorical labels.
+
+- Matched pairs: 11
+- Unmatched pairs: 0
+- Excluded pairs: 0
+- Additional API requests: 0
+
+| Dimension | Observed agreement | Cohen's kappa |
+|---|---:|---:|
+| Correctness | 90.91% | 0.00 |
+| Hallucination | 45.45% | -0.2222 |
+| Constraint adherence | 81.82% | 0.00 |
+| Task success | 81.82% | 0.00 |
+
+Mean observed agreement across dimensions: 75%.
+
+The evaluation includes five original independent
+human annotations and eleven additional human repeat
+reviews covering distinct runs. Four remaining runs
+have AI-assisted human-approved annotations.
+
+The repeat reviews are not independent blind ground
+truth. Original annotations and agreement reports
+remain unchanged. Confidence and individual rationales
+were not collected during the repeat review.
+
+One constraint label was normalized from "violated"
+to "violation" without changing its meaning.
+
+The target kappa of 0.60 was not achieved.
+Small sample size, class imbalance, limited evidence
+and judge-human disagreement restrict interpretation.
+
+Evidence:
+- evidence/c9/annotations_human_repeat_review.csv
+- evidence/c9/agreement_groq120b_human_repeat.json
