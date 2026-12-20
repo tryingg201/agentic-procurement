@@ -1,0 +1,45 @@
+# C3 User experience: Streamlit UI and the 5-user test
+
+Start: `docker compose up --build`, open http://localhost:8501 (needs Ollama running with `qwen3.5:4b`;
+choose "scripted" in the sidebar for a demo without a model).
+
+## What the UI does (rubric mapping)
+
+| Rubric item | Where |
+|---|---|
+| **User controls autonomy** | Request form: *Suggest only / Assisted / Auto-order*, explained in plain words. Orders always need human approval. |
+| **Confidence shown** | Every result shows HIGH/MEDIUM/LOW with a percentage and the reasons (rejected drafts, failed tools, replans, guard flags). Computed from observable checks, not the model's self-rating (`confidence()` in `graph.py`). |
+| **Graceful failure** | Each failure code has a plain explanation and a next step (budget, supply, model timeout, guard block, no compliant supplier...). Exceptions never show a stack trace and never order anything. |
+| **Human-in-the-loop** | Approval inbox per role with escalation context: violations, policies, amounts, budget left, agent's note, expiry. A reason is required to decide. |
+| **Transparency** | Plan table in EGP, compliance reasons with cited policies, "what the agents did" trail, append-only audit log tab. |
+
+## 5-user test protocol (about 15 minutes per person)
+
+Recruit 5 people (classmates are fine). Do not help them unless they are stuck for more than 1 minute.
+Note time and problems. Tasks:
+
+1. As **Demo Tech Engineer**, request 10 laptops by 2026-12-23 with a budget of EGP 180,000 (*Assisted*).
+2. Explain to me what the confidence score means and why the request is waiting.
+3. Switch to **Demo Tech Engineering Manager**, approve it with a reason. Switch back and place the order.
+4. Request 13 laptops with budget EGP 250,000. What happened and why? (expected: escalation, budget)
+5. Request 2 network switches. What happened? (expected: no compliant supplier)
+6. Try *Suggest only* for 5 monitors, then submit it.
+
+After the tasks, ask the 10 SUS questions (1 = strongly disagree ... 5 = strongly agree):
+1 I would like to use this system frequently. 2 It was unnecessarily complex. 3 It was easy to use.
+4 I would need technical support to use it. 5 The functions were well integrated. 6 It was inconsistent.
+7 Most people would learn it quickly. 8 It was cumbersome. 9 I felt confident using it.
+10 I needed to learn a lot before I could use it.
+SUS score = ((sum of odd items − 5) + (25 − sum of even items)) × 2.5.
+
+## Results (fill in after testing; do not invent)
+
+| User | Tasks completed (of 6) | Time (min) | Understood confidence? (y/n) | SUS | Main problem |
+|---|---|---|---|---|---|
+| U1 | | | | | |
+| U2 | | | | | |
+| U3 | | | | | |
+| U4 | | | | | |
+| U5 | | | | | |
+
+Changes made after testing: (list them here, with before/after if measured)
