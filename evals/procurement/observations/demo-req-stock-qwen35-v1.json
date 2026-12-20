@@ -1,0 +1,222 @@
+{
+  "kind": "manual_demo_observation",
+  "source": "User-provided PowerShell output; not independently executed by the assistant",
+  "command": "python -m app.procurement.demo",
+  "code_commit": "9eedf988b026c8b71147e24666dfc5c65b8a6633",
+  "request_id": "req-stock",
+  "fixture_as_of": "2026-12-18",
+  "model": "qwen3.5:4b",
+  "provider": "ollama",
+  "prompt_version": "procurement-v1",
+  "status": "plan_proposed",
+  "plan": {
+    "request_id": "req-stock",
+    "organization_id": "tech-demo",
+    "currency": "EGP",
+    "allocations": [
+      {
+        "source": "inventory",
+        "source_id": "inv-laptop",
+        "offer_version": null,
+        "quantity": 4,
+        "unit_price_minor": 0,
+        "delivery_date": "2026-12-18"
+      },
+      {
+        "source": "supplier",
+        "source_id": "lap-a",
+        "offer_version": "v1",
+        "quantity": 6,
+        "unit_price_minor": 2400000,
+        "delivery_date": "2026-12-20"
+      }
+    ],
+    "total_minor": 14400000,
+    "evidence_ids": [
+      "inv-laptop",
+      "lap-a"
+    ],
+    "rationale": "Used 4 units from existing inventory at zero cost. Remaining 6 units purchased from lap-a supplier (lowest cost option at 2,400,000 EGP/unit) within budget of 18,000,000 EGP."
+  },
+  "reason_code": null,
+  "minimum_feasible_total_minor": null,
+  "available_quantity": null,
+  "missing_quantity": null,
+  "tool_calls": [
+    {
+      "name": "check_inventory",
+      "parameters": {
+        "product_id": "laptop"
+      },
+      "ok": true,
+      "error": null,
+      "organization_id": "tech-demo",
+      "latency_ms": 17
+    },
+    {
+      "name": "search_suppliers",
+      "parameters": {
+        "product_id": "laptop",
+        "deadline": "2026-12-23",
+        "currency": "EGP"
+      },
+      "ok": true,
+      "error": null,
+      "organization_id": "tech-demo",
+      "latency_ms": 18
+    },
+    {
+      "name": "get_supplier_offer",
+      "parameters": {
+        "offer_id": "lap-a"
+      },
+      "ok": true,
+      "error": null,
+      "organization_id": "tech-demo",
+      "latency_ms": 16
+    },
+    {
+      "name": "get_supplier_offer",
+      "parameters": {
+        "offer_id": "lap-b"
+      },
+      "ok": true,
+      "error": null,
+      "organization_id": "tech-demo",
+      "latency_ms": 16
+    },
+    {
+      "name": "get_organization_profile",
+      "parameters": {},
+      "ok": true,
+      "error": null,
+      "organization_id": "tech-demo",
+      "latency_ms": 13
+    },
+    {
+      "name": "get_organization_profile",
+      "parameters": {},
+      "ok": true,
+      "error": null,
+      "organization_id": "tech-demo",
+      "latency_ms": 15
+    }
+  ],
+  "llm_calls": [
+    {
+      "model": "qwen3.5:4b",
+      "provider": "ollama",
+      "latency_ms": 55787,
+      "usage": {
+        "prompt_tokens": 1303,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 235,
+        "total_tokens": 1538
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "provider": "ollama",
+      "latency_ms": 12330,
+      "usage": {
+        "prompt_tokens": 1394,
+        "prompt_tokens_details": {
+          "cached_tokens": 1299
+        },
+        "completion_tokens": 160,
+        "total_tokens": 1554
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "provider": "ollama",
+      "latency_ms": 23130,
+      "usage": {
+        "prompt_tokens": 1657,
+        "prompt_tokens_details": {
+          "cached_tokens": 1390
+        },
+        "completion_tokens": 323,
+        "total_tokens": 1980
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "provider": "ollama",
+      "latency_ms": 22696,
+      "usage": {
+        "prompt_tokens": 1800,
+        "prompt_tokens_details": {
+          "cached_tokens": 1653
+        },
+        "completion_tokens": 320,
+        "total_tokens": 2120
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "provider": "ollama",
+      "latency_ms": 20188,
+      "usage": {
+        "prompt_tokens": 1944,
+        "prompt_tokens_details": {
+          "cached_tokens": 1796
+        },
+        "completion_tokens": 277,
+        "total_tokens": 2221
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "provider": "ollama",
+      "latency_ms": 26562,
+      "usage": {
+        "prompt_tokens": 2010,
+        "prompt_tokens_details": {
+          "cached_tokens": 1940
+        },
+        "completion_tokens": 363,
+        "total_tokens": 2373
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "provider": "ollama",
+      "latency_ms": 34663,
+      "usage": {
+        "prompt_tokens": 2027,
+        "prompt_tokens_details": {
+          "cached_tokens": 1299
+        },
+        "completion_tokens": 464,
+        "total_tokens": 2491
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "provider": "ollama",
+      "latency_ms": 33140,
+      "usage": {
+        "prompt_tokens": 2093,
+        "prompt_tokens_details": {
+          "cached_tokens": 2023
+        },
+        "completion_tokens": 477,
+        "total_tokens": 2570
+      }
+    }
+  ],
+  "derived": {
+    "llm_latency_ms": 228496,
+    "tool_latency_ms": 95,
+    "total_reported_tokens": 16847,
+    "plan_total_egp": 144000
+  },
+  "observations": [
+    "Structured plan matches fixture cost and quantity; rationale incorrectly labels minor currency units as EGP.",
+    "Six tool calls, including one additional offer lookup and duplicate organization profile lookup.",
+    "Single demo run only; not a C9 five-run benchmark or model comparison."
+  ]
+}

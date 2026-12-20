@@ -1,0 +1,6 @@
+case_id,scenario_coverage,artifact_run_id,repetition,model,prompt_version
+PROC-003,inventory_only,20261219T141510872479Z,1,gemini-3.1-flash-lite,procurement-v2
+PROC-002,multiple_suppliers,20261219T141510872479Z,1,gemini-3.1-flash-lite,procurement-v2
+PROC-004,budget_exceeded,20261219T141510872479Z,1,gemini-3.1-flash-lite,procurement-v2
+PROC-022,delivery_deadline,20261219T141510872479Z,1,gemini-3.1-flash-lite,procurement-v2
+PROC-001,mixed_inventory_supplier,20261219T141510872479Z,1,gemini-3.1-flash-lite,procurement-v2

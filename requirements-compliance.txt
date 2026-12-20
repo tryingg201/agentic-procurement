@@ -1,0 +1,6 @@
+# Compliance, monitoring, simulator and evaluation dependencies (on top of requirements-procurement.txt)
+opentelemetry-api==1.46.2
+opentelemetry-sdk==1.46.2
+opentelemetry-exporter-otlp-proto-http==1.46.2
+scipy>=1.13,<2
+pytest>=8,<10

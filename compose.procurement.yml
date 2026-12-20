@@ -1,0 +1,22 @@
+# Temporary M1 development database, not the final system compose.
+services:
+  procurement-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: procurement
+      POSTGRES_USER: procurement
+      POSTGRES_PASSWORD: ${PROCUREMENT_DB_PASSWORD:?Set PROCUREMENT_DB_PASSWORD in your shell}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - procurement_m1_data:/var/lib/postgresql/data
+      - ./data/procurement/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./data/procurement/002_seed.sql:/docker-entrypoint-initdb.d/002_seed.sql:ro
+      - ./tests/procurement/m1_database.sql:/tests/m1_database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U procurement -d procurement -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  procurement_m1_data:

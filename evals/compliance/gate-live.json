@@ -1,0 +1,5 @@
+{
+  "task_success_rate": 0.85,
+  "tool_recall_micro": 0.9,
+  "parameter_accuracy": 0.9
+}

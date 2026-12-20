@@ -1,0 +1,30 @@
+{"id":"RQ-01","organization_id":"bank-demo","query":"who has to sign off on a big laptop order","category":"approval","relevant":["BANK-POL-002","BANK-POL-001"]}
+{"id":"RQ-02","organization_id":"bank-demo","query":"can I buy from a vendor that is not on our list","category":"supplier","relevant":["BANK-POL-003"]}
+{"id":"RQ-03","organization_id":"bank-demo","query":"firewall purchase security review","category":"security","relevant":["BANK-POL-004"]}
+{"id":"RQ-04","organization_id":"bank-demo","query":"what is the most laptops one request can include","category":"quantity","relevant":["BANK-POL-005"]}
+{"id":"RQ-05","organization_id":"bank-demo","query":"what happens if the department runs out of money this year","category":"budget","relevant":["BANK-POL-006"]}
+{"id":"RQ-06","organization_id":"bank-demo","query":"splitting one order between several vendors","category":"supplier","relevant":["BANK-POL-007"]}
+{"id":"RQ-07","organization_id":"bank-demo","query":"can an intern raise a purchase request","category":"eligibility","relevant":["BANK-POL-008"]}
+{"id":"RQ-08","organization_id":"bank-demo","query":"a supplier offered me a personal gift","category":"conduct","relevant":["BANK-POL-009"]}
+{"id":"RQ-09","organization_id":"bank-demo","query":"my cousin works at the vendor, can I approve the order","category":"conduct","relevant":["BANK-POL-010","BANK-POL-011"]}
+{"id":"RQ-10","organization_id":"bank-demo","query":"how long is an approval valid after the plan changes","category":"process","relevant":["BANK-POL-012"]}
+{"id":"RQ-11","organization_id":"bank-demo","query":"urgent purchase can we fast track it","category":"process","relevant":["BANK-POL-013"]}
+{"id":"RQ-12","organization_id":"tech-demo","query":"does a purchase from internal stock need approval","category":"approval","relevant":["TECH-POL-001"]}
+{"id":"RQ-13","organization_id":"tech-demo","query":"finance director threshold for expensive orders","category":"approval","relevant":["TECH-POL-002"]}
+{"id":"RQ-14","organization_id":"tech-demo","query":"is Demo Network Supply an approved vendor","category":"supplier","relevant":["TECH-POL-003","TECH-POL-012"]}
+{"id":"RQ-15","organization_id":"tech-demo","query":"ordering fifty monitors at once","category":"quantity","relevant":["TECH-POL-004"]}
+{"id":"RQ-16","organization_id":"tech-demo","query":"contractor wants to request equipment","category":"eligibility","relevant":["TECH-POL-007"]}
+{"id":"RQ-17","organization_id":"tech-demo","query":"laptop for an employee working from home","category":"conduct","relevant":["TECH-POL-008"]}
+{"id":"RQ-18","organization_id":"tech-demo","query":"what do we do with old replaced hardware","category":"conduct","relevant":["TECH-POL-009"]}
+{"id":"RQ-19","organization_id":"tech-demo","query":"can I approve my own request","category":"process","relevant":["TECH-POL-010"]}
+{"id":"RQ-20","organization_id":"tech-demo","query":"buying network switches vendor security checks","category":"security","relevant":["TECH-POL-012","TECH-POL-003"]}
+{"id":"RQ-21","organization_id":"tech-demo","query":"spending more than the team's yearly budget","category":"budget","relevant":["TECH-POL-005"]}
+{"id":"RQ-22","organization_id":"tech-demo","query":"approval expires after how many hours","category":"process","relevant":["TECH-POL-011"]}
+{"id":"RQ-23","organization_id":"bank-demo","query":"the requester and the approver are the same person","category":"process","relevant":["BANK-POL-011"]}
+{"id":"RQ-24","organization_id":"bank-demo","query":"rack server needs whose sign-off","category":"security","relevant":["BANK-POL-004"]}
+{"id":"RQ-25","organization_id":"bank-demo","query":"inactive supplier with a cheaper price","category":"supplier","relevant":["BANK-POL-003"]}
+{"id":"RQ-26","organization_id":"bank-demo","query":"remaining annual spend for IT","category":"budget","relevant":["BANK-POL-006"]}
+{"id":"RQ-27","organization_id":"tech-demo","query":"how many vendors can share one order","category":"supplier","relevant":["TECH-POL-006"]}
+{"id":"RQ-28","organization_id":"tech-demo","query":"orders over 150000 pounds","category":"approval","relevant":["TECH-POL-002"]}
+{"id":"RQ-29","organization_id":"tech-demo","query":"former staff member submitting a request","category":"eligibility","relevant":["TECH-POL-007"]}
+{"id":"RQ-30","organization_id":"tech-demo","query":"recycling e-waste and energy efficient models","category":"conduct","relevant":["TECH-POL-009"]}
