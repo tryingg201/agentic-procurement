@@ -14,7 +14,7 @@ See [team ownership](docs/team-contract.md) and [shared interfaces](docs/interfa
 
 ## Quick start
 ```bash
-docker compose up --build    # database, monitoring stack (Grafana :3000, Prometheus :9090) and the 320-session traffic simulator
+docker compose up --build    # UI :8501, Grafana :3000, Prometheus :9090, database, both traffic simulators
 ```
 Local development without Docker: set `DATABASE_URL`, apply `data/procurement/*.sql` then `data/compliance/*.sql`, then:
 ```bash

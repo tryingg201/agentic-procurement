@@ -89,12 +89,26 @@ services:
       db: {condition: service_healthy}
     restart: "no"
 
-  # The Streamlit UI and LangGraph orchestrator attach here, e.g.:
-  # ui:
-  #   build: .
-  #   command: ["streamlit", "run", "app/ui/app.py", "--server.address=0.0.0.0"]
-  #   environment: {DATABASE_URL: "postgresql://procurement@db:5432/procurement", OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector:4318"}
-  #   ports: ["127.0.0.1:8501:8501"]
+  # Streamlit UI (LangGraph orchestrator inside): http://localhost:8501
+  ui:
+    build: .
+    command: ["streamlit", "run", "app/ui/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    environment:
+      DATABASE_URL: postgresql://procurement@db:5432/procurement
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_MODEL: ${UI_LLM_MODEL:-qwen3.5:4b}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL_DOCKER:-http://host.docker.internal:11434}
+      LLM_TIMEOUT_SECONDS: "300"
+      LLM_REASONING_EFFORT: "none"
+      UI_MODEL: ${UI_MODEL:-live}
+    env_file:
+      - path: .env
+        required: false
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      db: {condition: service_healthy}
 
 volumes:
   tempo-data:

@@ -59,6 +59,8 @@ jobs:
           python -m app.simulator.run_sessions --sessions 100 --fault-rate 0.3 --delay 0 --port 8001 | tee sim.json
           if grep -q '"crash' sim.json; then echo "Regression: unhandled crash"; exit 1; fi
           if ! grep -q 'plan_proposed' sim.json; then echo "Regression: no plans produced"; exit 1; fi
+      - name: Single- vs multi-agent ablation, scripted models (pipeline gate)
+        run: python evals/runner/ablation.py --model scripted --runs 1 --min-success 1.0
       - name: Compliance simulator smoke test (60 sessions, no latency)
         run: python -m simulator.traffic --sessions 60 --latency-scale 0
       - uses: actions/upload-artifact@v4

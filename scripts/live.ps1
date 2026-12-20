@@ -3,7 +3,7 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\live.ps1 full      # everything, several hours
 # Needs: docker compose up already done, Ollama running with qwen3.5:4b and qwen3:8b.
 param([string]$Mode = "smoke", [string]$ModelA = "qwen3.5:4b", [string]$ModelB = "qwen3:8b",
-      [string]$Reasoning = "none", [int]$Runs = 5)
+      [string]$Reasoning = "none", [int]$Runs = 5, [int]$AblationRuns = 3)
 Set-Location (Split-Path $PSScriptRoot -Parent)
 New-Item -ItemType Directory -Force artifacts | Out-Null
 $log = "artifacts\live-$Mode-log.txt"
@@ -16,6 +16,13 @@ function Run([string]$model, [string[]]$a) {
     Write-Host "`n=== $model : $($a -join ' ') ===" -ForegroundColor Cyan
     "`n=== $(Get-Date -Format s) $model : $($a -join ' ') ===" | Out-File -Append $log
     & docker @cmd 2>&1 | Tee-Object -FilePath $log -Append
+}
+
+if ($Mode -eq "ablation") {
+    # C8: single agent vs two agents + LangGraph orchestrator, same 14 end-to-end cases, real model
+    Run $ModelA @("evals/runner/ablation.py", "--model", "live", "--runs", "$AblationRuns")
+    Write-Host "`nAblation finished. Results in artifacts\ablation\" -ForegroundColor Green
+    exit
 }
 
 if ($Mode -eq "rca5") {
