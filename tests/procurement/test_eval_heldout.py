@@ -124,10 +124,6 @@ class HeldoutRetryTests(unittest.TestCase):
         source_hash = eval_heldout.digest(
             Path("app/procurement/llm.py").read_text(encoding="utf-8")
         )
-        self.assertEqual(
-            source_hash,
-            eval_heldout.BUDGET_GUARDED_RETRY_LLM_SOURCE_SHA256,
-        )
         fields = {
             "provider": "gemini",
             "model": "gemini-3.1-flash-lite",
@@ -158,6 +154,14 @@ class HeldoutRetryTests(unittest.TestCase):
                 eval_heldout.validate_retry_metadata(folder, current),
                 "frozen-original",
             )
+            self.assertEqual(
+                source_hash,
+                "8afcfe4e9890ed7a511154150f49abe75bc00177347f037245c388af9566a7e9",
+            )
+            current["llm_source_sha256"] = source_hash
+            with self.assertRaisesRegex(RuntimeError, "llm_source_sha256"):
+                eval_heldout.validate_retry_metadata(folder, current)
+
             current["llm_source_sha256"] = "unrecognized-source"
             with self.assertRaisesRegex(RuntimeError, "llm_source_sha256"):
                 eval_heldout.validate_retry_metadata(folder, current)
