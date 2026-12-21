@@ -209,7 +209,7 @@ Historical live evaluations were conducted on recorded source revisions and are 
 - Repeat human reviews are not independent blind ground truth.
 - Live red-team coverage is limited. One of seven scheduled trials was blocked before model response and was not assessed.
 - The V2/V3 prompt comparison is exploratory and does not establish statistical superiority.
-- Manual baseline and usability have assisted developer pilots only; independent baseline and five-user study remain outstanding.
+- Manual baseline remains an assisted developer pilot. A five-participant qualitative UX follow-up was completed with positive feedback; participants reported needing a second use to become familiar with the workflow. Individual timing and SUS data were not collected for this follow-up.
 - C8 live ablation covers one case per architecture, with throttled latency and no post-refactor live rerun.
 - C6 user-history retention and expiry enforcement remain unverified.
 - DeepTeam scanner exists, but execution evidence remains unverified.
