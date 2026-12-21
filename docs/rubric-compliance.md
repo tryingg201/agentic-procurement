@@ -4,7 +4,7 @@ Status: ✅ built and verified here · 🔑 built, needs a live-LLM run (API key
 
 | Criterion | Evidence in this repo | Status |
 |---|---|---|
-| **C3 UX** | Streamlit UI: autonomy levels, confidence with reasons, plain-language failures, approval inbox, audit tab (`docs/c3-ui-and-user-testing.md`); headless UI test | ✅ UI · one assisted developer pilot; five-user study pending |
+| **C3 UX** | Streamlit UI: autonomy levels, confidence with reasons, plain-language failures, approval inbox, audit tab (`docs/c3-ui-and-user-testing.md`); headless UI test | ✅ UI · one assisted developer pilot (SUS 67.5) plus a five-participant qualitative follow-up; individual follow-up timing/SUS data not collected |
 | **C4 Tools** | 5 typed tools, structured errors, timeouts, bounded retries (`app/compliance/tools.py`); second MCP server (`app/compliance/mcp_server.py`); evals pass over MCP | ✅ |
 | **C5 Orchestration** | LangGraph supervisor graph with human interrupt; step/tool/context limits, recursion limit, loop guards (`docs/c5-c8-orchestration.md`) | ✅ |
 | **C6 Memory/retrieval** | 30 labelled queries, recall@1/3/5 + MRR for 3 retrievers (`evals/runner/retrieval_eval.py`); cited policy IDs verified; approval expiry policy 48/72 h | retrieval verified; user-history write/expiry not verified |
@@ -89,13 +89,13 @@ before any tool or LLM invocation.
 
 ### Remaining verification and limitations
 
-- C3: one assisted developer pilot (SUS 67.5); five-user study outstanding.
+- C3: one assisted developer pilot (SUS 67.5) plus a five-participant qualitative follow-up. Participants gave positive feedback and reported needing a second use to become familiar with the workflow; individual timing/SUS data were not collected for the follow-up.
 - C6: confirm user-history memory write and expiry evidence.
 - C8: live pilot verified for E2E-001, one trial per architecture; full repeated live evaluation outstanding. See [pilot and RCA](c8-live-pilot-and-rca.md).
 - C9: judge agreement covers 15 of 20 human-reviewed cases.
 - C10: final simulation uses scripted rather than live models.
 - C12: separate live procurement red team: 7 scheduled, 6 eligible, 0 successful, 85.71% coverage; DeepTeam execution not verified.
-- Final isolated regression run had no skips; CI verification remains outstanding.
+- Final isolated regression run had no skips; GitHub Actions CI passed on submission-final commit 780a5ef.
 
 ### C6 source review
 
