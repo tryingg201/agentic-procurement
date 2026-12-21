@@ -44,8 +44,8 @@ def models(kind):
         from app.orchestrator.scripted_single import ScriptedSingleModel
         from simulator.scripted_procurement import ScriptedProcurementModel
         return (lambda a: ScriptedProcurementModel() if a == "procurement" else OracleComplianceModel()), ScriptedSingleModel
-    from app.procurement.llm import ChatModel
-    return (lambda a: ChatModel()), ChatModel
+    from app.procurement.ablation_llm import AblationChatModel
+    return (lambda a: AblationChatModel()), AblationChatModel
 
 
 def reset(req_id):

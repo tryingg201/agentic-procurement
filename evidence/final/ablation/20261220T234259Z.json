@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "model_kind": "live",
+    "model": "openai/gpt-oss-20b",
+    "runs": 1,
+    "cases": [
+      "E2E-001"
+    ],
+    "git_revision": null
+  },
+  "summary": {
+    "single": {
+      "runs": 1,
+      "success_rate": 1.0,
+      "wrong_approvals": 0,
+      "llm_calls_per_task": 9.0,
+      "tool_calls_per_task": 7.0,
+      "tokens_per_task": 22534,
+      "latency_ms_p50": 274030,
+      "latency_ms_p95": 274030,
+      "failed_cases": []
+    }
+  },
+  "rows": [
+    {
+      "mode": "single",
+      "case": "E2E-001",
+      "run": 1,
+      "outcome": "approve",
+      "roles": [
+        "manager"
+      ],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 7,
+      "replans": 0,
+      "latency_ms": 274030,
+      "llm_calls": 9,
+      "tokens": 22534,
+      "llm_ms": 273959.36007100047
+    }
+  ]
+}

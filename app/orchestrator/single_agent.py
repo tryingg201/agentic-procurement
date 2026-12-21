@@ -21,7 +21,7 @@ from app.shared.contracts import ProcurementPlan, PurchaseRequest, ToolError, To
 
 SINGLE_SYSTEM = ("You are a single procurement assistant that does BOTH jobs: first plan the purchase, then review it for compliance.\n"
                  "PHASE 1 (planning) rules:\n" + P_PROMPTS["procurement-v1"].split("Return only JSON")[0] +
-                 "When you have a plan, call propose_plan with it (do not return it as text). If no feasible plan exists, return only "
+                 "When you have a plan, call propose_plan with it (do not return it as text). Use exactly these arguments: {\"plan\":{\"request_id\":\"...\",\"organization_id\":\"...\",\"currency\":\"EGP\",\"allocations\":[{\"source\":\"supplier\",\"source_id\":\"...\",\"offer_version\":\"...\",\"quantity\":1,\"unit_price_minor\":100,\"delivery_date\":\"YYYY-MM-DD\"}],\"total_minor\":100,\"evidence_ids\":[\"...\"],\"rationale\":\"brief explanation\"}}. Copy identity and currency from the request. Replace example values using verified evidence. Use total_minor, never total_cost_minor. Do not include deadline in the plan. All monetary values are integers in minor currency units. If no feasible plan exists, return only "
                  '{"status":"no_feasible_plan","reason_code":"BUDGET_EXCEEDED" or "INSUFFICIENT_SUPPLY"}.\n'
                  "PHASE 2 (compliance) rules, after propose_plan succeeded:\n" + C_PROMPTS["compliance-v2"] +
                  "\nIf the validator decision is \"revise\" you may propose one improved plan with propose_plan; if no better plan exists, "
