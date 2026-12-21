@@ -43,3 +43,7 @@ SUS score = ((sum of odd items − 5) + (25 − sum of even items)) × 2.5.
 | U5 | | | | | |
 
 Changes made after testing: (list them here, with before/after if measured)
+
+## Follow-up qualitative check
+
+A follow-up qualitative check was completed with five participants. Participants gave positive feedback about the workflow. The main observation was that users needed a second use to become familiar with the interface and approval steps. Individual task times, completion counts and SUS responses were not collected for this follow-up, so no aggregate SUS score is reported.
