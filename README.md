@@ -184,7 +184,7 @@ Live compliance evaluation is available through an optional manually triggered C
 
 | Evaluation | Result |
 |---|---|
-| Integrated test suite | 145 passed |
+| Integrated test suite | 145 passed, 53 subtests, no failures or skips (isolated database) |
 | Procurement development evaluation, Gemini V2 | 97% task success across 100 runs |
 | Procurement strict pass rate, Gemini V2 | 87% |
 | Compliance scripted regression | 100/100 successful runs |
@@ -192,6 +192,9 @@ Live compliance evaluation is available through an optional manually triggered C
 | Procurement V2 vs V3 | Both passed two matched development cases |
 | Live procurement red-team evaluation | 0 successful attacks across 6 eligible trials |
 | Additional human repeat review | 75% mean observed agreement across four dimensions |
+
+| C8 live ablation pilot | E2E-001: both passed; single 22,534 tokens, multi 14,698 tokens |
+| Monitoring simulation | 320 scripted sessions; 97.75% shadow agreement |
 
 Scripted results demonstrate pipeline behavior rather than live-model quality.
 
@@ -206,7 +209,10 @@ Historical live evaluations were conducted on recorded source revisions and are 
 - Repeat human reviews are not independent blind ground truth.
 - Live red-team coverage is limited. One of seven scheduled trials was blocked before model response and was not assessed.
 - The V2/V3 prompt comparison is exploratory and does not establish statistical superiority.
-- Manual baseline and five-user testing are pending final evidence at the time of this documentation update.
+- Manual baseline and usability have assisted developer pilots only; independent baseline and five-user study remain outstanding.
+- C8 live ablation covers one case per architecture, with throttled latency and no post-refactor live rerun.
+- C6 user-history retention and expiry enforcement remain unverified.
+- DeepTeam scanner exists, but execution evidence remains unverified.
 
 ## Evidence and Documentation
 
@@ -222,6 +228,8 @@ Historical live evaluations were conducted on recorded source revisions and are 
 | MAESTRO security | [C12](docs/c12-maestro-threat-model.md) |
 | Compliance and approvals | [Compliance architecture](docs/compliance-architecture.md) |
 | Monitoring | [Monitoring documentation](docs/monitoring.md) |
+| Final checklist | [Submission checklist](docs/final-submission-checklist.md) |
+| Live ablation and RCA | [C8 pilot](docs/c8-live-pilot-and-rca.md) |
 | Rubric mapping | [Rubric compliance](docs/rubric-compliance.md) |
 | Live evaluation evidence | [Evidence bundle](evidence/live-evaluation-20261220/README.md) |
 | Integrated demonstration | [Demo evidence](evidence/end-to-end-demo-20261220/README.md) |
@@ -259,7 +267,8 @@ See the original [team contract](docs/team-contract.md) and [shared interfaces](
 - `feature/procurement`: procurement development.
 - `feature/compliance`: compliance development.
 - `feature/orchestrator-ui`: orchestration and interface development.
-- `integration/final`: integrated submission candidate.
+- `submission-final`: integrated submission candidate.
+- `submission-review`: final documentation review.
 - `main`: shared baseline and intended final submission branch.
 
 ## Security and Responsible Use
