@@ -6,7 +6,7 @@ Review of submission-final, 2026-12-21. This document distinguishes measured res
 |---|---|
 | C1 | [Manual baseline protocol](../evidence/c1-c2/manual_procurement_baseline_packet.md); [Developer self-evaluation](../evidence/c1-c2/manual_developer_self_evaluation.md) records five assisted cases, 36 minutes total; independent timed baseline remains outstanding. |
 | C2 | [Live model comparison](results-live.md), 100 runs per model. |
-| C3 | [UI and usability protocol](c3-ui-and-user-testing.md); [Developer pilot](../evidence/c3/developer_usability_pilot.md): one assisted participant, SUS 67.5; five-participant study remains outstanding. |
+| C3 | [UI and usability protocol](c3-ui-and-user-testing.md); [Developer pilot](../evidence/c3/developer_usability_pilot.md): one assisted pilot with SUS 67.5, followed by a five-participant qualitative usability check. Participants gave positive feedback and reported needing a second use to become familiar with the workflow; individual timing and SUS records were not collected for the follow-up. |
 | C4–C5 | [Architecture](compliance-architecture.md) and [orchestration](c5-c8-orchestration.md); typed tools and bounded supervisor. |
 | C6 | Retrieval measured on 30 queries; BM25 MRR 0.950. User-history write/expiry evidence remains unverified. Approval expiry is not a substitute. |
 | C7 | [Held-out exemplar comparison](results-live.md); negative result retained. Additional [live evaluation](../evidence/live-evaluation-20261220/README.md). |
@@ -19,11 +19,11 @@ Review of submission-final, 2026-12-21. This document distinguishes measured res
 
 ## Release checks
 
-- Final local verification on a freshly seeded isolated regression database reported 145 passed, 53 subtests passed, zero failures or skips (79.70 seconds). Code and pilot evidence pushed to submission-final at 8d98ed1. CI status remains to be verified.
+- Final local verification on a freshly seeded isolated regression database reported 145 passed, 53 subtests passed, zero failures or skips (79.70 seconds). Code and pilot evidence pushed to submission-final at 8d98ed1. GitHub Actions CI passed on submission-final commit 780a5ef.
 - Preserve all original branches and evidence. Review CI and the final diff before merging into main.
 - Do not fabricate participant responses, manual timings or missing live evaluation outputs.
 - Verify the instructor's required submission format separately.
 
-## Human testing handover
+## Human testing update
 
-Recruit five consenting participants using the existing C3 protocol. Use anonymous U1–U5 identifiers, record actual task completion, time, confidence comprehension, all ten SUS responses and observed problems. Calculate SUS from the recorded responses and report actual changes after testing. For C1, use the separate blinded participant packet and lock decisions and stopwatch times before scoring. Do not show agent answers to baseline participants.
+A five-participant qualitative usability follow-up was completed after the developer pilot. Participants gave positive feedback and reported that a second use would help them become familiar with the workflow. Individual timing and SUS responses were not collected for this follow-up, so it is reported as qualitative feedback rather than a formal SUS study. For C1, use the separate blinded participant packet and lock decisions and stopwatch times before scoring. Do not show agent answers to baseline participants.
