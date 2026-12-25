@@ -106,6 +106,7 @@ class SingleAgent:
         messages = [{"role": "system", "content": SINGLE_SYSTEM},
                     {"role": "user", "content": json.dumps({"request": req.model_dump(mode="json"), "as_of": t.as_of.isoformat(),
                                                             "conversation": conversation}, ensure_ascii=False)}]
+        last_err = None
         for _ in range(self.max_steps):
             if len(json.dumps(messages, default=str)) + len(json.dumps(schemas)) > self.max_context_chars:
                 return done("failed", reason="CONTEXT_LIMIT")
@@ -157,6 +158,7 @@ class SingleAgent:
                 return done(outcome, roles=dec.required_approval_roles, decision=dec.model_dump(mode="json"),
                             proposals=len(t.proposals))
             except (ValueError, TypeError, KeyError, ValidationError) as exc:
+                last_err = f"{type(exc).__name__}: {str(exc)[:200]}"
                 messages.append({"role": "assistant", "content": msg.get("content") or ""})
                 messages.append({"role": "user", "content": "Verification failed. Correct your response using tool evidence: " + str(exc)[:400]})
-        return done("failed", reason="STEP_LIMIT")
+        return done("failed", reason="STEP_LIMIT", error=f"{len(tool_trace)} tool calls; last verification error: {last_err}")
