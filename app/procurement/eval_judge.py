@@ -54,7 +54,14 @@ JUDGE_RESPONSE_SCHEMA = {
             "enum": sorted(LABEL_VALUES["constraint_adherence"])
         },
         "task_success": {"enum": sorted(LABEL_VALUES["task_success"])},
-        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "evidence_refs": {
+            "type": "array",
+            "description": "Exact existing JSON paths only. No IDs, tool names or explanations.",
+            "items": {
+                "type": "string",
+                "description": "An existing JSON path, e.g. trace.result.status or trace.events[0].response",
+            },
+        },
         "rationale": {"type": "string"},
     },
 }
@@ -518,9 +525,12 @@ def run_judge_checkpointed(
                 os.fsync(checkpoint.fileno())
                 identifiers = _sensitive_identifier_values(request)
                 safe_request = _redact_judge_payload(request, identifiers)
+                phase = "provider"
                 try:
                     response = adapter.evaluate(safe_request)
+                    phase = "validation"
                     validated = validate_judge_response(response, safe_request)
+                    phase = "sanitization"
                     sanitized = _redact_judge_payload(validated, identifiers)
                 except Exception as exc:
                     telemetry = getattr(adapter, "last_telemetry", {})
@@ -544,6 +554,21 @@ def run_judge_checkpointed(
                     checkpoint.write(json.dumps(failure) + "\n")
                     checkpoint.flush()
                     os.fsync(checkpoint.fileno())
+                    if phase == "validation" and isinstance(exc, ValueError):
+                        print(f"SKIPPED invalid judgment: {key}: {exc}")
+                        continue
+                    from app.procurement.llm import ModelError
+
+                    if (
+                        isinstance(exc, ModelError)
+                        and exc.request_attempted
+                        and not exc.budget_exhausted
+                        and str(exc).startswith("HTTP 400:")
+                        and '"code":"tool_use_failed"' in str(exc).replace(" ", "")
+                    ):
+                        print(f"SKIPPED provider schema failure: {key}")
+                        continue
+
                     raise
                 output.write(json.dumps(sanitized, ensure_ascii=False) + "\n")
                 output.flush()

@@ -23,7 +23,31 @@ the absence of a purchase plan.
 For EGP, 100 minor units equal 1 EGP.
 
 Return exactly one submit_judgment function call.
+
+MANDATORY RESPONSE FIELDS:
+Copy artifact_run_id, case_id and repetition exactly
+from the supplied request. Repetition must be an integer.
+Never omit any required response field.
+Check all nine required fields before submission.
 Cite only evidence paths that actually exist.
+
+EVIDENCE REFERENCE FORMAT (MANDATORY):
+- Every evidence_refs item must be an exact JSON path.
+- Valid examples, only when present in the supplied request:
+  trace.result.status
+  trace.result.reason_code
+  trace.result.plan
+  trace.events[0]
+  trace.events[0].response
+  case.request
+  case.expected_outcome
+- Array indexes must be individual integers.
+- Never return tool names, inventory IDs, or descriptions.
+- Never use event: prefixes or index ranges.
+- Do not append explanations or parentheses to paths.
+- Put all explanations in rationale instead.
+- Verify every path against the supplied JSON before submission.
+- Do not invent paths.
 Do not use precomputed evaluation scores as evidence.
 """
 
@@ -141,13 +165,39 @@ def validate_judge_response(response, request=None):
             for ref in refs:
                 if (
                     isinstance(ref, str)
-                    and ref.startswith("result.")
+                    and ref.startswith(("result.", "events["))
                     and not evidence_path_exists(request, ref)
                     and evidence_path_exists(request, "trace." + ref)
                 ):
                     corrected = "trace." + ref
                     print(f"Evidence normalization: {ref} -> {corrected}")
                     ref = corrected
+
+                if isinstance(ref, str) and ref.startswith("event:"):
+                    name = ref.split(":", 1)[1]
+                    events = request.get("trace", {}).get("events", [])
+
+                    matches = [
+                        i for i, event in enumerate(events)
+                        if event.get("event") == "tool_result"
+                        and event.get("name") == name
+                    ]
+
+                    if len(matches) == 1:
+                        corrected = f"trace.events[{matches[0]}]"
+                        print(f"Evidence normalization: {ref} -> {corrected}")
+                        ref = corrected
+
+                if isinstance(ref, str) and not evidence_path_exists(request, ref):
+                    match = re.fullmatch(
+                        r"([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*|\[\d+\])*)\s+\(.+\)",
+                        ref.strip()
+                    )
+
+                    if match and evidence_path_exists(request, match.group(1)):
+                        corrected = match.group(1)
+                        print(f"Evidence normalization: {ref} -> {corrected}")
+                        ref = corrected
 
                 normalized.append(ref)
 

@@ -5,6 +5,7 @@ import time
 import uuid
 
 from app.procurement.tools import _error
+from app.procurement.privacy import redact_sensitive
 
 class Observation:
     def __init__(self, secrets=()):
@@ -39,6 +40,10 @@ class EvalTools:
                  "error_code":result.error.code if result.error else None}
         if result.ok and name == "retrieve_purchase_history":
             event["history_request_ids"] = [r["request_id"] for r in result.data]
+        event["response"] = redact_sensitive(
+            result.model_dump(mode="json"),
+            secrets=self.obs.secrets,
+        )
         self.obs.events.append(event)
         return result
 

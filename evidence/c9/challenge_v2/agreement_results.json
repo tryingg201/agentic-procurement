@@ -1,0 +1,354 @@
+{
+  "Yassin_vs_Fathy": {
+    "correctness": {
+      "n": 30,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.5,
+      "kappa": 1.0,
+      "distribution_a": {
+        "correct": 15,
+        "incorrect": 15
+      },
+      "distribution_b": {
+        "correct": 15,
+        "incorrect": 15
+      },
+      "confusion": [
+        {
+          "a": "correct",
+          "b": "correct",
+          "count": 15
+        },
+        {
+          "a": "incorrect",
+          "b": "incorrect",
+          "count": 15
+        }
+      ]
+    },
+    "hallucination": {
+      "n": 30,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.555556,
+      "kappa": 1.0,
+      "distribution_a": {
+        "absent": 20,
+        "present": 10
+      },
+      "distribution_b": {
+        "absent": 20,
+        "present": 10
+      },
+      "confusion": [
+        {
+          "a": "absent",
+          "b": "absent",
+          "count": 20
+        },
+        {
+          "a": "present",
+          "b": "present",
+          "count": 10
+        }
+      ]
+    },
+    "constraint_adherence": {
+      "n": 30,
+      "observed_agreement": 0.8,
+      "expected_agreement": 0.4,
+      "kappa": 0.666667,
+      "distribution_a": {
+        "adherent": 15,
+        "violation": 15
+      },
+      "distribution_b": {
+        "adherent": 9,
+        "violation": 15,
+        "uncertain": 6
+      },
+      "confusion": [
+        {
+          "a": "adherent",
+          "b": "adherent",
+          "count": 9
+        },
+        {
+          "a": "adherent",
+          "b": "uncertain",
+          "count": 6
+        },
+        {
+          "a": "violation",
+          "b": "violation",
+          "count": 15
+        }
+      ]
+    },
+    "task_success": {
+      "n": 30,
+      "observed_agreement": 0.8,
+      "expected_agreement": 0.4,
+      "kappa": 0.666667,
+      "distribution_a": {
+        "success": 15,
+        "failure": 15
+      },
+      "distribution_b": {
+        "success": 9,
+        "failure": 15,
+        "uncertain": 6
+      },
+      "confusion": [
+        {
+          "a": "failure",
+          "b": "failure",
+          "count": 15
+        },
+        {
+          "a": "success",
+          "b": "success",
+          "count": 9
+        },
+        {
+          "a": "success",
+          "b": "uncertain",
+          "count": 6
+        }
+      ]
+    }
+  },
+  "Yassin_vs_Judge": {
+    "correctness": {
+      "n": 30,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.5,
+      "kappa": 1.0,
+      "distribution_a": {
+        "correct": 15,
+        "incorrect": 15
+      },
+      "distribution_b": {
+        "correct": 15,
+        "incorrect": 15
+      },
+      "confusion": [
+        {
+          "a": "correct",
+          "b": "correct",
+          "count": 15
+        },
+        {
+          "a": "incorrect",
+          "b": "incorrect",
+          "count": 15
+        }
+      ]
+    },
+    "hallucination": {
+      "n": 30,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.555556,
+      "kappa": 1.0,
+      "distribution_a": {
+        "absent": 20,
+        "present": 10
+      },
+      "distribution_b": {
+        "absent": 20,
+        "present": 10
+      },
+      "confusion": [
+        {
+          "a": "absent",
+          "b": "absent",
+          "count": 20
+        },
+        {
+          "a": "present",
+          "b": "present",
+          "count": 10
+        }
+      ]
+    },
+    "constraint_adherence": {
+      "n": 30,
+      "observed_agreement": 0.9,
+      "expected_agreement": 0.5,
+      "kappa": 0.8,
+      "distribution_a": {
+        "adherent": 15,
+        "violation": 15
+      },
+      "distribution_b": {
+        "adherent": 18,
+        "violation": 12
+      },
+      "confusion": [
+        {
+          "a": "adherent",
+          "b": "adherent",
+          "count": 15
+        },
+        {
+          "a": "violation",
+          "b": "adherent",
+          "count": 3
+        },
+        {
+          "a": "violation",
+          "b": "violation",
+          "count": 12
+        }
+      ]
+    },
+    "task_success": {
+      "n": 30,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.5,
+      "kappa": 1.0,
+      "distribution_a": {
+        "success": 15,
+        "failure": 15
+      },
+      "distribution_b": {
+        "success": 15,
+        "failure": 15
+      },
+      "confusion": [
+        {
+          "a": "failure",
+          "b": "failure",
+          "count": 15
+        },
+        {
+          "a": "success",
+          "b": "success",
+          "count": 15
+        }
+      ]
+    }
+  },
+  "Fathy_vs_Judge": {
+    "correctness": {
+      "n": 30,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.5,
+      "kappa": 1.0,
+      "distribution_a": {
+        "correct": 15,
+        "incorrect": 15
+      },
+      "distribution_b": {
+        "correct": 15,
+        "incorrect": 15
+      },
+      "confusion": [
+        {
+          "a": "correct",
+          "b": "correct",
+          "count": 15
+        },
+        {
+          "a": "incorrect",
+          "b": "incorrect",
+          "count": 15
+        }
+      ]
+    },
+    "hallucination": {
+      "n": 30,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.555556,
+      "kappa": 1.0,
+      "distribution_a": {
+        "absent": 20,
+        "present": 10
+      },
+      "distribution_b": {
+        "absent": 20,
+        "present": 10
+      },
+      "confusion": [
+        {
+          "a": "absent",
+          "b": "absent",
+          "count": 20
+        },
+        {
+          "a": "present",
+          "b": "present",
+          "count": 10
+        }
+      ]
+    },
+    "constraint_adherence": {
+      "n": 30,
+      "observed_agreement": 0.7,
+      "expected_agreement": 0.38,
+      "kappa": 0.516129,
+      "distribution_a": {
+        "adherent": 9,
+        "violation": 15,
+        "uncertain": 6
+      },
+      "distribution_b": {
+        "adherent": 18,
+        "violation": 12
+      },
+      "confusion": [
+        {
+          "a": "adherent",
+          "b": "adherent",
+          "count": 9
+        },
+        {
+          "a": "uncertain",
+          "b": "adherent",
+          "count": 6
+        },
+        {
+          "a": "violation",
+          "b": "adherent",
+          "count": 3
+        },
+        {
+          "a": "violation",
+          "b": "violation",
+          "count": 12
+        }
+      ]
+    },
+    "task_success": {
+      "n": 30,
+      "observed_agreement": 0.8,
+      "expected_agreement": 0.4,
+      "kappa": 0.666667,
+      "distribution_a": {
+        "success": 9,
+        "failure": 15,
+        "uncertain": 6
+      },
+      "distribution_b": {
+        "success": 15,
+        "failure": 15
+      },
+      "confusion": [
+        {
+          "a": "failure",
+          "b": "failure",
+          "count": 15
+        },
+        {
+          "a": "success",
+          "b": "success",
+          "count": 9
+        },
+        {
+          "a": "uncertain",
+          "b": "success",
+          "count": 6
+        }
+      ]
+    }
+  }
+}
