@@ -111,8 +111,8 @@ class SingleAgent:
                 return done("failed", reason="CONTEXT_LIMIT")
             try:
                 msg, tele = self.model.chat(messages, schemas)
-            except Exception:
-                return done("failed", reason="MODEL_UNAVAILABLE")
+            except Exception as exc:
+                return done("failed", reason="MODEL_UNAVAILABLE", error=f"{type(exc).__name__}: {str(exc)[:300]}")
             llm_trace.append(tele)
             calls = msg.get("tool_calls") or []
             if calls:

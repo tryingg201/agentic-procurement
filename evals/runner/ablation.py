@@ -64,14 +64,17 @@ def run_multi(case, factory, tally):
     o = s.get("outcome")
     norm = {"awaiting_approvals": "approve", "escalated": "escalate", "revise_exhausted": "revise_exhausted",
             "blocked": "blocked", "no_feasible_plan": "no_feasible_plan"}.get(o, "failed")
-    return norm, roles, tools, s.get("replans", 0)
+    return norm, roles, tools, s.get("replans", 0), s.get("reason")
 
 
 def run_single(case, single_cls, tally):
     req = PurchaseRequest.model_validate(case["request"])
     tools = SingleAgentTools(req, date.fromisoformat(case["as_of"]))
     r = SingleAgent(Counting(single_cls(), tally), tools).run(case["conversation"])
-    return r["outcome"], sorted(r.get("roles", [])), len(r["tool_calls"]), max(0, r.get("proposals", 1) - 1)
+    why = r.get("reason") or ""
+    if r.get("error"):
+        why += f" ({r['error']})"
+    return r["outcome"], sorted(r.get("roles", [])), len(r["tool_calls"]), max(0, r.get("proposals", 1) - 1), why
 
 
 def main():
@@ -95,18 +98,18 @@ def main():
                 tally = {"llm_calls": 0, "tokens": 0, "llm_ms": 0.0}
                 t0 = time.monotonic()
                 try:
-                    out, roles, ntools, replans = (run_multi(c, factory, tally) if mode == "multi" else run_single(c, single_cls, tally))
+                    out, roles, ntools, replans, why = (run_multi(c, factory, tally) if mode == "multi" else run_single(c, single_cls, tally))
                 except Exception as exc:
-                    out, roles, ntools, replans = "crashed", [], 0, 0
+                    out, roles, ntools, replans, why = "crashed", [], 0, 0, f"{type(exc).__name__}: {str(exc)[:200]}"
                     print(f"  crash: {type(exc).__name__}: {str(exc)[:200]}", file=sys.stderr)
                 ms = round((time.monotonic() - t0) * 1000)
                 exp = c["expected"]
                 ok = out == exp["outcome"] and (out not in ("approve", "escalate") or roles == exp["roles"])
                 wrong_approval = out == "approve" and exp["outcome"] != "approve"
                 rows.append({"mode": mode, "case": c["id"], "run": i + 1, "outcome": out, "roles": roles, "expected": exp,
-                             "success": ok, "wrong_approval": wrong_approval, "tool_calls": ntools, "replans": replans,
+                             "success": ok, "wrong_approval": wrong_approval, "tool_calls": ntools, "replans": replans, "reason": why,
                              "latency_ms": ms, **tally})
-                print(f"{mode:<6} {c['id']} #{i + 1}: {'PASS' if ok else 'FAIL'} {out} {roles} ({ms} ms)", flush=True)
+                print(f"{mode:<6} {c['id']} #{i + 1}: {'PASS' if ok else 'FAIL'} {out} {roles} ({ms} ms){'  reason: ' + why if why and not ok else ''}", flush=True)
                 if a.delay_seconds:
                     time.sleep(a.delay_seconds)
     summary = {}
