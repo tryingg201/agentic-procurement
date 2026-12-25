@@ -91,7 +91,7 @@ before any tool or LLM invocation.
 
 - C3: one assisted developer pilot (SUS 67.5) plus a five-participant qualitative follow-up. Participants gave positive feedback and reported needing a second use to become familiar with the workflow; individual timing/SUS data were not collected for the follow-up.
 - C6: user memory write/expiry/isolation implemented and tested (`docs/c6-memory.md`); live-model use not yet measured.
-- C8: live pilot verified for E2E-001, one trial per architecture; full repeated live evaluation outstanding. See [pilot and RCA](c8-live-pilot-and-rca.md).
+- C8: live ablation on 14 cases x 3 runs (qwen3.5:4b): single 6/42, multi 27/42, 0 wrong approvals. See [live ablation](c8-live-ablation.md) and [pilot and RCA](c8-live-pilot-and-rca.md).
 - C9: judge agreement covers 15 of 20 human-reviewed cases.
 - C10: final simulation uses scripted rather than live models.
 - C12: separate live procurement red team: 7 scheduled, 6 eligible, 0 successful, 85.71% coverage; DeepTeam execution not verified.

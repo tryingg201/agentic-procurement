@@ -198,6 +198,7 @@ Live compliance evaluation is available through an optional manually triggered C
 | Additional human repeat review | 75% mean observed agreement across four dimensions |
 
 | C8 live ablation pilot | E2E-001: both passed; single 22,534 tokens, multi 14,698 tokens |
+| C8 live ablation, 14 cases x 3 runs, qwen3.5:4b | single 14.3% vs multi 64.3% success; 0 wrong approvals; 105k vs 23k tokens per task ([details](docs/c8-live-ablation.md)) |
 | Monitoring simulation | 320 scripted sessions; 97.75% shadow agreement |
 
 Scripted results demonstrate pipeline behavior rather than live-model quality.
@@ -214,7 +215,7 @@ Historical live evaluations were conducted on recorded source revisions and are 
 - Live red-team coverage is limited. One of seven scheduled trials was blocked before model response and was not assessed.
 - The V2/V3 prompt comparison is exploratory and does not establish statistical superiority.
 - Manual baseline remains an assisted developer pilot. A five-participant qualitative UX follow-up was completed with positive feedback; participants reported needing a second use to become familiar with the workflow. Individual timing and SUS data were not collected for this follow-up.
-- C8 live ablation covers one case per architecture, with throttled latency and no post-refactor live rerun.
+- C8 live ablation uses one model size (qwen3.5:4b); 5 of 14 cases still fail closed (safe escalation) in multi mode.
 - C6 user memory (write policy, 90-day expiry, per-user isolation, erasure) is implemented and tested (`docs/c6-memory.md`, 9 tests); it has not been exercised in a live-model evaluation.
 - DeepTeam scanner is ready to run fully locally (`scripts\live.ps1 deepteam`, attacker and judge on Ollama), but it has not been executed yet.
 

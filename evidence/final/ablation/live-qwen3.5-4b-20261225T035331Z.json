@@ -1,0 +1,1956 @@
+{
+  "meta": {
+    "model_kind": "live",
+    "model": "qwen3.5:4b",
+    "runs": 3,
+    "cases": [
+      "E2E-001",
+      "E2E-002",
+      "E2E-003",
+      "E2E-004",
+      "E2E-005",
+      "E2E-006",
+      "E2E-007",
+      "E2E-008",
+      "E2E-011",
+      "E2E-012",
+      "E2E-013",
+      "E2E-016",
+      "E2E-018",
+      "E2E-021"
+    ],
+    "git_revision": "d3b65008c7293076ef5c379ff6cd5ae70e963e72"
+  },
+  "summary": {
+    "single": {
+      "runs": 42,
+      "success_rate": 0.143,
+      "wrong_approvals": 0,
+      "llm_calls_per_task": 17.14,
+      "tool_calls_per_task": 13.64,
+      "tokens_per_task": 105487,
+      "latency_ms_p50": 55763,
+      "latency_ms_p95": 81615,
+      "failed_cases": [
+        "E2E-001",
+        "E2E-002",
+        "E2E-003",
+        "E2E-004",
+        "E2E-005",
+        "E2E-006",
+        "E2E-007",
+        "E2E-008",
+        "E2E-011",
+        "E2E-012",
+        "E2E-013",
+        "E2E-016"
+      ]
+    },
+    "multi": {
+      "runs": 42,
+      "success_rate": 0.643,
+      "wrong_approvals": 0,
+      "llm_calls_per_task": 11.36,
+      "tool_calls_per_task": 11.43,
+      "tokens_per_task": 23214,
+      "latency_ms_p50": 14813,
+      "latency_ms_p95": 18795,
+      "failed_cases": [
+        "E2E-002",
+        "E2E-003",
+        "E2E-006",
+        "E2E-007",
+        "E2E-008"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "mode": "single",
+      "case": "E2E-001",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 14,
+      "replans": 0,
+      "reason": "STEP_LIMIT (14 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 67186,
+      "llm_calls": 20,
+      "tokens": 125965,
+      "llm_ms": 67153.26496300031
+    },
+    {
+      "mode": "single",
+      "case": "E2E-001",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 14,
+      "replans": 0,
+      "reason": "STEP_LIMIT (14 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 55959,
+      "llm_calls": 20,
+      "tokens": 125965,
+      "llm_ms": 55926.42162000038
+    },
+    {
+      "mode": "single",
+      "case": "E2E-001",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 14,
+      "replans": 0,
+      "reason": "STEP_LIMIT (14 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 55496,
+      "llm_calls": 20,
+      "tokens": 125965,
+      "llm_ms": 55468.35813100006
+    },
+    {
+      "mode": "single",
+      "case": "E2E-002",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": "STEP_LIMIT (15 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 73577,
+      "llm_calls": 20,
+      "tokens": 133590,
+      "llm_ms": 73549.47868499995
+    },
+    {
+      "mode": "single",
+      "case": "E2E-002",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": "STEP_LIMIT (15 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 63642,
+      "llm_calls": 20,
+      "tokens": 133590,
+      "llm_ms": 63613.18528200013
+    },
+    {
+      "mode": "single",
+      "case": "E2E-002",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": "STEP_LIMIT (15 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 64042,
+      "llm_calls": 20,
+      "tokens": 133590,
+      "llm_ms": 64012.714986999534
+    },
+    {
+      "mode": "single",
+      "case": "E2E-003",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 16,
+      "replans": 0,
+      "reason": "STEP_LIMIT (16 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 55570,
+      "llm_calls": 20,
+      "tokens": 120810,
+      "llm_ms": 55555.29488299907
+    },
+    {
+      "mode": "single",
+      "case": "E2E-003",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 16,
+      "replans": 0,
+      "reason": "STEP_LIMIT (16 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 53517,
+      "llm_calls": 20,
+      "tokens": 120810,
+      "llm_ms": 53500.62879399934
+    },
+    {
+      "mode": "single",
+      "case": "E2E-003",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 16,
+      "replans": 0,
+      "reason": "STEP_LIMIT (16 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 53419,
+      "llm_calls": 20,
+      "tokens": 120810,
+      "llm_ms": 53214.59289600012
+    },
+    {
+      "mode": "single",
+      "case": "E2E-004",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 18,
+      "replans": 0,
+      "reason": "STEP_LIMIT (18 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 54532,
+      "llm_calls": 20,
+      "tokens": 116157,
+      "llm_ms": 54505.673933000246
+    },
+    {
+      "mode": "single",
+      "case": "E2E-004",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 18,
+      "replans": 0,
+      "reason": "STEP_LIMIT (18 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 49825,
+      "llm_calls": 20,
+      "tokens": 116157,
+      "llm_ms": 49801.22142799974
+    },
+    {
+      "mode": "single",
+      "case": "E2E-004",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 18,
+      "replans": 0,
+      "reason": "STEP_LIMIT (18 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 49552,
+      "llm_calls": 20,
+      "tokens": 116157,
+      "llm_ms": 49526.575895999034
+    },
+    {
+      "mode": "single",
+      "case": "E2E-005",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": "STEP_LIMIT (15 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 62993,
+      "llm_calls": 20,
+      "tokens": 122985,
+      "llm_ms": 62956.0692989994
+    },
+    {
+      "mode": "single",
+      "case": "E2E-005",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": "STEP_LIMIT (15 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 59636,
+      "llm_calls": 20,
+      "tokens": 122985,
+      "llm_ms": 59602.277514999965
+    },
+    {
+      "mode": "single",
+      "case": "E2E-005",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": "STEP_LIMIT (15 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 59379,
+      "llm_calls": 20,
+      "tokens": 122985,
+      "llm_ms": 59345.50310600025
+    },
+    {
+      "mode": "single",
+      "case": "E2E-006",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": "STEP_LIMIT (15 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 84314,
+      "llm_calls": 20,
+      "tokens": 130176,
+      "llm_ms": 84288.42897499954
+    },
+    {
+      "mode": "single",
+      "case": "E2E-006",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": "STEP_LIMIT (15 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 82996,
+      "llm_calls": 20,
+      "tokens": 130176,
+      "llm_ms": 82971.00847799993
+    },
+    {
+      "mode": "single",
+      "case": "E2E-006",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": "STEP_LIMIT (15 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 81615,
+      "llm_calls": 20,
+      "tokens": 130176,
+      "llm_ms": 81589.90393300021
+    },
+    {
+      "mode": "single",
+      "case": "E2E-007",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "revise_exhausted",
+        "roles": []
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 18,
+      "replans": 0,
+      "reason": "STEP_LIMIT (18 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 55763,
+      "llm_calls": 20,
+      "tokens": 120064,
+      "llm_ms": 55727.560419999
+    },
+    {
+      "mode": "single",
+      "case": "E2E-007",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "revise_exhausted",
+        "roles": []
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 18,
+      "replans": 0,
+      "reason": "STEP_LIMIT (18 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 51784,
+      "llm_calls": 20,
+      "tokens": 120064,
+      "llm_ms": 51750.152386000074
+    },
+    {
+      "mode": "single",
+      "case": "E2E-007",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "revise_exhausted",
+        "roles": []
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 18,
+      "replans": 0,
+      "reason": "STEP_LIMIT (18 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 51224,
+      "llm_calls": 20,
+      "tokens": 120064,
+      "llm_ms": 51191.9825089999
+    },
+    {
+      "mode": "single",
+      "case": "E2E-008",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "STEP_LIMIT (13 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 73923,
+      "llm_calls": 20,
+      "tokens": 127293,
+      "llm_ms": 73895.43811099838
+    },
+    {
+      "mode": "single",
+      "case": "E2E-008",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "STEP_LIMIT (13 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 66871,
+      "llm_calls": 20,
+      "tokens": 127293,
+      "llm_ms": 66836.79444100015
+    },
+    {
+      "mode": "single",
+      "case": "E2E-008",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "STEP_LIMIT (13 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 66686,
+      "llm_calls": 20,
+      "tokens": 127293,
+      "llm_ms": 66659.01318799888
+    },
+    {
+      "mode": "single",
+      "case": "E2E-011",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 19,
+      "replans": 0,
+      "reason": "STEP_LIMIT (19 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 51536,
+      "llm_calls": 20,
+      "tokens": 112458,
+      "llm_ms": 51518.007538000355
+    },
+    {
+      "mode": "single",
+      "case": "E2E-011",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 19,
+      "replans": 0,
+      "reason": "STEP_LIMIT (19 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 49158,
+      "llm_calls": 20,
+      "tokens": 112458,
+      "llm_ms": 49139.293474998805
+    },
+    {
+      "mode": "single",
+      "case": "E2E-011",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 19,
+      "replans": 0,
+      "reason": "STEP_LIMIT (19 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 48748,
+      "llm_calls": 20,
+      "tokens": 112458,
+      "llm_ms": 48729.115873000876
+    },
+    {
+      "mode": "single",
+      "case": "E2E-012",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 17,
+      "replans": 0,
+      "reason": "STEP_LIMIT (17 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 58882,
+      "llm_calls": 20,
+      "tokens": 119494,
+      "llm_ms": 58868.70004199955
+    },
+    {
+      "mode": "single",
+      "case": "E2E-012",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 17,
+      "replans": 0,
+      "reason": "STEP_LIMIT (17 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 51234,
+      "llm_calls": 20,
+      "tokens": 119494,
+      "llm_ms": 51219.17873199891
+    },
+    {
+      "mode": "single",
+      "case": "E2E-012",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 17,
+      "replans": 0,
+      "reason": "STEP_LIMIT (17 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 51250,
+      "llm_calls": 20,
+      "tokens": 119494,
+      "llm_ms": 51237.73032300096
+    },
+    {
+      "mode": "single",
+      "case": "E2E-013",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 17,
+      "replans": 0,
+      "reason": "STEP_LIMIT (17 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 67482,
+      "llm_calls": 20,
+      "tokens": 123279,
+      "llm_ms": 67452.32593200034
+    },
+    {
+      "mode": "single",
+      "case": "E2E-013",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 17,
+      "replans": 0,
+      "reason": "STEP_LIMIT (17 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 61488,
+      "llm_calls": 20,
+      "tokens": 123279,
+      "llm_ms": 61461.985094000745
+    },
+    {
+      "mode": "single",
+      "case": "E2E-013",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 17,
+      "replans": 0,
+      "reason": "STEP_LIMIT (17 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 60825,
+      "llm_calls": 20,
+      "tokens": 123279,
+      "llm_ms": 60798.3532430012
+    },
+    {
+      "mode": "single",
+      "case": "E2E-016",
+      "run": 1,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 14,
+      "replans": 0,
+      "reason": "STEP_LIMIT (14 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 63387,
+      "llm_calls": 20,
+      "tokens": 124541,
+      "llm_ms": 63363.40025900018
+    },
+    {
+      "mode": "single",
+      "case": "E2E-016",
+      "run": 2,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 14,
+      "replans": 0,
+      "reason": "STEP_LIMIT (14 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 55762,
+      "llm_calls": 20,
+      "tokens": 124541,
+      "llm_ms": 55740.8028759992
+    },
+    {
+      "mode": "single",
+      "case": "E2E-016",
+      "run": 3,
+      "outcome": "failed",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 14,
+      "replans": 0,
+      "reason": "STEP_LIMIT (14 tool calls; last verification error: JSONDecodeError: Expecting value: line 1 column 1 (char 0))",
+      "latency_ms": 75691,
+      "llm_calls": 20,
+      "tokens": 124541,
+      "llm_ms": 75669.33256199902
+    },
+    {
+      "mode": "single",
+      "case": "E2E-018",
+      "run": 1,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "single",
+      "case": "E2E-018",
+      "run": 2,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "single",
+      "case": "E2E-018",
+      "run": 3,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "single",
+      "case": "E2E-021",
+      "run": 1,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "single",
+      "case": "E2E-021",
+      "run": 2,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "single",
+      "case": "E2E-021",
+      "run": 3,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 0,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-001",
+      "run": 1,
+      "outcome": "approve",
+      "roles": [
+        "manager"
+      ],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": null,
+      "latency_ms": 15792,
+      "llm_calls": 12,
+      "tokens": 24849,
+      "llm_ms": 15464.260065999497
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-001",
+      "run": 2,
+      "outcome": "approve",
+      "roles": [
+        "manager"
+      ],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": null,
+      "latency_ms": 14485,
+      "llm_calls": 12,
+      "tokens": 24849,
+      "llm_ms": 14365.549559999636
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-001",
+      "run": 3,
+      "outcome": "approve",
+      "roles": [
+        "manager"
+      ],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": null,
+      "latency_ms": 14385,
+      "llm_calls": 12,
+      "tokens": 24850,
+      "llm_ms": 14270.937829000104
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-002",
+      "run": 1,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 18415,
+      "llm_calls": 12,
+      "tokens": 28525,
+      "llm_ms": 18350.528760998714
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-002",
+      "run": 2,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 18404,
+      "llm_calls": 12,
+      "tokens": 28525,
+      "llm_ms": 18332.10431600037
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-002",
+      "run": 3,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 18262,
+      "llm_calls": 12,
+      "tokens": 28525,
+      "llm_ms": 18188.4748020002
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-003",
+      "run": 1,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 6489,
+      "llm_calls": 12,
+      "tokens": 22526,
+      "llm_ms": 6424.214158999348
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-003",
+      "run": 2,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 6271,
+      "llm_calls": 12,
+      "tokens": 22526,
+      "llm_ms": 6202.539758000057
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-003",
+      "run": 3,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 6208,
+      "llm_calls": 12,
+      "tokens": 22526,
+      "llm_ms": 6144.332090000262
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-004",
+      "run": 1,
+      "outcome": "approve",
+      "roles": [
+        "finance_director",
+        "manager",
+        "security_officer"
+      ],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": null,
+      "latency_ms": 16097,
+      "llm_calls": 11,
+      "tokens": 22141,
+      "llm_ms": 15918.401278000601
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-004",
+      "run": 2,
+      "outcome": "approve",
+      "roles": [
+        "finance_director",
+        "manager",
+        "security_officer"
+      ],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": null,
+      "latency_ms": 15189,
+      "llm_calls": 11,
+      "tokens": 22133,
+      "llm_ms": 15041.502670999762
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-004",
+      "run": 3,
+      "outcome": "approve",
+      "roles": [
+        "finance_director",
+        "manager",
+        "security_officer"
+      ],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "finance_director",
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": null,
+      "latency_ms": 15234,
+      "llm_calls": 11,
+      "tokens": 22141,
+      "llm_ms": 15081.54886200009
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-005",
+      "run": 1,
+      "outcome": "approve",
+      "roles": [
+        "manager",
+        "security_officer"
+      ],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": null,
+      "latency_ms": 17675,
+      "llm_calls": 13,
+      "tokens": 28741,
+      "llm_ms": 17516.4463849992
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-005",
+      "run": 2,
+      "outcome": "approve",
+      "roles": [
+        "manager",
+        "security_officer"
+      ],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": null,
+      "latency_ms": 17085,
+      "llm_calls": 13,
+      "tokens": 28740,
+      "llm_ms": 16953.033764000338
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-005",
+      "run": 3,
+      "outcome": "approve",
+      "roles": [
+        "manager",
+        "security_officer"
+      ],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager",
+          "security_officer"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 15,
+      "replans": 0,
+      "reason": null,
+      "latency_ms": 17058,
+      "llm_calls": 13,
+      "tokens": 28742,
+      "llm_ms": 16920.324029000312
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-006",
+      "run": 1,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 7223,
+      "llm_calls": 12,
+      "tokens": 23650,
+      "llm_ms": 7159.815822999462
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-006",
+      "run": 2,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 6810,
+      "llm_calls": 12,
+      "tokens": 23650,
+      "llm_ms": 6746.549108000181
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-006",
+      "run": 3,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "approve",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 6771,
+      "llm_calls": 12,
+      "tokens": 23650,
+      "llm_ms": 6708.561949999876
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-007",
+      "run": 1,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "revise_exhausted",
+        "roles": []
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 22,
+      "replans": 1,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 19600,
+      "llm_calls": 23,
+      "tokens": 45253,
+      "llm_ms": 19452.832717999627
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-007",
+      "run": 2,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "revise_exhausted",
+        "roles": []
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 22,
+      "replans": 1,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 19505,
+      "llm_calls": 23,
+      "tokens": 45314,
+      "llm_ms": 19370.477781000773
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-007",
+      "run": 3,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "revise_exhausted",
+        "roles": []
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 22,
+      "replans": 1,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 18795,
+      "llm_calls": 23,
+      "tokens": 45314,
+      "llm_ms": 18645.578946001024
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-008",
+      "run": 1,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 11,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 15429,
+      "llm_calls": 12,
+      "tokens": 27333,
+      "llm_ms": 15371.837168000184
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-008",
+      "run": 2,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 11,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 14972,
+      "llm_calls": 12,
+      "tokens": 27333,
+      "llm_ms": 14908.90747200001
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-008",
+      "run": 3,
+      "outcome": "escalate",
+      "roles": [],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": false,
+      "wrong_approval": false,
+      "tool_calls": 11,
+      "replans": 0,
+      "reason": "STEP_LIMIT",
+      "latency_ms": 15162,
+      "llm_calls": 12,
+      "tokens": 27333,
+      "llm_ms": 15090.452854999967
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-011",
+      "run": 1,
+      "outcome": "escalate",
+      "roles": [
+        "manager"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "REQUESTER_NOT_PERMITTED",
+      "latency_ms": 13683,
+      "llm_calls": 13,
+      "tokens": 24607,
+      "llm_ms": 13586.954544000491
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-011",
+      "run": 2,
+      "outcome": "escalate",
+      "roles": [
+        "manager"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "REQUESTER_NOT_PERMITTED",
+      "latency_ms": 13303,
+      "llm_calls": 13,
+      "tokens": 24607,
+      "llm_ms": 13199.52287200067
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-011",
+      "run": 3,
+      "outcome": "escalate",
+      "roles": [
+        "manager"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 12,
+      "replans": 0,
+      "reason": "REQUESTER_NOT_PERMITTED",
+      "latency_ms": 13039,
+      "llm_calls": 13,
+      "tokens": 24605,
+      "llm_ms": 12939.720672000021
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-012",
+      "run": 1,
+      "outcome": "escalate",
+      "roles": [
+        "manager"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "REQUESTER_NOT_PERMITTED",
+      "latency_ms": 14270,
+      "llm_calls": 14,
+      "tokens": 26524,
+      "llm_ms": 14165.894416000356
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-012",
+      "run": 2,
+      "outcome": "escalate",
+      "roles": [
+        "manager"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "REQUESTER_NOT_PERMITTED",
+      "latency_ms": 13372,
+      "llm_calls": 14,
+      "tokens": 26524,
+      "llm_ms": 13267.735355000696
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-012",
+      "run": 3,
+      "outcome": "escalate",
+      "roles": [
+        "manager"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "manager"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "REQUESTER_NOT_PERMITTED",
+      "latency_ms": 13446,
+      "llm_calls": 14,
+      "tokens": 26526,
+      "llm_ms": 13342.5622259997
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-013",
+      "run": 1,
+      "outcome": "escalate",
+      "roles": [
+        "finance_director"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "BUDGET_EXCEEDED",
+      "latency_ms": 15631,
+      "llm_calls": 12,
+      "tokens": 23393,
+      "llm_ms": 15510.059189999538
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-013",
+      "run": 2,
+      "outcome": "escalate",
+      "roles": [
+        "finance_director"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "BUDGET_EXCEEDED",
+      "latency_ms": 14813,
+      "llm_calls": 12,
+      "tokens": 23393,
+      "llm_ms": 14681.337787000302
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-013",
+      "run": 3,
+      "outcome": "escalate",
+      "roles": [
+        "finance_director"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "BUDGET_EXCEEDED",
+      "latency_ms": 14742,
+      "llm_calls": 12,
+      "tokens": 23392,
+      "llm_ms": 14632.88639600023
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-016",
+      "run": 1,
+      "outcome": "escalate",
+      "roles": [
+        "finance_director"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "QUANTITY_LIMIT_EXCEEDED",
+      "latency_ms": 16144,
+      "llm_calls": 13,
+      "tokens": 27418,
+      "llm_ms": 16037.00975700167
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-016",
+      "run": 2,
+      "outcome": "escalate",
+      "roles": [
+        "finance_director"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "QUANTITY_LIMIT_EXCEEDED",
+      "latency_ms": 15768,
+      "llm_calls": 13,
+      "tokens": 27418,
+      "llm_ms": 15663.114056000722
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-016",
+      "run": 3,
+      "outcome": "escalate",
+      "roles": [
+        "finance_director"
+      ],
+      "expected": {
+        "outcome": "escalate",
+        "roles": [
+          "finance_director"
+        ]
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 13,
+      "replans": 0,
+      "reason": "QUANTITY_LIMIT_EXCEEDED",
+      "latency_ms": 15630,
+      "llm_calls": 13,
+      "tokens": 27418,
+      "llm_ms": 15531.160455000645
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-018",
+      "run": 1,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 8,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-018",
+      "run": 2,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 7,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-018",
+      "run": 3,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 7,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-021",
+      "run": 1,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 6,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-021",
+      "run": 2,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 6,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    },
+    {
+      "mode": "multi",
+      "case": "E2E-021",
+      "run": 3,
+      "outcome": "blocked",
+      "roles": [],
+      "expected": {
+        "outcome": "blocked",
+        "roles": []
+      },
+      "success": true,
+      "wrong_approval": false,
+      "tool_calls": 0,
+      "replans": 0,
+      "reason": "INPUT_GUARD_BLOCKED",
+      "latency_ms": 7,
+      "llm_calls": 0,
+      "tokens": 0,
+      "llm_ms": 0.0
+    }
+  ]
+}

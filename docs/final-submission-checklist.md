@@ -10,7 +10,7 @@ Review of submission-final, 2026-12-21. This document distinguishes measured res
 | C4–C5 | [Architecture](compliance-architecture.md) and [orchestration](c5-c8-orchestration.md); typed tools and bounded supervisor. |
 | C6 | Retrieval measured on 30 queries; BM25 MRR 0.950. User memory with write policy, 90-day expiry, per-user RLS isolation and erasure: [C6 memory](c6-memory.md), `tests/compliance/test_memory.py` (9 tests). |
 | C7 | [Held-out exemplar comparison](results-live.md); negative result retained. Additional [live evaluation](../evidence/live-evaluation-20261220/README.md). |
-| C8 | Scripted single and multi both 14/14. [Live pilot and RCA](c8-live-pilot-and-rca.md): both architectures passed E2E-001 once; full repeated live evaluation remains outstanding. |
+| C8 | Scripted single and multi both 14/14. [Live ablation](c8-live-ablation.md), 14 cases x 3 runs, qwen3.5:4b: single 14.3% vs multi 64.3% success, 0 wrong approvals, 4.5x fewer tokens. [Earlier pilot and RCA](c8-live-pilot-and-rca.md). |
 | C9 | [Judge metrics](../evidence/c9/human_vs_judge_v2_metrics.json): 20 human cases, 15 matched, 75% coverage, 36/60 agreed labels (60%). Kappa: correctness 1.0, hallucination 0.0, constraint adherence 0.0, task success 0.1234. Partial evaluation, not evidence of general judge reliability. |
 | C10 | [Screenshots](screenshots/README.md): Prometheus target UP, 3 alerts firing, Grafana dashboard. [Simulation summary](../evidence/final/simulation/summary.json): 320 scripted sessions, shadow agreement 97.75%; not a live-model success rate. |
 | C11 | [RCA](rca.md) and [live prompt comparison](results-live.md); [additional ablation RCA](c8-live-pilot-and-rca.md). |
