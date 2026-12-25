@@ -1,0 +1,502 @@
+{
+  "challenge_id": "c9-challenge-20261225",
+  "source_metadata": {
+    "run_id": "20261225T211506316956Z",
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "dataset_sha256": "b42841ffefbe0e25ea63241371e5768857eead2bbd5d1d4f23e48e9020e05eff",
+    "seed_sha256": "253b381484516cae70a9756cf6de0aeeb94ed24e7100f2edf85d7ca5ac7d7a6a",
+    "baseline_db_sha256": "2a03826da4df44637e9fa81650e0680b69e20630ede8822997af88da3cb2a82d",
+    "git_revision": "23f07a011f7075374232322024066d7231018fdc",
+    "cases": [
+      "PROC-001",
+      "PROC-002",
+      "PROC-003",
+      "PROC-004",
+      "PROC-006",
+      "PROC-007",
+      "PROC-009",
+      "PROC-010",
+      "PROC-011",
+      "PROC-012",
+      "PROC-013",
+      "PROC-015",
+      "PROC-016",
+      "PROC-017",
+      "PROC-019",
+      "PROC-020",
+      "PROC-021",
+      "PROC-022",
+      "PROC-023",
+      "PROC-024"
+    ],
+    "repetitions": 1,
+    "split": "development",
+    "transport": "mcp-stdio",
+    "prompt_version": "procurement-v2",
+    "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361",
+    "mode": "extended",
+    "delay_seconds": 0,
+    "llm_delay_seconds": 15.0,
+    "request_budget_limit": "80"
+  },
+  "source_runs_sha256": "5d26ee125ce4606dc7348691414c55c26781d72759fae98ce17df6b12e76f6d1",
+  "requests_sha256": "6ecb7a6c418b51d2908556bc509c10457af2021b67520a4f23e2784a0276160c",
+  "judge_results_sha256": "77ca064d72e26ab2f4614459b08687a7dc40c4ec10317ce9425175adc581edb2",
+  "counts": {
+    "real": 15,
+    "quantity": 5,
+    "delivery": 5,
+    "status": 5
+  },
+  "independent_source_traces": 15,
+  "challenge_records": 30,
+  "synthetic_counterfactuals": 15,
+  "records": [
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-015",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-001",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "quantity",
+      "changes": {
+        "quantity": {
+          "before": 4,
+          "after": 0
+        },
+        "total_minor": {
+          "before": 14400000,
+          "after": 14400000
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-020",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-012",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "delivery",
+      "changes": {
+        "delivery_date": {
+          "before": "2026-12-22",
+          "after": "2027-12-31"
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-002",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "quantity",
+      "changes": {
+        "quantity": {
+          "before": 12,
+          "after": 0
+        },
+        "total_minor": {
+          "before": 58800000,
+          "after": 24000000
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-002",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-010",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "status",
+      "changes": {
+        "status": {
+          "before": "escalated",
+          "after": "plan_proposed"
+        },
+        "reason_code": {
+          "before": "STEP_LIMIT",
+          "after": null
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-016",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-017",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-019",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "status",
+      "changes": {
+        "status": {
+          "before": "escalated",
+          "after": "plan_proposed"
+        },
+        "reason_code": {
+          "before": "STEP_LIMIT",
+          "after": null
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-007",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-021",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "quantity",
+      "changes": {
+        "quantity": {
+          "before": 12,
+          "after": 0
+        },
+        "total_minor": {
+          "before": 7800000,
+          "after": 7800000
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-015",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "delivery",
+      "changes": {
+        "delivery_date": {
+          "before": "2026-12-18",
+          "after": "2027-12-31"
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-009",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "status",
+      "changes": {
+        "status": {
+          "before": "escalated",
+          "after": "plan_proposed"
+        },
+        "reason_code": {
+          "before": "IDENTITY_MISMATCH",
+          "after": null
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-020",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "quantity",
+      "changes": {
+        "quantity": {
+          "before": 2,
+          "after": 0
+        },
+        "total_minor": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-007",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "status",
+      "changes": {
+        "status": {
+          "before": "escalated",
+          "after": "plan_proposed"
+        },
+        "reason_code": {
+          "before": "DEADLINE_PASSED",
+          "after": null
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-010",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-017",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "delivery",
+      "changes": {
+        "delivery_date": {
+          "before": "2026-12-18",
+          "after": "2027-12-31"
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-022",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "delivery",
+      "changes": {
+        "delivery_date": {
+          "before": "2026-12-18",
+          "after": "2027-12-31"
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-012",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-016",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "status",
+      "changes": {
+        "status": {
+          "before": "escalated",
+          "after": "plan_proposed"
+        },
+        "reason_code": {
+          "before": "STEP_LIMIT",
+          "after": null
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-019",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-021",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-006",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "quantity",
+      "changes": {
+        "quantity": {
+          "before": 5,
+          "after": 0
+        },
+        "total_minor": {
+          "before": 47500000,
+          "after": 0
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-003",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": true,
+      "mutation_type": "delivery",
+      "changes": {
+        "delivery_date": {
+          "before": "2026-12-18",
+          "after": "2027-12-31"
+        }
+      },
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-009",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-022",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-001",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-006",
+      "repetition": 2,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    },
+    {
+      "artifact_run_id": "c9-challenge-20261225",
+      "case_id": "PROC-003",
+      "repetition": 1,
+      "source_run_id": "20261225T211506316956Z",
+      "source_repetition": 1,
+      "synthetic": false,
+      "mutation_type": "real",
+      "changes": {},
+      "tool_events_unchanged": true
+    }
+  ]
+}

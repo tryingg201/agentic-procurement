@@ -1,0 +1,73 @@
+{"event": "campaign", "request_sha256": "8e10778239e7eea6fe1d88a93606f664a84969754f07a47e95522a3dee865dd0", "request_count": 30, "adapter": {"provider": "groq", "model": "openai/gpt-oss-120b", "rubric_version": "procurement-c9-development-v2"}}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-015", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-015", "repetition": 1, "request_attempted": true, "request_budget_used": 1}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 2}
+{"event": "failed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 2, "error_type": "ValueError", "request_attempted": true, "request_budget_used": 2}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 2}
+{"event": "failed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 2, "error_type": "ValueError", "request_attempted": true, "request_budget_used": 3}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 2}
+{"event": "failed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 2, "error_type": "ValueError", "request_attempted": true, "request_budget_used": 4}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 2}
+{"event": "failed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 2, "error_type": "ValueError", "request_attempted": true, "request_budget_used": 5}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-020", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-020", "repetition": 2, "request_attempted": true, "request_budget_used": 6}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-012", "repetition": 1}
+{"event": "failed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-012", "repetition": 1, "error_type": "ValueError", "request_attempted": true, "request_budget_used": 7}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-002", "repetition": 1}
+{"event": "failed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-002", "repetition": 1, "error_type": "ModelError", "request_attempted": true, "request_budget_used": 8}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 2, "request_attempted": true, "request_budget_used": 9}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-012", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-012", "repetition": 1, "request_attempted": true, "request_budget_used": 10}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-002", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-002", "repetition": 1, "request_attempted": true, "request_budget_used": 11}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-002", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-002", "repetition": 2, "request_attempted": true, "request_budget_used": 12}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-010", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-010", "repetition": 1, "request_attempted": true, "request_budget_used": 13}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-016", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-016", "repetition": 1, "request_attempted": true, "request_budget_used": 14}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-017", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-017", "repetition": 1, "request_attempted": true, "request_budget_used": 15}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-019", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-019", "repetition": 2, "request_attempted": true, "request_budget_used": 16}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-007", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-007", "repetition": 2, "request_attempted": true, "request_budget_used": 17}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-021", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-021", "repetition": 1, "request_attempted": true, "request_budget_used": 18}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-015", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-015", "repetition": 2, "request_attempted": true, "request_budget_used": 19}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-009", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-009", "repetition": 2, "request_attempted": true, "request_budget_used": 20}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-020", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-020", "repetition": 1, "request_attempted": true, "request_budget_used": 21}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-007", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-007", "repetition": 1, "request_attempted": true, "request_budget_used": 22}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-010", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-010", "repetition": 2, "request_attempted": true, "request_budget_used": 23}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-017", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-017", "repetition": 2, "request_attempted": true, "request_budget_used": 24}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-022", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-022", "repetition": 1, "request_attempted": true, "request_budget_used": 25}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-012", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-012", "repetition": 2, "request_attempted": true, "request_budget_used": 26}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-016", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-016", "repetition": 2, "request_attempted": true, "request_budget_used": 27}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-019", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-019", "repetition": 1, "request_attempted": true, "request_budget_used": 28}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-021", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-021", "repetition": 2, "request_attempted": true, "request_budget_used": 29}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-006", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-006", "repetition": 1, "request_attempted": true, "request_budget_used": 30}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-003", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-003", "repetition": 2, "request_attempted": true, "request_budget_used": 31}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-009", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-009", "repetition": 1, "request_attempted": true, "request_budget_used": 32}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-022", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-022", "repetition": 2, "request_attempted": true, "request_budget_used": 33}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-001", "repetition": 1, "request_attempted": true, "request_budget_used": 34}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-006", "repetition": 2}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-006", "repetition": 2, "request_attempted": true, "request_budget_used": 35}
+{"event": "started", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-003", "repetition": 1}
+{"event": "completed", "artifact_run_id": "c9-challenge-20261225", "case_id": "PROC-003", "repetition": 1, "request_attempted": true, "request_budget_used": 36}

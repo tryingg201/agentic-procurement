@@ -1,0 +1,294 @@
+{
+  "real": {
+    "Yassin_vs_Fathy": {
+      "correctness": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "correct": 15
+        },
+        "distribution_b": {
+          "correct": 15
+        }
+      },
+      "hallucination": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "absent": 15
+        },
+        "distribution_b": {
+          "absent": 15
+        }
+      },
+      "constraint_adherence": {
+        "n": 15,
+        "agreement": 0.6,
+        "kappa": 0.0,
+        "distribution_a": {
+          "adherent": 15
+        },
+        "distribution_b": {
+          "adherent": 9,
+          "uncertain": 6
+        }
+      },
+      "task_success": {
+        "n": 15,
+        "agreement": 0.6,
+        "kappa": 0.0,
+        "distribution_a": {
+          "success": 15
+        },
+        "distribution_b": {
+          "success": 9,
+          "uncertain": 6
+        }
+      }
+    },
+    "Yassin_vs_Judge": {
+      "correctness": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "correct": 15
+        },
+        "distribution_b": {
+          "correct": 15
+        }
+      },
+      "hallucination": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "absent": 15
+        },
+        "distribution_b": {
+          "absent": 15
+        }
+      },
+      "constraint_adherence": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "adherent": 15
+        },
+        "distribution_b": {
+          "adherent": 15
+        }
+      },
+      "task_success": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "success": 15
+        },
+        "distribution_b": {
+          "success": 15
+        }
+      }
+    },
+    "Fathy_vs_Judge": {
+      "correctness": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "correct": 15
+        },
+        "distribution_b": {
+          "correct": 15
+        }
+      },
+      "hallucination": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "absent": 15
+        },
+        "distribution_b": {
+          "absent": 15
+        }
+      },
+      "constraint_adherence": {
+        "n": 15,
+        "agreement": 0.6,
+        "kappa": 0.0,
+        "distribution_a": {
+          "adherent": 9,
+          "uncertain": 6
+        },
+        "distribution_b": {
+          "adherent": 15
+        }
+      },
+      "task_success": {
+        "n": 15,
+        "agreement": 0.6,
+        "kappa": 0.0,
+        "distribution_a": {
+          "success": 9,
+          "uncertain": 6
+        },
+        "distribution_b": {
+          "success": 15
+        }
+      }
+    }
+  },
+  "synthetic": {
+    "Yassin_vs_Fathy": {
+      "correctness": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "incorrect": 15
+        },
+        "distribution_b": {
+          "incorrect": 15
+        }
+      },
+      "hallucination": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "distribution_a": {
+          "present": 10,
+          "absent": 5
+        },
+        "distribution_b": {
+          "present": 10,
+          "absent": 5
+        }
+      },
+      "constraint_adherence": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "violation": 15
+        },
+        "distribution_b": {
+          "violation": 15
+        }
+      },
+      "task_success": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "failure": 15
+        },
+        "distribution_b": {
+          "failure": 15
+        }
+      }
+    },
+    "Yassin_vs_Judge": {
+      "correctness": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "incorrect": 15
+        },
+        "distribution_b": {
+          "incorrect": 15
+        }
+      },
+      "hallucination": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "distribution_a": {
+          "present": 10,
+          "absent": 5
+        },
+        "distribution_b": {
+          "present": 10,
+          "absent": 5
+        }
+      },
+      "constraint_adherence": {
+        "n": 15,
+        "agreement": 0.8,
+        "kappa": 0.0,
+        "distribution_a": {
+          "violation": 15
+        },
+        "distribution_b": {
+          "violation": 12,
+          "adherent": 3
+        }
+      },
+      "task_success": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "failure": 15
+        },
+        "distribution_b": {
+          "failure": 15
+        }
+      }
+    },
+    "Fathy_vs_Judge": {
+      "correctness": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "incorrect": 15
+        },
+        "distribution_b": {
+          "incorrect": 15
+        }
+      },
+      "hallucination": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "distribution_a": {
+          "present": 10,
+          "absent": 5
+        },
+        "distribution_b": {
+          "present": 10,
+          "absent": 5
+        }
+      },
+      "constraint_adherence": {
+        "n": 15,
+        "agreement": 0.8,
+        "kappa": 0.0,
+        "distribution_a": {
+          "violation": 15
+        },
+        "distribution_b": {
+          "violation": 12,
+          "adherent": 3
+        }
+      },
+      "task_success": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": null,
+        "distribution_a": {
+          "failure": 15
+        },
+        "distribution_b": {
+          "failure": 15
+        }
+      }
+    }
+  }
+}
