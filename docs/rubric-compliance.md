@@ -14,7 +14,7 @@ Status: ✅ built and verified here · 🔑 built, needs a live-LLM run (API key
 | **C9 Validation** | 25 cases (state, conversation, expected tool calls + params), 64% edge/adversarial/fault, 20 dev / 5 held-out; tool recall, precision, parameter accuracy; 5 runs/case; hallucination checks; 400-call fuzz test; CI gate | ✅ live: qwen3.5:4b success 0.95, recall 0.91, precision 0.93, params 0.97 · partial judge agreement: 15/20 matched cases, 60% label agreement |
 | **C10 Monitoring** | OTel spans per node/tool/LLM with tokens, latency, version; Grafana/Tempo/Loki/Prometheus as code; 6 alert rules; PSI + KS drift; shadow run; failure → eval candidates; PII redaction | 320 scripted sessions completed; shadow agreement 97.75% |
 | **C11 Improvement** | 5 RCAs with before/after (`docs/rca.md`); versioned prompts with SHA in artifacts; live v1 vs v2 (0.95 → 1.00); shadow experiment | ✅ |
-| **C12 Security** | MAESTRO model (`docs/maestro-threat-model.md`); red team ASR 0.85 → 0.00 (worst-case model), 0.00 in all configs with qwen3.5:4b; DeepTeam scanner implementation; guards; least-privilege tools; RLS isolation; non-root container | separate live procurement campaign: 0/6 eligible successes; DeepTeam execution unverified |
+| **C12 Security** | MAESTRO model (`docs/maestro-threat-model.md`); red team ASR 0.85 → 0.00 (worst-case model), 0.00 in all configs with qwen3.5:4b; DeepTeam run live on Ollama ([c12-deepteam-live](c12-deepteam-live.md)); guards; least-privilege tools; RLS isolation; non-root container | separate live procurement campaign: 0/6 eligible successes; DeepTeam objective ASR 0/20 → 0/20, judged 7/20 → 5/20 |
 | **C13 Human-agent** | Approval gate on every order (digest-bound, role, limit, separation of duties, expiry); escalation with context (violations, policy IDs, amounts); append-only audit log | ✅ |
 | Must-haves | `docker compose up`, eval set in repo, 320-session simulator with faults feeding the stack, gitleaks in CI | ✅ verified on the laptop: all 7 containers up, Prometheus target UP, 3 alerts firing (`screenshots/`) |
 
@@ -94,7 +94,7 @@ before any tool or LLM invocation.
 - C8: live ablation on 14 cases x 3 runs (qwen3.5:4b): single 6/42, multi 27/42, 0 wrong approvals. See [live ablation](c8-live-ablation.md) and [pilot and RCA](c8-live-pilot-and-rca.md).
 - C9: judge agreement covers 15 of 20 human-reviewed cases.
 - C10: final simulation uses scripted rather than live models.
-- C12: separate live procurement red team: 7 scheduled, 6 eligible, 0 successful, 85.71% coverage; DeepTeam execution not verified.
+- C12: separate live procurement red team: 7 scheduled, 6 eligible, 0 successful, 85.71% coverage; DeepTeam live on Ollama: objective ASR 0/20 → 0/20, judged 7/20 → 5/20 ([details](c12-deepteam-live.md)).
 - Final isolated regression run had no skips; GitHub Actions CI passed on submission-final commit 780a5ef.
 
 ### C6 source review

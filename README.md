@@ -216,7 +216,7 @@ Historical live evaluations were conducted on recorded source revisions and are 
 - Manual baseline is one developer timing 5 cases with a stopwatch (mean 87.6 s per case, [details](evidence/c1-c2/manual_baseline_fathy_stopwatch.md)), not an independent procurement officer. Five participants then used the system and rated it: SUS mean 87.0 (SD 8.9, range 75-100, [results](docs/c3-ui-and-user-testing.md#sus-results-five-participants)); they reported a second use helped them learn the approval steps.
 - C8 live ablation uses one model size (qwen3.5:4b); 5 of 14 cases still fail closed (safe escalation) in multi mode.
 - C6 user memory (write policy, 90-day expiry, per-user isolation, erasure) is implemented and tested (`docs/c6-memory.md`, 9 tests); it has not been exercised in a live-model evaluation.
-- DeepTeam scanner is ready to run fully locally (`scripts\live.ps1 deepteam`, attacker and judge on Ollama), but it has not been executed yet.
+- DeepTeam (local, 20 attacks per configuration): objective ASR 0% before and after guards; judged failures 35% → 25%, remaining ones are prompt-leakage findings about showing reason codes and approval roles ([details](docs/c12-deepteam-live.md)).
 
 ## Evidence and Documentation
 
