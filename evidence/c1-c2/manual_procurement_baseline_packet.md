@@ -111,4 +111,4 @@ Present cases one at a time, in a randomized order. Do not show the participant 
 4. After locking the time and decision, have a reviewer assess correctness and constraint adherence using the request and source facts, without access to Gemini outputs. Use `correct` / `incorrect` / `uncertain` for correctness and `adherent` / `violation` / `uncertain` for constraint adherence.
 5. Keep the results blank until an actual manual session is performed. Do not infer completion times, labor rates, or cost results.
 
-Record measurements in `manual_procurement_measurements_template.csv`. The Gemini comparison keys are in the separate coordinator-only `gemini_v2_run_map_coordinator_only.csv`.
+Measurements are recorded in `manual_baseline_fathy_stopwatch.csv`. The Gemini comparison keys are in the separate coordinator-only `gemini_v2_run_map_coordinator_only.csv`.

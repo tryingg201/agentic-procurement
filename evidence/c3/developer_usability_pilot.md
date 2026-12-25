@@ -18,7 +18,7 @@ Raw responses (1–5): 3, 2, 3, 3, 4, 1, 3, 1, 3, 2.
 Adjusted item contributions: 2, 3, 2, 2, 3, 4, 2, 4, 2, 3.
 Sum: 27. SUS: 67.5/100 (27 × 2.5).
 
-Participant feedback (verbatim): لسه بقي محتاجين داتا و اختيارات اكتر بس ده demo
+Participant feedback (translated from Egyptian Arabic): "It still needs more data and more options, but this is a demo."
 
 ## Findings and follow-up
 - Expand demo data and product choices, per participant feedback.

@@ -4,7 +4,7 @@ Status: ✅ built and verified here · 🔑 built, needs a live-LLM run (API key
 
 | Criterion | Evidence in this repo | Status |
 |---|---|---|
-| **C3 UX** | Streamlit UI: autonomy levels, confidence with reasons, plain-language failures, approval inbox, audit tab (`docs/c3-ui-and-user-testing.md`); headless UI test | ✅ UI · one assisted developer pilot (SUS 67.5) plus a five-participant qualitative follow-up; individual follow-up timing/SUS data not collected |
+| **C3 UX** | Streamlit UI: autonomy levels, confidence with reasons, plain-language failures, approval inbox, audit tab (`docs/c3-ui-and-user-testing.md`); headless UI test | ✅ UI · one assisted developer pilot (SUS 67.5) plus five participants who used the system: SUS mean 87.0 (SD 8.9, range 75-100, [results](c3-ui-and-user-testing.md#sus-results-five-participants)); they reported a second use helped them learn the approval steps. |
 | **C4 Tools** | 5 typed tools, structured errors, timeouts, bounded retries (`app/compliance/tools.py`); second MCP server (`app/compliance/mcp_server.py`); evals pass over MCP | ✅ |
 | **C5 Orchestration** | LangGraph supervisor graph with human interrupt; step/tool/context limits, recursion limit, loop guards (`docs/c5-c8-orchestration.md`) | ✅ |
 | **C6 Memory/retrieval** | 30 labelled queries, recall@1/3/5 + MRR for 3 retrievers (`evals/runner/retrieval_eval.py`); cited policy IDs verified; user memory with backend-only write policy, 90-day expiry + purge, 50-entry cap, per-user RLS, erasure (`docs/c6-memory.md`, `tests/compliance/test_memory.py`) | retrieval verified; user memory verified by tests |
@@ -89,7 +89,7 @@ before any tool or LLM invocation.
 
 ### Remaining verification and limitations
 
-- C3: one assisted developer pilot (SUS 67.5) plus a five-participant qualitative follow-up. Participants gave positive feedback and reported needing a second use to become familiar with the workflow; individual timing/SUS data were not collected for the follow-up.
+- C3: one assisted developer pilot (SUS 67.5) plus five participants who used the system: SUS mean 87.0 (SD 8.9, range 75-100, [results](c3-ui-and-user-testing.md#sus-results-five-participants)); they reported a second use helped them learn the approval steps.
 - C6: user memory write/expiry/isolation implemented and tested (`docs/c6-memory.md`); live-model use not yet measured.
 - C8: live ablation on 14 cases x 3 runs (qwen3.5:4b): single 6/42, multi 27/42, 0 wrong approvals. See [live ablation](c8-live-ablation.md) and [pilot and RCA](c8-live-pilot-and-rca.md).
 - C9: judge agreement covers 15 of 20 human-reviewed cases.

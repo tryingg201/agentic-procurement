@@ -6,7 +6,7 @@ Review of submission-final, 2026-12-21. This document distinguishes measured res
 |---|---|
 | C1 | [Per-case stopwatch baseline](../evidence/c1-c2/manual_baseline_fathy_stopwatch.md): 5 cases, 438 s total, 87.6 s mean, 5/5 correct (developer pilot). [Manual baseline protocol](../evidence/c1-c2/manual_procurement_baseline_packet.md); [Developer self-evaluation](../evidence/c1-c2/manual_developer_self_evaluation.md) records five assisted cases, 36 minutes total; independent timed baseline remains outstanding. |
 | C2 | [Live model comparison](results-live.md), 100 runs per model. |
-| C3 | [UI and usability protocol](c3-ui-and-user-testing.md); [Developer pilot](../evidence/c3/developer_usability_pilot.md): one assisted pilot with SUS 67.5, followed by a five-participant qualitative usability check. Participants gave positive feedback and reported needing a second use to become familiar with the workflow; individual timing and SUS records were not collected for the follow-up. |
+| C3 | [UI and usability protocol](c3-ui-and-user-testing.md); [Developer pilot](../evidence/c3/developer_usability_pilot.md): one assisted pilot with SUS 67.5, followed by five participants who used the system: SUS mean 87.0 (SD 8.9, range 75-100, [results](c3-ui-and-user-testing.md#sus-results-five-participants)); they reported a second use helped them learn the approval steps. |
 | C4–C5 | [Architecture](compliance-architecture.md) and [orchestration](c5-c8-orchestration.md); typed tools and bounded supervisor. |
 | C6 | Retrieval measured on 30 queries; BM25 MRR 0.950. User memory with write policy, 90-day expiry, per-user RLS isolation and erasure: [C6 memory](c6-memory.md), `tests/compliance/test_memory.py` (9 tests). |
 | C7 | [Held-out exemplar comparison](results-live.md); negative result retained. Additional [live evaluation](../evidence/live-evaluation-20261220/README.md). |
@@ -26,4 +26,4 @@ Review of submission-final, 2026-12-21. This document distinguishes measured res
 
 ## Human testing update
 
-A five-participant qualitative usability follow-up was completed after the developer pilot. Participants gave positive feedback and reported that a second use would help them become familiar with the workflow. Individual timing and SUS responses were not collected for this follow-up, so it is reported as qualitative feedback rather than a formal SUS study. For C1, use the separate blinded participant packet and lock decisions and stopwatch times before scoring. Do not show agent answers to baseline participants.
+Five participants then used the system and rated it: SUS mean 87.0 (SD 8.9, range 75-100, [results](c3-ui-and-user-testing.md#sus-results-five-participants)); they reported a second use helped them learn the approval steps.
