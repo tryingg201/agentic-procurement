@@ -180,6 +180,24 @@ def requester_view(me):
                     resume(g, tid, "cancel"); st.rerun()
 
 
+def history_view(me):
+    """C6: the user's own memory, its expiry, and erasure on request."""
+    from app.memory.store import TTL_DAYS, forget_user, recall
+    st.subheader("My history (what the agents remember about my requests)")
+    st.caption(f"Only verified outcomes are stored (no free text). Entries expire after {TTL_DAYS['decision_outcome']} days. "
+               "Only you can see them.")
+    rows = recall(me["organization_id"], me["id"], 20, dsn())
+    if not rows:
+        st.info("No history yet.")
+    else:
+        st.dataframe([{"request": r["source_request_id"], "kind": r["kind"], **r["content"], "expires": r["expires_at"][:10]}
+                      for r in rows], width="stretch")
+        if st.button("Forget my history", key="forget"):
+            n = forget_user(me["organization_id"], me["id"], dsn())
+            st.success(f"Deleted {n} entries.")
+            st.rerun()
+
+
 def approver_view(me):
     st.subheader(f"Approval inbox: {me['role']}")
     ctx = AuthContext(organization_id=me["organization_id"], user_id=me["id"])
@@ -228,7 +246,7 @@ def main():
         st.session_state.model = st.radio("Model", ["live", "scripted"], index=0 if st.session_state.model == "live" else 1,
                                           help="live = the configured LLM (Ollama/Groq/Gemini); scripted = deterministic demo, no LLM.")
         st.caption(f"Model: {os.getenv('LLM_PROVIDER', 'ollama')}/{os.getenv('LLM_MODEL', '-')}" if st.session_state.model == "live" else "Scripted demo model")
-    tabs = st.tabs(["Request", "Approvals inbox", "Audit log"])
+    tabs = st.tabs(["Request", "Approvals inbox", "My history", "Audit log"])
     with tabs[0]:
         requester_view(me)
     with tabs[1]:
@@ -237,6 +255,8 @@ def main():
         else:
             st.info("Your role does not approve purchases. Sign in as a manager, finance director or security officer.")
     with tabs[2]:
+        history_view(me)
+    with tabs[3]:
         audit_view(me)
 
 

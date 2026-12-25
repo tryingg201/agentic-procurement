@@ -1,6 +1,6 @@
 # Manual baseline — per-case stopwatch run (participant F, project developer)
 
-Run on 2026-12-20, 19:20–19:41 Cairo time, with the blinded participant packet
+Run on 2026-12-20, about 19:15–19:41 Cairo time, with the blinded participant packet
 (`manual_procurement_baseline_packet.md`). Each case was timed separately with a phone stopwatch (lap per case);
 the lap screenshot is the source of the times below. Decisions were written down before any correctness review.
 

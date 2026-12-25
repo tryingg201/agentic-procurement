@@ -38,7 +38,8 @@ from monitoring.drift import psi
 from simulator.scripted_procurement import ScriptedProcurementModel
 
 MIGRATIONS = ["data/procurement/001_schema.sql", "data/procurement/002_seed.sql",
-              "data/compliance/003_compliance_schema.sql", "data/compliance/004_compliance_seed.sql"]
+              "data/compliance/003_compliance_schema.sql", "data/compliance/004_compliance_seed.sql",
+              "data/compliance/005_user_memory.sql"]
 AS_OF = date(2026, 12, 18)
 CATALOG = {"bank-demo": {"laptop": (2900000, 1, 8), "server": (18000000, 1, 2), "firewall": (9500000, 1, 3)},
            "tech-demo": {"laptop": (2500000, 1, 6), "monitor": (620000, 1, 15), "switch": (3500000, 1, 3)}}

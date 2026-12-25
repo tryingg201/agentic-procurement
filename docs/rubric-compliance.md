@@ -7,7 +7,7 @@ Status: ✅ built and verified here · 🔑 built, needs a live-LLM run (API key
 | **C3 UX** | Streamlit UI: autonomy levels, confidence with reasons, plain-language failures, approval inbox, audit tab (`docs/c3-ui-and-user-testing.md`); headless UI test | ✅ UI · one assisted developer pilot (SUS 67.5) plus a five-participant qualitative follow-up; individual follow-up timing/SUS data not collected |
 | **C4 Tools** | 5 typed tools, structured errors, timeouts, bounded retries (`app/compliance/tools.py`); second MCP server (`app/compliance/mcp_server.py`); evals pass over MCP | ✅ |
 | **C5 Orchestration** | LangGraph supervisor graph with human interrupt; step/tool/context limits, recursion limit, loop guards (`docs/c5-c8-orchestration.md`) | ✅ |
-| **C6 Memory/retrieval** | 30 labelled queries, recall@1/3/5 + MRR for 3 retrievers (`evals/runner/retrieval_eval.py`); cited policy IDs verified; approval expiry policy 48/72 h | retrieval verified; user-history write/expiry not verified |
+| **C6 Memory/retrieval** | 30 labelled queries, recall@1/3/5 + MRR for 3 retrievers (`evals/runner/retrieval_eval.py`); cited policy IDs verified; user memory with backend-only write policy, 90-day expiry + purge, 50-entry cap, per-user RLS, erasure (`docs/c6-memory.md`, `tests/compliance/test_memory.py`) | retrieval verified; user memory verified by tests |
 | **C7 Learning** | Exemplars before/after on held-out (25 runs each): success 1.00 → 0.96, precision 0.96 → 0.76; rejected (`docs/results-live.md`) | ✅ |
 | **C8 Multi-agent** | Two agents + typed contract; Postgres-persisted shared state (LangGraph PostgresSaver); single- vs multi-agent ablation on 14 e2e cases (`evals/runner/ablation.py`) | scripted 14/14 each; live pilot 1/1 each; full repeated live evaluation pending |
 | **C2 Design (shared)** | qwen3.5:4b vs qwen3:8b on 100 runs each: quality, latency, tokens (`docs/results-live.md`) | ✅ |
@@ -90,7 +90,7 @@ before any tool or LLM invocation.
 ### Remaining verification and limitations
 
 - C3: one assisted developer pilot (SUS 67.5) plus a five-participant qualitative follow-up. Participants gave positive feedback and reported needing a second use to become familiar with the workflow; individual timing/SUS data were not collected for the follow-up.
-- C6: confirm user-history memory write and expiry evidence.
+- C6: user memory write/expiry/isolation implemented and tested (`docs/c6-memory.md`); live-model use not yet measured.
 - C8: live pilot verified for E2E-001, one trial per architecture; full repeated live evaluation outstanding. See [pilot and RCA](c8-live-pilot-and-rca.md).
 - C9: judge agreement covers 15 of 20 human-reviewed cases.
 - C10: final simulation uses scripted rather than live models.

@@ -55,7 +55,7 @@ def reset(req_id):
 
 def run_multi(case, factory, tally):
     req = PurchaseRequest.model_validate(case["request"])
-    g = build_graph(lambda a: Counting(factory(a), tally), checkpointer=MemorySaver())
+    g = build_graph(lambda a: Counting(factory(a), tally), checkpointer=MemorySaver(), memory=False)  # comparable with single agent
     s = start(g, req, conversation=case["conversation"], as_of=date.fromisoformat(case["as_of"]), autonomy="assisted")
     comp = s.get("compliance") or {}
     roles = sorted((comp.get("decision") or {}).get("required_approval_roles", []))
