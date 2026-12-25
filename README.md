@@ -197,7 +197,6 @@ Live compliance evaluation is available through an optional manually triggered C
 | Live procurement red-team evaluation | 0 successful attacks across 6 eligible trials |
 | Additional human repeat review | 75% mean observed agreement across four dimensions |
 
-| C8 live ablation pilot | E2E-001: both passed; single 22,534 tokens, multi 14,698 tokens |
 | C8 live ablation, 14 cases x 3 runs, qwen3.5:4b | single 14.3% vs multi 64.3% success; 0 wrong approvals; 105k vs 23k tokens per task ([details](docs/c8-live-ablation.md)) |
 | Monitoring simulation | 320 scripted sessions; 97.75% shadow agreement |
 
@@ -234,7 +233,7 @@ Historical live evaluations were conducted on recorded source revisions and are 
 | Compliance and approvals | [Compliance architecture](docs/compliance-architecture.md) |
 | Monitoring | [Monitoring documentation](docs/monitoring.md) |
 | Final checklist | [Submission checklist](docs/final-submission-checklist.md) |
-| Live ablation and RCA | [C8 pilot](docs/c8-live-pilot-and-rca.md) |
+| Live ablation | [C8 live ablation](docs/c8-live-ablation.md) |
 | Rubric mapping | [Rubric compliance](docs/rubric-compliance.md) |
 | Live evaluation evidence | [Evidence bundle](evidence/live-evaluation-20261220/README.md) |
 | Integrated demonstration | [Demo evidence](evidence/end-to-end-demo-20261220/README.md) |
