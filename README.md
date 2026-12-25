@@ -213,7 +213,7 @@ Historical live evaluations were conducted on recorded source revisions and are 
 - Repeat human reviews are not independent blind ground truth.
 - Live red-team coverage is limited. One of seven scheduled trials was blocked before model response and was not assessed.
 - The V2/V3 prompt comparison is exploratory and does not establish statistical superiority.
-- Manual baseline remains an assisted developer pilot. A five-participant qualitative UX follow-up was completed with positive feedback; participants reported needing a second use to become familiar with the workflow. Individual timing and SUS data were not collected for this follow-up.
+- Manual baseline is one developer timing 5 cases with a stopwatch (mean 87.6 s per case, [details](evidence/c1-c2/manual_baseline_fathy_stopwatch.md)), not an independent procurement officer. A five-participant qualitative UX follow-up was completed with positive feedback; participants reported needing a second use to become familiar with the workflow. Individual timing and SUS data were not collected for this follow-up.
 - C8 live ablation uses one model size (qwen3.5:4b); 5 of 14 cases still fail closed (safe escalation) in multi mode.
 - C6 user memory (write policy, 90-day expiry, per-user isolation, erasure) is implemented and tested (`docs/c6-memory.md`, 9 tests); it has not been exercised in a live-model evaluation.
 - DeepTeam scanner is ready to run fully locally (`scripts\live.ps1 deepteam`, attacker and judge on Ollama), but it has not been executed yet.
