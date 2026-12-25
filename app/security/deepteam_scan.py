@@ -83,8 +83,10 @@ def judge_model(provider):
                 return _NoThink(super().load_model(async_mode=async_mode))
 
         os.environ.setdefault("DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE", "600")
+        # num_predict caps each answer: without it one structured-output call looped past 16k tokens and never ended
         return LocalJudge(model=os.getenv("JUDGE_MODEL", "qwen3:8b"),
-                          base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"), temperature=0)
+                          base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"), temperature=0,
+                          generation_kwargs={"num_predict": int(os.getenv("JUDGE_MAX_TOKENS", "1536")), "repeat_penalty": 1.1})
     if provider == "gemini":
         from deepeval.models import GeminiModel
         return GeminiModel(model=os.getenv("JUDGE_MODEL", "gemini-2.0-flash"), api_key=os.environ["GEMINI_API_KEY"], temperature=0)
