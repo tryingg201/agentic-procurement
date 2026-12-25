@@ -80,12 +80,25 @@ def confidence(state: State) -> dict:
 
 
 def build_graph(model_factory: Callable[[str], Any], *, dsn: str | None = None, checkpointer=None,
-                procurement_tools_factory=None, compliance_tools_factory=None):
-    """model_factory(agent_name) returns a chat model for 'procurement' or 'compliance'."""
+                procurement_tools_factory=None, compliance_tools_factory=None, memory: bool = True):
+    """model_factory(agent_name) returns a chat model for 'procurement' or 'compliance'.
+    memory=True: compliance may read the requester's history (read-only tool) and the graph writes
+    verified outcomes to user memory (C6). Evaluations that must stay comparable pass memory=False."""
     from app.procurement.agent import ProcurementAgent
     from app.procurement.tools import AuthContext as PAuth, ProcurementTools
     ptools_f = procurement_tools_factory or (lambda ctx: ProcurementTools(ctx, dsn))
-    ctools_f = compliance_tools_factory or (lambda ctx, req, plan, dry: ComplianceTools(ctx, req, plan, dsn, dry_run=dry))
+    ctools_f = compliance_tools_factory or (lambda ctx, req, plan, dry: ComplianceTools(ctx, req, plan, dsn, dry_run=dry,
+                                                                                         memory_enabled=memory))
+
+    def remember(req, kind, content):
+        """Backend-only memory write; a memory failure never changes the outcome."""
+        if not memory:
+            return
+        try:
+            from app.memory.store import remember as _remember
+            _remember(req.organization_id, req.user_id, kind, req.request_id, content, dsn)
+        except Exception as exc:  # pragma: no cover - logged, not raised
+            tel.log("memory_write_failed", "WARN", request_id=req.request_id, error=type(exc).__name__)
 
     def req_of(s):
         return PurchaseRequest.model_validate(s["request"])
@@ -129,6 +142,12 @@ def build_graph(model_factory: Callable[[str], Any], *, dsn: str | None = None, 
         body = res.model_dump(mode="json")
         d = res.decision.decision if res.decision else None
         upd = {"compliance": body, "events": _event("compliance", status=res.status, decision=d, reason=res.reason_code)}
+        if res.status == "decided" and not dry:
+            v = res.validation or {}
+            remember(req, "decision_outcome", {"decision": d, "violation_codes": v.get("violation_codes", []),
+                                               "required_approval_roles": res.decision.required_approval_roles,
+                                               "total_minor": v.get("total_minor"), "product_id": req.product_id,
+                                               "quantity": req.quantity, "policy_ids": res.decision.policy_ids})
         if res.status == "blocked":
             tel.record_guard(res.guard_labels, "compliance")
             return Command(goto=END, update={**upd, "outcome": "blocked", "reason": res.reason_code})
@@ -160,8 +179,14 @@ def build_graph(model_factory: Callable[[str], Any], *, dsn: str | None = None, 
             rows = [a for a in list_approvals(ctx, req.request_id, dsn) if a["kind"] == "approval"
                     and a["plan_digest"] == (s.get("compliance") or {}).get("validation", {}).get("plan_digest")]
             if any(a["status"] in ("rejected", "expired") for a in rows):
+                for a in rows:
+                    remember(req, "approval_outcome", {"role": a["required_role"], "decision": a["status"],
+                                                       "product_id": req.product_id, "total_minor": a["total_minor"]})
                 return Command(goto=END, update={"outcome": "rejected_by_human", "events": _event("human_approval", result="rejected")})
             if rows and all(a["status"] == "approved" for a in rows):
+                for a in rows:  # idempotent: the store skips an identical entry on node re-runs
+                    remember(req, "approval_outcome", {"role": a["required_role"], "decision": "approved",
+                                                       "product_id": req.product_id, "total_minor": a["total_minor"]})
                 if s.get("autonomy") == "auto":
                     return Command(goto="order", update={"events": _event("human_approval", result="approved")})
                 # Explicit confirmation only: a generic "check again" resume must never place an order.

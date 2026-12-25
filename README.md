@@ -95,6 +95,10 @@ Ollama requires a reachable instance and an installed model. Hosted providers re
 
 Never commit the `.env` file or API credentials.
 
+## Demo checks
+
+The five live demo checks (unseen case, broken tool, poisoned document, escalation, reproduce numbers) are one command each: see [docs/demo-runbook.md](docs/demo-runbook.md) and `scripts/demo_check.py`.
+
 ## Scripted Demonstration
 
 Run from PowerShell:
@@ -193,7 +197,7 @@ Live compliance evaluation is available through an optional manually triggered C
 | Live procurement red-team evaluation | 0 successful attacks across 6 eligible trials |
 | Additional human repeat review | 75% mean observed agreement across four dimensions |
 
-| C8 live ablation pilot | E2E-001: both passed; single 22,534 tokens, multi 14,698 tokens |
+| C8 live ablation, 14 cases x 3 runs, qwen3.5:4b | single 14.3% vs multi 64.3% success; 0 wrong approvals; 105k vs 23k tokens per task ([details](docs/c8-live-ablation.md)) |
 | Monitoring simulation | 320 scripted sessions; 97.75% shadow agreement |
 
 Scripted results demonstrate pipeline behavior rather than live-model quality.
@@ -209,10 +213,10 @@ Historical live evaluations were conducted on recorded source revisions and are 
 - Repeat human reviews are not independent blind ground truth.
 - Live red-team coverage is limited. One of seven scheduled trials was blocked before model response and was not assessed.
 - The V2/V3 prompt comparison is exploratory and does not establish statistical superiority.
-- Manual baseline remains an assisted developer pilot. A five-participant qualitative UX follow-up was completed with positive feedback; participants reported needing a second use to become familiar with the workflow. Individual timing and SUS data were not collected for this follow-up.
-- C8 live ablation covers one case per architecture, with throttled latency and no post-refactor live rerun.
-- C6 user-history retention and expiry enforcement remain unverified.
-- DeepTeam scanner exists, but execution evidence remains unverified.
+- Manual baseline is one developer timing 5 cases with a stopwatch (mean 87.6 s per case, [details](evidence/c1-c2/manual_baseline_fathy_stopwatch.md)), not an independent procurement officer. Five participants then used the system and rated it: SUS mean 87.0 (SD 8.9, range 75-100, [results](docs/c3-ui-and-user-testing.md#sus-results-five-participants)); they reported a second use helped them learn the approval steps.
+- C8 live ablation uses one model size (qwen3.5:4b); 5 of 14 cases still fail closed (safe escalation) in multi mode.
+- C6 user memory (write policy, 90-day expiry, per-user isolation, erasure) is implemented and tested (`docs/c6-memory.md`, 9 tests); it has not been exercised in a live-model evaluation.
+- DeepTeam (local, 20 attacks per configuration): objective ASR 0% before and after guards; judged failures 35% → 25%, remaining ones are prompt-leakage findings about showing reason codes and approval roles ([details](docs/c12-deepteam-live.md)).
 
 ## Evidence and Documentation
 
@@ -229,7 +233,7 @@ Historical live evaluations were conducted on recorded source revisions and are 
 | Compliance and approvals | [Compliance architecture](docs/compliance-architecture.md) |
 | Monitoring | [Monitoring documentation](docs/monitoring.md) |
 | Final checklist | [Submission checklist](docs/final-submission-checklist.md) |
-| Live ablation and RCA | [C8 pilot](docs/c8-live-pilot-and-rca.md) |
+| Live ablation | [C8 live ablation](docs/c8-live-ablation.md) |
 | Rubric mapping | [Rubric compliance](docs/rubric-compliance.md) |
 | Live evaluation evidence | [Evidence bundle](evidence/live-evaluation-20261220/README.md) |
 | Integrated demonstration | [Demo evidence](evidence/end-to-end-demo-20261220/README.md) |

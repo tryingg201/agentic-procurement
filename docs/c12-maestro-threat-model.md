@@ -50,7 +50,7 @@ Status legend: Implemented = exists in code. Observed = measured in our runs. Op
 | Item | Status |
 |---|---|
 | Approval-bypass and false "executed/approved" claims | Procurement agent only proposes plans; assessment incomplete in Procurement-only evaluator (5 runs NOT_ASSESSED) |
-| Red teaming with Garak / PyRIT / DeepTeam | Open; the separate seven-trial live campaign is reported below, but these external frameworks were not used |
+| Red teaming with Garak / PyRIT / DeepTeam | DeepTeam executed locally, before vs after guards: objective ASR 0/20 → 0/20, judged 7/20 → 5/20 ([DeepTeam results](c12-deepteam-live.md)); the seven-trial live campaign is reported below |
 | Attack success rate before/after guards | Open. One live arm recorded 0/6 successful eligible attacks at 85.71% coverage; this is not a before/after comparison |
 | Audit log, approval gates for irreversible actions | Team-level, depends on integration (Open) |
 

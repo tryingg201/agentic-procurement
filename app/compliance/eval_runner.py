@@ -98,6 +98,7 @@ def main(argv=None):
     ap.add_argument("--model", choices=["scripted", "live", "gullible"], default="scripted")
     ap.add_argument("--split", choices=["development", "held_out", "all"], default="development")
     ap.add_argument("--cases", nargs="*")
+    ap.add_argument("--dataset", default=str(DATASET), help="JSONL case file (default: the repo eval set)")
     ap.add_argument("--runs", type=int, default=5)
     ap.add_argument("--prompt-version", choices=sorted(PROMPTS), default="compliance-v1")
     ap.add_argument("--transport", choices=["direct", "mcp"], default="direct")
@@ -109,7 +110,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.runs < 1:
         ap.error("--runs must be positive")
-    raw = DATASET.read_text(encoding="utf-8")
+    raw = Path(args.dataset).read_text(encoding="utf-8")
     cases = [json.loads(l) for l in raw.splitlines() if l.strip()]
     if args.cases:
         cases = [c for c in cases if c["id"] in set(args.cases)]

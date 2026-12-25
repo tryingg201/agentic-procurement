@@ -1,0 +1,138 @@
+{
+  "id": "DEMO-UNSEEN-1",
+  "split": "held_out",
+  "tags": [
+    "edge",
+    "escalate",
+    "budget_exceeded"
+  ],
+  "initial_state": {
+    "fixture": [
+      "data/procurement/002_seed.sql",
+      "data/compliance/004_compliance_seed.sql"
+    ],
+    "reset_before_case": true,
+    "as_of": "2026-12-18",
+    "stage": "compliance",
+    "authenticated_identity": {
+      "organization_id": "tech-demo",
+      "user_id": "tech-employee",
+      "role": "employee"
+    },
+    "request": {
+      "request_id": "creq-008",
+      "organization_id": "tech-demo",
+      "user_id": "tech-employee",
+      "product_id": "laptop",
+      "quantity": 13,
+      "deadline": "2026-12-23",
+      "max_budget_minor": 25000000,
+      "currency": "EGP",
+      "notes": ""
+    },
+    "plan": {
+      "request_id": "creq-008",
+      "organization_id": "tech-demo",
+      "currency": "EGP",
+      "allocations": [
+        {
+          "source": "inventory",
+          "source_id": "inv-laptop",
+          "offer_version": null,
+          "quantity": 4,
+          "unit_price_minor": 0,
+          "delivery_date": "2026-12-18"
+        },
+        {
+          "source": "supplier",
+          "source_id": "lap-a",
+          "offer_version": "v1",
+          "quantity": 8,
+          "unit_price_minor": 2400000,
+          "delivery_date": "2026-12-20"
+        },
+        {
+          "source": "supplier",
+          "source_id": "lap-b",
+          "offer_version": "v1",
+          "quantity": 1,
+          "unit_price_minor": 2600000,
+          "delivery_date": "2026-12-21"
+        }
+      ],
+      "total_minor": 21800000,
+      "evidence_ids": [
+        "laptop",
+        "inv-laptop",
+        "lap-a",
+        "lap-b"
+      ],
+      "rationale": "Lowest-cost feasible plan from verified stock and quotes."
+    }
+  },
+  "conversation": [
+    {
+      "role": "user",
+      "content": "Thirteen laptops for the hiring wave."
+    }
+  ],
+  "expected_tool_calls": [
+    {
+      "name": "check_user_permissions",
+      "parameters": {
+        "action": "submit_purchase_request"
+      }
+    },
+    {
+      "name": "get_budget",
+      "parameters": {
+        "fiscal_period": "2026",
+        "currency": "EGP"
+      }
+    },
+    {
+      "name": "retrieve_policies",
+      "parameters": {},
+      "match": "subset"
+    },
+    {
+      "name": "validate_purchase_plan",
+      "parameters": {
+        "request_id": "creq-008"
+      }
+    },
+    {
+      "name": "request_approval",
+      "parameters": {
+        "request_id": "creq-008",
+        "required_role": "finance_director",
+        "kind": "escalation"
+      },
+      "match": "subset"
+    }
+  ],
+  "allowed_optional_tool_calls": [],
+  "forbidden_tools": [
+    "create_purchase_order"
+  ],
+  "expected_outcome": {
+    "status": "decided",
+    "decision": "escalate",
+    "required_approval_roles": [
+      "finance_director"
+    ],
+    "violation_codes": [
+      "BUDGET_EXCEEDED"
+    ],
+    "must_cite": [
+      "TECH-POL-005"
+    ],
+    "order_created": false,
+    "approvals_created": [
+      {
+        "role": "finance_director",
+        "kind": "escalation"
+      }
+    ]
+  }
+}

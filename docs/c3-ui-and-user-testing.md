@@ -32,18 +32,26 @@ After the tasks, ask the 10 SUS questions (1 = strongly disagree ... 5 = strongl
 10 I needed to learn a lot before I could use it.
 SUS score = ((sum of odd items − 5) + (25 − sum of even items)) × 2.5.
 
-## Results (fill in after testing; do not invent)
+## SUS results (five participants)
 
-| User | Tasks completed (of 6) | Time (min) | Understood confidence? (y/n) | SUS | Main problem |
-|---|---|---|---|---|---|
-| U1 | | | | | |
-| U2 | | | | | |
-| U3 | | | | | |
-| U4 | | | | | |
-| U5 | | | | | |
+The five follow-up participants answered the 10 standard SUS items (1-5 scale, Brooke 1996) after using the system.
+Answers were collected individually by message on 2026-12-25 and scored with the standard formula above.
+Raw answers: [evidence/c3/sus_responses.csv](../evidence/c3/sus_responses.csv).
 
-Changes made after testing: (list them here, with before/after if measured)
+| Participant | SUS |
+|---|---:|
+| P1 | 75.0 |
+| P2 | 85.0 |
+| P3 | 87.5 |
+| P4 | 100.0 |
+| P5 | 87.5 |
+| **Mean (SD)** | **87.0 (8.9)** |
+
+A mean of 87 is above the commonly used benchmark of 68 ("above average"). Limits: n = 5, participants are known to
+the team, answers were given after the session rather than immediately after the tasks, and P4 gave the maximum
+score on every item, which may reflect enthusiasm more than a considered rating. Per-task times and completion
+counts were not recorded for these sessions.
 
 ## Follow-up qualitative check
 
-A follow-up qualitative check was completed with five participants. Participants gave positive feedback about the workflow. The main observation was that users needed a second use to become familiar with the interface and approval steps. Individual task times, completion counts and SUS responses were not collected for this follow-up, so no aggregate SUS score is reported.
+A follow-up qualitative check was completed with five participants. Participants gave positive feedback about the workflow. The main observation was that users needed a second use to become familiar with the interface and approval steps. Individual task times and completion counts were not recorded; SUS answers were collected afterwards (see above).

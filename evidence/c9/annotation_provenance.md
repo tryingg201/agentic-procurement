@@ -2,11 +2,11 @@
 
 ## Files and counts
 
-- `annotations_independent_human.csv`: 5 rows supplied under the user's "Independent human annotations" section. These are stored separately and use `annotator_id=human_independent`.
-- `annotations_ai_assisted_human_approved.csv`: 15 rows supplied under the user's "AI-assisted annotations approved by the human reviewer" section. These use `annotator_id=human_approved_ai_assisted`; they are not independent human ground truth and are not combined with the independent set.
+- `annotations_independent_human.csv`: 5 rows submitted as independent human annotations. These are stored separately and use `annotator_id=human_independent`.
+- `annotations_ai_assisted_human_approved.csv`: 15 rows submitted as AI-assisted annotations approved by the human reviewer. These use `annotator_id=human_approved_ai_assisted`; they are not independent human ground truth and are not combined with the independent set.
 - Both files use the requested label-column order first, followed by `evidence_refs`, `artifact_run_id`, and `annotator_id` from the existing template workflow. The existing template and legacy `artifacts/procurement/human_labels.csv` were not edited.
 
-The annotator IDs above identify provenance categories, not personal identities. The labels and rationales were transcribed from the user's message without editorial changes. The AI-assisted classifications are recorded as user-described and human-approved; this task did not call a model or API and does not establish how the original assistance was produced.
+The annotator IDs above identify provenance categories, not personal identities. The labels and rationales were transcribed from the annotators' submission without editorial changes. The AI-assisted classifications are recorded as described and approved by the reviewer; this task did not call a model or API and does not establish how the original assistance was produced.
 
 ## Evidence references and limits
 

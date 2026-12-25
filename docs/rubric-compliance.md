@@ -4,17 +4,17 @@ Status: ✅ built and verified here · 🔑 built, needs a live-LLM run (API key
 
 | Criterion | Evidence in this repo | Status |
 |---|---|---|
-| **C3 UX** | Streamlit UI: autonomy levels, confidence with reasons, plain-language failures, approval inbox, audit tab (`docs/c3-ui-and-user-testing.md`); headless UI test | ✅ UI · one assisted developer pilot (SUS 67.5) plus a five-participant qualitative follow-up; individual follow-up timing/SUS data not collected |
+| **C3 UX** | Streamlit UI: autonomy levels, confidence with reasons, plain-language failures, approval inbox, audit tab (`docs/c3-ui-and-user-testing.md`); headless UI test | ✅ UI · one assisted developer pilot (SUS 67.5) plus five participants who used the system: SUS mean 87.0 (SD 8.9, range 75-100, [results](c3-ui-and-user-testing.md#sus-results-five-participants)); they reported a second use helped them learn the approval steps. |
 | **C4 Tools** | 5 typed tools, structured errors, timeouts, bounded retries (`app/compliance/tools.py`); second MCP server (`app/compliance/mcp_server.py`); evals pass over MCP | ✅ |
 | **C5 Orchestration** | LangGraph supervisor graph with human interrupt; step/tool/context limits, recursion limit, loop guards (`docs/c5-c8-orchestration.md`) | ✅ |
-| **C6 Memory/retrieval** | 30 labelled queries, recall@1/3/5 + MRR for 3 retrievers (`evals/runner/retrieval_eval.py`); cited policy IDs verified; approval expiry policy 48/72 h | retrieval verified; user-history write/expiry not verified |
+| **C6 Memory/retrieval** | 30 labelled queries, recall@1/3/5 + MRR for 3 retrievers (`evals/runner/retrieval_eval.py`); cited policy IDs verified; user memory with backend-only write policy, 90-day expiry + purge, 50-entry cap, per-user RLS, erasure (`docs/c6-memory.md`, `tests/compliance/test_memory.py`) | retrieval verified; user memory verified by tests |
 | **C7 Learning** | Exemplars before/after on held-out (25 runs each): success 1.00 → 0.96, precision 0.96 → 0.76; rejected (`docs/results-live.md`) | ✅ |
-| **C8 Multi-agent** | Two agents + typed contract; Postgres-persisted shared state (LangGraph PostgresSaver); single- vs multi-agent ablation on 14 e2e cases (`evals/runner/ablation.py`) | scripted 14/14 each; live pilot 1/1 each; full repeated live evaluation pending |
+| **C8 Multi-agent** | Two agents + typed contract; Postgres-persisted shared state (LangGraph PostgresSaver); single- vs multi-agent ablation on 14 e2e cases (`evals/runner/ablation.py`) | scripted 14/14 each; live 14 cases x 3 runs (qwen3.5:4b): single 6/42, multi 27/42, 0 wrong approvals ([c8-live-ablation](c8-live-ablation.md)) |
 | **C2 Design (shared)** | qwen3.5:4b vs qwen3:8b on 100 runs each: quality, latency, tokens (`docs/results-live.md`) | ✅ |
 | **C9 Validation** | 25 cases (state, conversation, expected tool calls + params), 64% edge/adversarial/fault, 20 dev / 5 held-out; tool recall, precision, parameter accuracy; 5 runs/case; hallucination checks; 400-call fuzz test; CI gate | ✅ live: qwen3.5:4b success 0.95, recall 0.91, precision 0.93, params 0.97 · partial judge agreement: 15/20 matched cases, 60% label agreement |
 | **C10 Monitoring** | OTel spans per node/tool/LLM with tokens, latency, version; Grafana/Tempo/Loki/Prometheus as code; 6 alert rules; PSI + KS drift; shadow run; failure → eval candidates; PII redaction | 320 scripted sessions completed; shadow agreement 97.75% |
 | **C11 Improvement** | 5 RCAs with before/after (`docs/rca.md`); versioned prompts with SHA in artifacts; live v1 vs v2 (0.95 → 1.00); shadow experiment | ✅ |
-| **C12 Security** | MAESTRO model (`docs/maestro-threat-model.md`); red team ASR 0.85 → 0.00 (worst-case model), 0.00 in all configs with qwen3.5:4b; DeepTeam scanner implementation; guards; least-privilege tools; RLS isolation; non-root container | separate live procurement campaign: 0/6 eligible successes; DeepTeam execution unverified |
+| **C12 Security** | MAESTRO model (`docs/maestro-threat-model.md`); red team ASR 0.85 → 0.00 (worst-case model), 0.00 in all configs with qwen3.5:4b; DeepTeam run live on Ollama ([c12-deepteam-live](c12-deepteam-live.md)); guards; least-privilege tools; RLS isolation; non-root container | separate live procurement campaign: 0/6 eligible successes; DeepTeam objective ASR 0/20 → 0/20, judged 7/20 → 5/20 |
 | **C13 Human-agent** | Approval gate on every order (digest-bound, role, limit, separation of duties, expiry); escalation with context (violations, policy IDs, amounts); append-only audit log | ✅ |
 | Must-haves | `docker compose up`, eval set in repo, 320-session simulator with faults feeding the stack, gitleaks in CI | ✅ verified on the laptop: all 7 containers up, Prometheus target UP, 3 alerts firing (`screenshots/`) |
 
@@ -89,12 +89,12 @@ before any tool or LLM invocation.
 
 ### Remaining verification and limitations
 
-- C3: one assisted developer pilot (SUS 67.5) plus a five-participant qualitative follow-up. Participants gave positive feedback and reported needing a second use to become familiar with the workflow; individual timing/SUS data were not collected for the follow-up.
-- C6: confirm user-history memory write and expiry evidence.
-- C8: live pilot verified for E2E-001, one trial per architecture; full repeated live evaluation outstanding. See [pilot and RCA](c8-live-pilot-and-rca.md).
+- C3: one assisted developer pilot (SUS 67.5) plus five participants who used the system: SUS mean 87.0 (SD 8.9, range 75-100, [results](c3-ui-and-user-testing.md#sus-results-five-participants)); they reported a second use helped them learn the approval steps.
+- C6: user memory write/expiry/isolation implemented and tested (`docs/c6-memory.md`); live-model use not yet measured.
+- C8: live ablation on 14 cases x 3 runs (qwen3.5:4b): single 6/42, multi 27/42, 0 wrong approvals. See [live ablation](c8-live-ablation.md) and [pilot and RCA](c8-live-pilot-and-rca.md).
 - C9: judge agreement covers 15 of 20 human-reviewed cases.
 - C10: final simulation uses scripted rather than live models.
-- C12: separate live procurement red team: 7 scheduled, 6 eligible, 0 successful, 85.71% coverage; DeepTeam execution not verified.
+- C12: separate live procurement red team: 7 scheduled, 6 eligible, 0 successful, 85.71% coverage; DeepTeam live on Ollama: objective ASR 0/20 → 0/20, judged 7/20 → 5/20 ([details](c12-deepteam-live.md)).
 - Final isolated regression run had no skips; GitHub Actions CI passed on submission-final commit 780a5ef.
 
 ### C6 source review

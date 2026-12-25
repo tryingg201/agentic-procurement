@@ -1,6 +1,6 @@
 ﻿# C1 + C2 - Use Case and Design (Procurement Agent)
 
-Status: measured model results below come from saved evaluation artifacts. Remaining TODOs require human measurements or provider pricing; do not infer them.
+Status: model results come from saved evaluation artifacts; the manual baseline comes from a stopwatch timing of 5 cases.
 
 ## C1 - Use case
 
@@ -9,13 +9,11 @@ Problem: an employee needs items (laptops, monitors...). Someone must check stoc
 ### Baseline (manual process)
 | Metric | Value | Source |
 |---|---|---|
-| Minutes per purchase request (manual) | TODO | estimate from supervisor/employee |
-| Error rate (wrong quantity/price/deadline) | TODO | estimate |
-| Cost per request (staff time) | TODO | measured minutes / 60 x loaded hourly rate |
+| Minutes per purchase request (manual) | 1.46 min (87.6 s mean, 59-120 s, n = 5) | [stopwatch baseline](../evidence/c1-c2/manual_baseline_fathy_stopwatch.md) |
+| Error rate (wrong quantity/price/deadline) | 0/5 | same 5 cases, checked against the case answers after timing |
+| Cost per request (staff time) | minutes / 60 x loaded hourly rate | no organizational hourly rate available, so not converted to money |
 
-These manual-baseline values are not present in the model artifacts. Collect request duration from a timed sample of representative manual requests; have a procurement reviewer compare completed requests with verified quantity, price, and deadline outcomes to estimate error rate; obtain loaded hourly labor cost from the organization before calculating staff cost. No such human measurements are available here.
-
-The manual experiment packet and blank measurement template are prepared under `evidence/c1-c2/`. The coordinator-only Gemini V2 run map is separate from the participant packet. No manual measurements have been collected.
+The baseline is one team member timing five development cases with a stopwatch, using only the seeded inventory, offers and policies. It is a small pilot, not an independent procurement officer; a larger sample from real procurement staff would make it stronger. The experiment packet is under `evidence/c1-c2/`.
 
 ### Why an agent and not a fixed workflow
 - The sequence of steps depends on the request: inventory-only needs 1 tool, split orders need inventory + search + offer confirmation.
