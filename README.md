@@ -95,6 +95,10 @@ Ollama requires a reachable instance and an installed model. Hosted providers re
 
 Never commit the `.env` file or API credentials.
 
+## Demo checks
+
+The five live demo checks (unseen case, broken tool, poisoned document, escalation, reproduce numbers) are one command each: see [docs/demo-runbook.md](docs/demo-runbook.md) and `scripts/demo_check.py`.
+
 ## Scripted Demonstration
 
 Run from PowerShell:

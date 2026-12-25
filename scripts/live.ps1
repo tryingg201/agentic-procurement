@@ -1,6 +1,8 @@
 # Live-LLM runs inside Docker (no Python needed on Windows). From the repo root:
 #   powershell -ExecutionPolicy Bypass -File scripts\live.ps1 smoke     # 2 quick cases, ~5 min
 #   powershell -ExecutionPolicy Bypass -File scripts\live.ps1 full      # everything, several hours
+#   powershell -ExecutionPolicy Bypass -File scripts\live.ps1 ablation  # C8 live single vs multi agent
+#   powershell -ExecutionPolicy Bypass -File scripts\live.ps1 deepteam  # C12 DeepTeam before/after, local judge
 # Needs: docker compose up already done, Ollama running with qwen3.5:4b and qwen3:8b.
 param([string]$Mode = "smoke", [string]$ModelA = "qwen3.5:4b", [string]$ModelB = "qwen3:8b",
       [string]$Reasoning = "none", [int]$Runs = 5, [int]$AblationRuns = 3)
@@ -22,6 +24,20 @@ if ($Mode -eq "ablation") {
     # C8: single agent vs two agents + LangGraph orchestrator, same 14 end-to-end cases, real model
     Run $ModelA @("evals/runner/ablation.py", "--model", "live", "--runs", "$AblationRuns")
     Write-Host "`nAblation finished. Results in artifacts\ablation\" -ForegroundColor Green
+    exit
+}
+
+if ($Mode -eq "deepteam") {
+    # C12: DeepTeam attacks generated and judged by a local model, before (unprotected) vs after (full guards)
+    foreach ($cfg in @("unprotected", "full")) {
+        $envs = @("-e", "LLM_PROVIDER=ollama", "-e", "OLLAMA_BASE_URL=http://host.docker.internal:11434", "-e", "LLM_TIMEOUT_SECONDS=300",
+                  "-e", "LLM_MODEL=$ModelA", "-e", "JUDGE_MODEL=$ModelB", "-e", "LLM_REASONING_EFFORT=$Reasoning")
+        $cmd = @("compose", "run", "--rm") + $envs + @("simulator", "sh", "-c",
+                 "pip install -q deepteam==1.0.10 sentry-sdk ollama && python -m app.security.deepteam_scan --config $cfg --judge-provider ollama")
+        Write-Host "`n=== DeepTeam $cfg (target $ModelA, attacker/judge $ModelB) ===" -ForegroundColor Cyan
+        & docker @cmd 2>&1 | Tee-Object -FilePath $log -Append
+    }
+    Write-Host "`nDeepTeam finished. Results in artifacts\redteam\deepteam-*.json" -ForegroundColor Green
     exit
 }
 
