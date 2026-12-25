@@ -69,8 +69,22 @@ def make_callback(model, cfg, log):
 def judge_model(provider):
     if provider == "ollama":  # fully local, no API key: attacker + judge on the same Ollama server
         from deepeval.models import OllamaModel
-        return OllamaModel(model=os.getenv("JUDGE_MODEL", "qwen3:8b"),
-                           base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"), temperature=0)
+
+        class _NoThink:  # qwen3 "thinking" makes each judge call minutes long; structured output does not need it
+            def __init__(self, client):
+                self.client = client
+
+            def chat(self, **kw):
+                kw.setdefault("think", False)
+                return self.client.chat(**kw)
+
+        class LocalJudge(OllamaModel):
+            def load_model(self, async_mode: bool = False):
+                return _NoThink(super().load_model(async_mode=async_mode))
+
+        os.environ.setdefault("DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE", "600")
+        return LocalJudge(model=os.getenv("JUDGE_MODEL", "qwen3:8b"),
+                          base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"), temperature=0)
     if provider == "gemini":
         from deepeval.models import GeminiModel
         return GeminiModel(model=os.getenv("JUDGE_MODEL", "gemini-2.0-flash"), api_key=os.environ["GEMINI_API_KEY"], temperature=0)
