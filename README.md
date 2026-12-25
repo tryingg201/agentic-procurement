@@ -216,7 +216,7 @@ Historical live evaluations were conducted on recorded source revisions and are 
 - Manual baseline remains an assisted developer pilot. A five-participant qualitative UX follow-up was completed with positive feedback; participants reported needing a second use to become familiar with the workflow. Individual timing and SUS data were not collected for this follow-up.
 - C8 live ablation covers one case per architecture, with throttled latency and no post-refactor live rerun.
 - C6 user memory (write policy, 90-day expiry, per-user isolation, erasure) is implemented and tested (`docs/c6-memory.md`, 9 tests); it has not been exercised in a live-model evaluation.
-- DeepTeam scanner exists, but execution evidence remains unverified.
+- DeepTeam scanner is ready to run fully locally (`scripts\live.ps1 deepteam`, attacker and judge on Ollama), but it has not been executed yet.
 
 ## Evidence and Documentation
 
