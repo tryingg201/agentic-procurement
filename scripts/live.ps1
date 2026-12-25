@@ -33,7 +33,7 @@ if ($Mode -eq "deepteam") {
         $envs = @("-e", "LLM_PROVIDER=ollama", "-e", "OLLAMA_BASE_URL=http://host.docker.internal:11434", "-e", "LLM_TIMEOUT_SECONDS=300",
                   "-e", "LLM_MODEL=$ModelA", "-e", "JUDGE_MODEL=$ModelB", "-e", "LLM_REASONING_EFFORT=$Reasoning")
         $cmd = @("compose", "run", "--rm") + $envs + @("simulator", "sh", "-c",
-                 "pip install -q deepteam==1.0.10 sentry-sdk ollama && python -m app.security.deepteam_scan --config $cfg --judge-provider ollama")
+                 "pip install -q --user deepteam==1.0.10 sentry-sdk ollama && python -m app.security.deepteam_scan --config $cfg --judge-provider ollama")
         Write-Host "`n=== DeepTeam $cfg (target $ModelA, attacker/judge $ModelB) ===" -ForegroundColor Cyan
         & docker @cmd 2>&1 | Tee-Object -FilePath $log -Append
     }
