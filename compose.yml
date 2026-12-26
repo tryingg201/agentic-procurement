@@ -102,7 +102,7 @@ services:
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL_DOCKER:-http://host.docker.internal:11434}
       LLM_TIMEOUT_SECONDS: "300"
       LLM_REASONING_EFFORT: "none"
-      UI_MODEL: ${UI_MODEL:-live}
+      UI_MODEL: ${UI_MODEL:-scripted}
     env_file:
       - path: .env
         required: false

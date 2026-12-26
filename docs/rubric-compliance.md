@@ -100,3 +100,38 @@ before any tool or LLM invocation.
 ### C6 source review
 
 `app/procurement/tools.py` retrieves history using trusted organization and user identity plus product ID, with parameterized SQL, newest-first ordering and a bounded 1–50 record limit. The tool is read-only. No age-based expiry predicate is present in this query. A write lifecycle, retention schedule and expiry enforcement are not established by this source review; approval expiry is a separate mechanism. Do not claim full memory lifecycle compliance without further evidence.
+
+### Final integrated release verification
+
+- Full regression: 154 tests and 53 subtests passed, with zero failures or skips (80.57 seconds).
+- Docker Compose: all nine services started successfully in an isolated scripted-mode deployment.
+- Database: all five migrations applied automatically; 18 tables observed after application initialization.
+- UI: successful procurement suggestion and missing-budget escalation verified.
+- Human approval remained required in the successful suggestion scenario.
+- Prometheus: both OTEL and procurement simulator targets were UP.
+- Demo budgets are seeded for fiscal year 2026.
+- No hosted LLM credentials were required for these scripted checks.
+
+### C9 - Additional controlled challenge evaluation
+
+See [C9 final report](../evidence/c9/challenge_v2/C9_FINAL_REPORT.md).
+
+The challenge contains 15 genuine development traces and 15 paired
+synthetic counterfactuals, not 30 independent live agent runs.
+
+All 30 challenge records received validated judge responses.
+
+| Agreement pair | Correctness | Hallucination | Constraints | Task success |
+|---|---:|---:|---:|---:|
+| Human vs human | 1.000 | 1.000 | 0.667 | 0.667 |
+| Yassin vs judge | 1.000 | 1.000 | 0.800 | 1.000 |
+| Fathy vs judge | 1.000 | 1.000 | 0.516 | 0.667 |
+
+Values are Cohen's kappa. Human-human task-success agreement
+was 80%. The primary task-success kappa exceeded 0.60 on
+this controlled challenge only.
+
+Earlier partial evaluation results remain historical evidence.
+These findings do not establish general live-model judge reliability.
+Held-out evaluation remains incomplete, and database-state evidence
+was limited in the judge inputs.

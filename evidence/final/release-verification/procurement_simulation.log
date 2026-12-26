@@ -1,0 +1,10 @@
+﻿{
+ "escalated|MODEL_UNAVAILABLE|http_429": 32,
+ "escalated|MODEL_UNAVAILABLE|timeout": 24,
+ "escalated|STEP_LIMIT|bad_json": 29,
+ "escalated|STEP_LIMIT|db_down": 18,
+ "escalated|STEP_LIMIT|loop": 24,
+ "no_feasible_plan|BUDGET_EXCEEDED|none": 55,
+ "no_feasible_plan|INSUFFICIENT_SUPPLY|none": 50,
+ "plan_proposed|none|none": 168
+}

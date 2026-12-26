@@ -101,10 +101,25 @@ The five live demo checks (unseen case, broken tool, poisoned document, escalati
 
 ## Scripted Demonstration
 
-Run from PowerShell:
+Scripted mode is the default. Start the complete stack with:
 
-    $env:UI_MODEL = "scripted"
     docker compose up --build
+
+No API key or Ollama installation is required for scripted mode.
+
+Open the UI at http://localhost:8501.
+
+For optional live inference, configure LLM_PROVIDER and UI_LLM_MODEL
+in a local .env file and select live in the UI.
+For the procurement Groq configuration, use:
+
+    LLM_PROVIDER=groq
+    UI_LLM_MODEL=openai/gpt-oss-20b
+
+A valid GROQ_API_KEY and available quota are required for live Groq inference.
+
+Demo budgets are seeded for fiscal year 2026. Requests outside that
+period may correctly escalate because no matching budget exists.
 
 
 The scripted UI mode demonstrates the integrated workflow without consuming hosted LLM API quota.
@@ -207,7 +222,7 @@ Historical live evaluations were conducted on recorded source revisions and are 
 ## Evaluation Limitations
 
 - Held-out procurement evaluation was interrupted by provider availability and quota restrictions: 3 strict passes and 22 provider-error runs.
-- The target Cohen's kappa of 0.60 was not achieved.
+- The earlier partial evaluation did not achieve the target Cohen's kappa of 0.60; see the additional controlled challenge results below.
 - Five independent human annotations and eleven additional repeat human reviews cover sixteen distinct development runs.
 - Four remaining runs have AI-assisted human-approved annotations.
 - Repeat human reviews are not independent blind ground truth.
@@ -286,3 +301,38 @@ See the original [team contract](docs/team-contract.md) and [shared interfaces](
 - Treat security evaluation results as bounded evidence, not a guarantee of production security.
 
 This project is an educational prototype, not a production procurement or financial transaction platform. No live payments or real supplier integrations are performed.
+
+### Final integrated release verification
+
+- Full regression: 154 tests and 53 subtests passed, with zero failures or skips (80.57 seconds).
+- Docker Compose: all nine services started successfully in an isolated scripted-mode deployment.
+- Database: all five migrations applied automatically; 18 tables observed after application initialization.
+- UI: successful procurement suggestion and missing-budget escalation verified.
+- Human approval remained required in the successful suggestion scenario.
+- Prometheus: both OTEL and procurement simulator targets were UP.
+- Demo budgets are seeded for fiscal year 2026.
+- No hosted LLM credentials were required for these scripted checks.
+
+### C9 - Additional controlled challenge evaluation
+
+See [C9 final report](evidence/c9/challenge_v2/C9_FINAL_REPORT.md).
+
+The challenge contains 15 genuine development traces and 15 paired
+synthetic counterfactuals, not 30 independent live agent runs.
+
+All 30 challenge records received validated judge responses.
+
+| Agreement pair | Correctness | Hallucination | Constraints | Task success |
+|---|---:|---:|---:|---:|
+| Human vs human | 1.000 | 1.000 | 0.667 | 0.667 |
+| Yassin vs judge | 1.000 | 1.000 | 0.800 | 1.000 |
+| Fathy vs judge | 1.000 | 1.000 | 0.516 | 0.667 |
+
+Values are Cohen's kappa. Human-human task-success agreement
+was 80%. The primary task-success kappa exceeded 0.60 on
+this controlled challenge only.
+
+Earlier partial evaluation results remain historical evidence.
+These findings do not establish general live-model judge reliability.
+Held-out evaluation remains incomplete, and database-state evidence
+was limited in the judge inputs.
