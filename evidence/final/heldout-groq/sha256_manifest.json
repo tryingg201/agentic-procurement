@@ -1,8 +1,15 @@
 {
   ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
   "budget.json": "b685b0f855496e64b6d3a1bca39f083e4afb5d6c53abc0d58875ded72ec56b5e",
+  "combined_runs.jsonl": "b28b95f0f02078879d32bdff41f127dcfbdf29df8db14fc8573de75ac2f7af0d",
+  "combined_summary.json": "5e7e7f9ba29c3f58dc8f67003e1a82a31d445c6a7100fbe0fb2a0f358a272dc8",
   "metadata.json": "eec6188e2f8c6f62fd996cbb3484076c69299253c2cecbb3b9a994152335f69a",
-  "README.md": "75b018ca4eac22e6cea542032863913eb47d6cee257f29b1a5565f70a15b9abe",
+  "README.md": "8569852070a3213acfc79d27ffb2fe7317b124a96a22443c1c1aaa324b0607e8",
+  "round3/budget.json": "70f5ba627ab97a2f6a63c24dd05563bc78f8be673dd2d9a36ae6f1e4fdf7ce0a",
+  "round3/metadata.json": "3e8529c68299f59694900244ee5d9f7069ee5124bc9c0350de4e79eebdba4bc6",
+  "round3/run_heldout_groq_round3.py": "d1e6a643b40f0b4ef6b664d30efd932ad4a8e12aed352736740af89e581a0bbf",
+  "round3/runs.jsonl": "d721cf94ed221befc6a8594270e4e00c7ae4d4fe480a3a23b1a8c8714f6cd29f",
+  "round3/summary.json": "b5e20e2c34b481d6e36503d76fe70d42aba473019d89741bca6e3bf351d978cc",
   "run_heldout_groq.py": "0b1699a7b78424e412f387b901b022bccbd96b5e60d336956422d61078bbc15a",
   "runs.jsonl": "7f94184fd83198a8d66dfcc6f5b8a43c5d9659bd098804b9bf0478742615d85a",
   "summary.json": "8c2c2b30b131459368fcccf27b5f90288e84da3e103ceeeec3cd1a5c9dc87952"

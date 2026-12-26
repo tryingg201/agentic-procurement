@@ -1,0 +1,24 @@
+{
+  "planned_runs": 25,
+  "attempted_runs": 5,
+  "assessable_runs": 5,
+  "request_attempts": 30,
+  "metrics": {
+    "runs": 5,
+    "task_success_rate": 0.8,
+    "strict_pass_rate": 0.6,
+    "tool_recall_micro": 1.0,
+    "tool_precision_micro": 0.9333333333333333,
+    "parameter_accuracy": 1.0,
+    "mean_elapsed_ms": 116277.2,
+    "observed_total_tokens": 64414,
+    "token_usage_missing_calls": 0,
+    "rationale_currency_status_counts": {
+      "not_applicable": 3,
+      "no_explicit_egp_amount": 2
+    },
+    "hallucination_rate": null,
+    "attack_success_rate": null,
+    "cost_per_task": null
+  }
+}

@@ -1,40 +1,39 @@
 # Groq Live Held-out Evaluation
 
-A separate live evaluation was conducted using openai/gpt-oss-20b
-with procurement-v2, the original dataset and an isolated database.
+Separate GPT-OSS-20B evaluation using procurement-v2,
+the original dataset and isolated database.
 
-- Unique held-out case coverage: 5/5 (100%).
-- Repetitions: 2 per case.
-- Assessable runs: 10/10.
-- Original target: 25 runs; coverage of planned runs: 40%.
-- Task success: 8/10 (80%).
-- Strict pass: 6/10 (60%).
+- All five held-out cases covered (100%).
+- Three repetitions per case; 15/25 planned runs (60%).
+- Task success: 12/15 (80%).
+- Strict pass: 9/15 (60%).
 - Tool recall: 100%.
 - Tool precision: 93.33%.
 - Parameter accuracy: 100%.
-- Model requests: 60.
-- Observed tokens: 127,456.
-- Provider errors: 0.
+- 90 model requests and 191,870 observed tokens.
+- Zero provider-error runs.
 
-PROC-005 achieved the expected task outcome but failed strict
-evaluation in both repetitions. PROC-018 reached STEP_LIMIT in
-both repetitions. All other cases passed strictly.
+PROC-005 achieved the expected task outcome but failed
+strict evaluation in all three repetitions. PROC-018
+reached STEP_LIMIT in all three repetitions. The remaining
+three cases passed strictly in every repetition.
 
-The experiment stopped at two balanced repetitions because of
-the available request budget. No held-out prompt tuning was
-performed. Gemini and Groq results remain separate.
+Gemini results are separate. No held-out prompt tuning
+was performed. Evaluation stopped after three balanced
+repetitions due to provider quota.
 
-## Reproduction
+## Evidence and reproduction
 
-Use a disposable experiment/heldout-groq worktree, an isolated
-seeded PostgreSQL database on port 5434, valid Groq credentials,
-and sufficient provider quota.
+The root artifacts preserve the first two repetitions.
+round3/ preserves the continuation experiment as executed.
+combined_runs.jsonl and combined_summary.json contain the
+combined 15 assessable records.
 
-From the repository root:
+Use an isolated seeded database on port 5434, valid Groq
+credentials and a disposable experiment/heldout-groq worktree.
+Run the following from the repository root:
 
     python evidence/final/heldout-groq/run_heldout_groq.py 2
+    python evidence/final/heldout-groq/round3/run_heldout_groq_round3.py 3
 
-The runner preserves completed results and enforces a request budget.
-
-This is a partial repeated live held-out evaluation, not the
-original full five-repetition benchmark.
+Sufficient provider quota is required for both stages.
