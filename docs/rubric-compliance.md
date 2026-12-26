@@ -135,3 +135,25 @@ Earlier partial evaluation results remain historical evidence.
 These findings do not establish general live-model judge reliability.
 Held-out evaluation remains incomplete, and database-state evidence
 was limited in the judge inputs.
+
+
+### Additional Groq Live Held-out Evaluation
+
+A separate GPT-OSS-20B experiment covered all five unseen
+procurement cases with two repetitions each (10 assessable runs,
+zero provider errors).
+
+- Unique case coverage: 100%.
+- Task success: 80%.
+- Strict pass: 60%.
+- Tool recall: 100%.
+- Tool precision: 93.33%.
+- Parameter accuracy: 100%.
+- Model requests: 60.
+- Observed tokens: 127,456.
+
+This covers 10/25 planned repetitions (40%). Results are reported
+separately from the original Gemini experiment. No held-out
+prompt tuning was performed.
+
+[Reproducible evaluation and evidence](../evidence/final/heldout-groq/README.md).

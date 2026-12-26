@@ -1,0 +1,14 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "split": "held_out",
+  "planned_runs": 25,
+  "prompt_version": "procurement-v2",
+  "prompt_sha256": "c64cd8ef21e9ea29f9f7869aba1faa0d64f46e4c4320541d3dcf88513ea81361",
+  "dataset_sha256": "b42841ffefbe0e25ea63241371e5768857eead2bbd5d1d4f23e48e9020e05eff",
+  "baseline_db_sha256": "2a03826da4df44637e9fa81650e0680b69e20630ede8822997af88da3cb2a82d",
+  "git_revision": "2f7e55475c007dcf1543725c55a794d5f659b6b1",
+  "request_budget": 75,
+  "minimum_llm_interval_seconds": 20,
+  "database_port": 5434
+}

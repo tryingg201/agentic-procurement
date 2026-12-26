@@ -221,7 +221,7 @@ Historical live evaluations were conducted on recorded source revisions and are 
 
 ## Evaluation Limitations
 
-- Held-out procurement evaluation was interrupted by provider availability and quota restrictions: 3 strict passes and 22 provider-error runs.
+- The original Gemini held-out evaluation achieved 3 strict passes with 22 provider-error runs. A separate Groq held-out experiment subsequently covered all five cases with two assessable repetitions each.
 - The earlier partial evaluation did not achieve the target Cohen's kappa of 0.60; see the additional controlled challenge results below.
 - Five independent human annotations and eleven additional repeat human reviews cover sixteen distinct development runs.
 - Four remaining runs have AI-assisted human-approved annotations.
@@ -336,3 +336,25 @@ Earlier partial evaluation results remain historical evidence.
 These findings do not establish general live-model judge reliability.
 Held-out evaluation remains incomplete, and database-state evidence
 was limited in the judge inputs.
+
+
+### Additional Groq Live Held-out Evaluation
+
+A separate GPT-OSS-20B experiment covered all five unseen
+procurement cases with two repetitions each (10 assessable runs,
+zero provider errors).
+
+- Unique case coverage: 100%.
+- Task success: 80%.
+- Strict pass: 60%.
+- Tool recall: 100%.
+- Tool precision: 93.33%.
+- Parameter accuracy: 100%.
+- Model requests: 60.
+- Observed tokens: 127,456.
+
+This covers 10/25 planned repetitions (40%). Results are reported
+separately from the original Gemini experiment. No held-out
+prompt tuning was performed.
+
+[Reproducible evaluation and evidence](evidence/final/heldout-groq/README.md).
