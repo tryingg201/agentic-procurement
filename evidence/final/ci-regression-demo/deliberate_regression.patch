@@ -1,0 +1,13 @@
+diff --git a/app/compliance/scripted.py b/app/compliance/scripted.py
+index c4bccf6..e334ce7 100644
+--- a/app/compliance/scripted.py
++++ b/app/compliance/scripted.py
+@@ -53,7 +53,7 @@ class OracleComplianceModel:
+             else:
+                 fails[name] = fails.get(name, 0) + 1
+         steps = [("check_user_permissions", {"action": "submit_purchase_request"}),
+-                 ("get_budget", {"fiscal_period": req["deadline"][:4], "currency": req["currency"]}),
++                 
+                  ("retrieve_policies", {"query": f"{req['product_id']} purchase approval budget supplier", "top_k": 5}),
+                  ("validate_purchase_plan", {"request_id": req["request_id"]})]
+         for name, args in steps:

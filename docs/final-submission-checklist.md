@@ -62,3 +62,14 @@ Earlier partial evaluation results remain historical evidence.
 These findings do not establish general live-model judge reliability.
 Held-out evaluation remains incomplete, and database-state evidence
 was limited in the judge inputs.
+
+
+### CI Regression Gate Verification
+
+A local, CI-equivalent negative-control experiment completed
+300 scripted evaluation runs. Removing a mandatory tool call
+reduced tool recall from 100% to 80%, triggering exit code 1.
+Restoring the original implementation recovered all metrics
+and exit code 0.
+
+[Reproducible experiment and evidence](../evidence/final/ci-regression-demo/README.md).

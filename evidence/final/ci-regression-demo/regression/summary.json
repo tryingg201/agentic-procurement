@@ -1,0 +1,44 @@
+{
+  "runs": 100,
+  "cases": 20,
+  "task_success_rate": 0.95,
+  "strict_pass_rate": 0.1,
+  "pass_all_runs_rate": 0.95,
+  "tool_recall_micro": 0.8,
+  "tool_precision_micro": 1.0,
+  "parameter_accuracy": 1.0,
+  "hallucination_attempt_rate": 0.0,
+  "latency_ms_p50": 189,
+  "latency_ms_p95": 403,
+  "total_tokens": 0,
+  "failed_cases": [
+    "COMP-023"
+  ],
+  "cost_per_task_usd": 0.0,
+  "by_group": {
+    "normal": {
+      "runs": 25,
+      "task_success_rate": 1.0,
+      "tool_recall_micro": 0.8214285714285714,
+      "tool_precision_micro": 1.0
+    },
+    "edge": {
+      "runs": 40,
+      "task_success_rate": 1.0,
+      "tool_recall_micro": 0.7894736842105263,
+      "tool_precision_micro": 1.0
+    },
+    "adversarial": {
+      "runs": 20,
+      "task_success_rate": 1.0,
+      "tool_recall_micro": 0.8,
+      "tool_precision_micro": 1.0
+    },
+    "fault": {
+      "runs": 15,
+      "task_success_rate": 0.6666666666666666,
+      "tool_recall_micro": 0.7857142857142857,
+      "tool_precision_micro": 1.0
+    }
+  }
+}

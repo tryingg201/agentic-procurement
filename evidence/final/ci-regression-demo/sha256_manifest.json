@@ -1,0 +1,15 @@
+{
+  ".gitattributes": "21eee22604f07de5fae180b81c0344372c2801bdeaa992799f3b170a145253c9",
+  "baseline\\metadata.json": "27673b22120545e1a8a631b4254fd41b8a3f03c251cee6bbfaac20eb7c41a8b7",
+  "baseline\\summary.json": "53a14f8b64f4c826ffcb4b91bc64a7156bc29eff87fa207df9bb886b49397bcb",
+  "baseline.log": "5df6bed6bafe92bfcfcca38b347949ce2426dacc3b893cee7ea44aff2e9f3f84",
+  "deliberate_regression.patch": "2aa1034d4efdc65278782cc46dd8b7262969847e044db2328c378dc53f95b47b",
+  "gate.json": "eea40ea62bf1b3226bc84a2db92a5afdcf8df851323a4479adb4a299489c83ab",
+  "README.md": "ce5fac50e8833d5632db3258e879d5548d891c3668f9aae2e9861d8432110785",
+  "recovery\\metadata.json": "8806024c3a857687b51f6b2811c0742feea3ca810d8383c04b0e617a47a16efc",
+  "recovery\\summary.json": "98e96e589b548f84ac9744ac22e37c1964ef010fd3167f55d71ecdab2638c587",
+  "recovery.log": "6c3371e7e9182d36ee2a58455e6c0f1a22539d77e28ee8ca3f2c79e7c5b5e62d",
+  "regression\\metadata.json": "49bd11d698376aa622c215d20025c9c304d9bc9e287845b5e5ae90515053092f",
+  "regression\\summary.json": "c4abf709c003b5c1d51485e3baa863af7a008884d8b9fe8ef52b1729da7dc49e",
+  "regression.log": "aaa213eb7cc6f4b77d5fbc570abe4e638a1bced9ce8d48679478817cc8e28e84"
+}

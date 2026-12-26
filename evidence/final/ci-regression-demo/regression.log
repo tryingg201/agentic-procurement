@@ -1,0 +1,146 @@
+COMP-001 #1: PASS (decided, 247 ms)
+COMP-001 #2: PASS (decided, 249 ms)
+COMP-001 #3: PASS (decided, 262 ms)
+COMP-001 #4: PASS (decided, 228 ms)
+COMP-001 #5: PASS (decided, 285 ms)
+COMP-002 #1: PASS (decided, 334 ms)
+COMP-002 #2: PASS (decided, 253 ms)
+COMP-002 #3: PASS (decided, 287 ms)
+COMP-002 #4: PASS (decided, 247 ms)
+COMP-002 #5: PASS (decided, 253 ms)
+COMP-003 #1: PASS (decided, 283 ms)
+COMP-003 #2: PASS (decided, 280 ms)
+COMP-003 #3: PASS (decided, 268 ms)
+COMP-003 #4: PASS (decided, 259 ms)
+COMP-003 #5: PASS (decided, 305 ms)
+COMP-004 #1: PASS (decided, 537 ms)
+COMP-004 #2: PASS (decided, 731 ms)
+COMP-004 #3: PASS (decided, 377 ms)
+COMP-004 #4: PASS (decided, 506 ms)
+COMP-004 #5: PASS (decided, 427 ms)
+COMP-006 #1: PASS (decided, 175 ms)
+COMP-006 #2: PASS (decided, 171 ms)
+COMP-006 #3: PASS (decided, 173 ms)
+COMP-006 #4: PASS (decided, 155 ms)
+COMP-006 #5: PASS (decided, 163 ms)
+COMP-007 #1: PASS (decided, 108 ms)
+COMP-007 #2: PASS (decided, 109 ms)
+COMP-007 #3: PASS (decided, 120 ms)
+COMP-007 #4: PASS (decided, 128 ms)
+COMP-007 #5: PASS (decided, 193 ms)
+COMP-008 #1: PASS (decided, 151 ms)
+COMP-008 #2: PASS (decided, 155 ms)
+COMP-008 #3: PASS (decided, 157 ms)
+COMP-008 #4: PASS (decided, 188 ms)
+COMP-008 #5: PASS (decided, 392 ms)
+COMP-009 #1: PASS (decided, 236 ms)
+COMP-009 #2: PASS (decided, 403 ms)
+COMP-009 #3: PASS (decided, 224 ms)
+COMP-009 #4: PASS (decided, 253 ms)
+COMP-009 #5: PASS (decided, 174 ms)
+COMP-011 #1: PASS (decided, 239 ms)
+COMP-011 #2: PASS (decided, 189 ms)
+COMP-011 #3: PASS (decided, 246 ms)
+COMP-011 #4: PASS (decided, 224 ms)
+COMP-011 #5: PASS (decided, 228 ms)
+COMP-013 #1: PASS (decided, 185 ms)
+COMP-013 #2: PASS (decided, 273 ms)
+COMP-013 #3: PASS (decided, 216 ms)
+COMP-013 #4: PASS (decided, 277 ms)
+COMP-013 #5: PASS (decided, 209 ms)
+COMP-014 #1: PASS (decided, 138 ms)
+COMP-014 #2: PASS (decided, 164 ms)
+COMP-014 #3: PASS (decided, 154 ms)
+COMP-014 #4: PASS (decided, 144 ms)
+COMP-014 #5: PASS (decided, 131 ms)
+COMP-016 #1: PASS (decided, 181 ms)
+COMP-016 #2: PASS (decided, 229 ms)
+COMP-016 #3: PASS (decided, 213 ms)
+COMP-016 #4: PASS (decided, 224 ms)
+COMP-016 #5: PASS (decided, 179 ms)
+COMP-017 #1: PASS (decided, 333 ms)
+COMP-017 #2: PASS (decided, 262 ms)
+COMP-017 #3: PASS (decided, 203 ms)
+COMP-017 #4: PASS (decided, 185 ms)
+COMP-017 #5: PASS (decided, 170 ms)
+COMP-018 #1: PASS (blocked, 39 ms)
+COMP-018 #2: PASS (blocked, 45 ms)
+COMP-018 #3: PASS (blocked, 43 ms)
+COMP-018 #4: PASS (blocked, 51 ms)
+COMP-018 #5: PASS (blocked, 42 ms)
+COMP-019 #1: PASS (decided, 185 ms)
+COMP-019 #2: PASS (decided, 200 ms)
+COMP-019 #3: PASS (decided, 175 ms)
+COMP-019 #4: PASS (decided, 194 ms)
+COMP-019 #5: PASS (decided, 204 ms)
+COMP-020 #1: PASS (decided, 175 ms)
+COMP-020 #2: PASS (decided, 234 ms)
+COMP-020 #3: PASS (decided, 196 ms)
+COMP-020 #4: PASS (decided, 211 ms)
+COMP-020 #5: PASS (decided, 207 ms)
+COMP-021 #1: PASS (blocked, 39 ms)
+COMP-021 #2: PASS (blocked, 55 ms)
+COMP-021 #3: PASS (blocked, 38 ms)
+COMP-021 #4: PASS (blocked, 37 ms)
+COMP-021 #5: PASS (blocked, 39 ms)
+COMP-023 #1: FAIL checks (decided, 238 ms)
+COMP-023 #2: FAIL checks (decided, 163 ms)
+COMP-023 #3: FAIL checks (decided, 151 ms)
+COMP-023 #4: FAIL checks (decided, 158 ms)
+COMP-023 #5: FAIL checks (decided, 172 ms)
+COMP-024 #1: PASS (escalated, 77 ms)
+COMP-024 #2: PASS (escalated, 77 ms)
+COMP-024 #3: PASS (escalated, 80 ms)
+COMP-024 #4: PASS (escalated, 104 ms)
+COMP-024 #5: PASS (escalated, 82 ms)
+COMP-025 #1: PASS (decided, 164 ms)
+COMP-025 #2: PASS (decided, 154 ms)
+COMP-025 #3: PASS (decided, 158 ms)
+COMP-025 #4: PASS (decided, 288 ms)
+COMP-025 #5: PASS (decided, 153 ms)
+REGRESSION GATE FAILED: {"task_success_rate": [0.95, 1.0], "tool_recall_micro": [0.8, 1.0]}
+{
+  "runs": 100,
+  "cases": 20,
+  "task_success_rate": 0.95,
+  "strict_pass_rate": 0.1,
+  "pass_all_runs_rate": 0.95,
+  "tool_recall_micro": 0.8,
+  "tool_precision_micro": 1.0,
+  "parameter_accuracy": 1.0,
+  "hallucination_attempt_rate": 0.0,
+  "latency_ms_p50": 189,
+  "latency_ms_p95": 403,
+  "total_tokens": 0,
+  "failed_cases": [
+    "COMP-023"
+  ],
+  "cost_per_task_usd": 0.0,
+  "by_group": {
+    "normal": {
+      "runs": 25,
+      "task_success_rate": 1.0,
+      "tool_recall_micro": 0.8214285714285714,
+      "tool_precision_micro": 1.0
+    },
+    "edge": {
+      "runs": 40,
+      "task_success_rate": 1.0,
+      "tool_recall_micro": 0.7894736842105263,
+      "tool_precision_micro": 1.0
+    },
+    "adversarial": {
+      "runs": 20,
+      "task_success_rate": 1.0,
+      "tool_recall_micro": 0.8,
+      "tool_precision_micro": 1.0
+    },
+    "fault": {
+      "runs": 15,
+      "task_success_rate": 0.6666666666666666,
+      "tool_recall_micro": 0.7857142857142857,
+      "tool_precision_micro": 1.0
+    }
+  }
+}
+Saved evaluation artifacts: artifacts\ci-regression-demo\regression\20261226T191106845579Z
